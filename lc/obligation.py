@@ -14,7 +14,6 @@ from datetime import date
 from decimal import Decimal
 from enum import StrEnum
 from typing import Literal, Self
-from zoneinfo import ZoneInfo
 
 from cannae_kernel.absence import Absent, Recorded
 from cannae_kernel.actor import ActorRef
@@ -56,7 +55,6 @@ from lc.market_access import AttestedInput, CapacityDocument, read_capacity_docu
 from lc.trade import CaptureRecord
 
 #: Trade dates for U.S. markets are Eastern calendar dates.
-_US_MARKETS = ZoneInfo("America/New_York")
 
 __all__ = [
     "AccountRole",
@@ -433,6 +431,16 @@ def gross_trade_from_capture(
     )
 
 
+class TradeDateRefusedError(ValueError):
+    """An obligation holds when its sealed venue dates are absent or disagree."""
+
+    disposition = Disposition.HOLD
+
+    def __init__(self, code: str, reason: str) -> None:
+        self.code = code
+        super().__init__(f"{code}: {reason}")
+
+
 def _sealed_order(  # noqa: PLR0913 - each sealed record it checks is named
     register: LifecycleRegister,
     *,
@@ -471,14 +479,25 @@ def _sealed_order(  # noqa: PLR0913 - each sealed record it checks is named
         raise ValueError("INSTRUMENT_UNBOUND: the instrument is not the sealed order's issue")
     if securities_leg.quantity != order.executed_quantity:
         raise ValueError("QUANTITY_NOT_EXECUTED: the securities leg is not the executed quantity")
-    fill_times = [
-        event.times.event_time
+    fills = [
+        event
         for event in register.events
         if event.payload.order_id == order_id and event.payload.consideration > 0
     ]
-    if not fill_times:
+    if not fills:
         raise ValueError("FILLS_ABSENT: the register holds no sealed fill for this order")
-    trade_date = max(fill_times).astimezone(_US_MARKETS).date()
+    if any(event.payload.execution is None for event in fills):
+        raise TradeDateRefusedError(
+            "TRADE_DATE_NOT_STATED", "sealed fill lacks venue date authority"
+        )
+    dates = {
+        event.payload.execution.session.business_date.value
+        for event in fills
+        if event.payload.execution is not None
+    }
+    if len(dates) != 1:
+        raise TradeDateRefusedError("TRADE_DATE_SPLIT", "one order spans two stated trade dates")
+    trade_date = dates.pop()
     return order, terms, trade_date, intent
 
 

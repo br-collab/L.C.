@@ -2,28 +2,46 @@
 
 from __future__ import annotations
 
-from datetime import date
+import ast
+import inspect
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from hashlib import sha256
+from typing import Any
 
 import pytest
+import test_lifecycle
+import test_policy_and_venue
+import test_trade
+from cannae_kernel.absence import Recorded
 from cannae_kernel.canonical import canonical_bytes_of, digest
 from cannae_kernel.delivery import DeliveryPattern
+from cannae_kernel.disposition import Disposition
 from cannae_kernel.envelopes import SettlementObligationEnvelope
 from cannae_kernel.finality import FinalityType
 from cannae_kernel.ids import ObligationId
 from cannae_kernel.session import BusinessDate, MarketSession, SessionContext
 from test_lifecycle import _actor, _envelope, _event, _id, _payload, _wire_bytes
 from test_market_access import capacity_document
-from test_policy_and_venue import INTENT_DIGEST, default_terms
+from test_policy_and_venue import INTENT_DIGEST, _child_register, _venue_order, default_terms
 from test_trade import _allocated, _fact
 
+import lc.obligation
+import lc.policy
 from emulators.matching import MatchingOutcome
+from emulators.venue import VenueEmulator, VenueOutcome
 from lc.asset_profile import BILATERAL_TREASURY
+from lc.cat import us_equities_holidays
 from lc.clearing import clear_gross
 from lc.events import LifecycleState, OrderTerms
-from lc.institutional import AssetClass, InstrumentReference, QuantityUnit, TreasuryReference
-from lc.lifecycle import ApprovedIntentPayload, OrderSide, replay
+from lc.institutional import (
+    AssetClass,
+    InstrumentReference,
+    QuantityUnit,
+    TreasuryReference,
+    _business_days_after,
+)
+from lc.lifecycle import ApprovedIntentPayload, EventInput, LifecycleRegister, OrderSide, replay
 from lc.market_access import AttestedInput
 from lc.obligation import (
     AccountRole,
@@ -37,9 +55,12 @@ from lc.obligation import (
     SourceKind,
     SourceManifest,
     SourceReference,
+    TradeDateRefusedError,
+    _sealed_order,
     form_obligation,
     gross_trade_from_capture,
 )
+from lc.policy import ExecutionReport, apply_execution
 from lc.trade import affirm, record_match
 
 OBLIGATION_ID = ObligationId(_id("obl_", 31))
@@ -531,3 +552,129 @@ def test_the_envelope_session_must_be_the_settlement_date() -> None:
     """Atreides binds customer control evidence to the envelope's business date."""
     with pytest.raises(ValueError, match="SETTLEMENT_DATE_CONFLICT"):
         _formed(session_date=date(2026, 9, 23))
+
+
+@pytest.mark.parametrize(
+    ("instant", "expected_trade", "expected_settlement"),
+    [
+        ("2026-12-06T21:05:00-05:00", date(2026, 12, 7), date(2026, 12, 8)),
+        ("2026-12-10T23:00:00-05:00", date(2026, 12, 11), date(2026, 12, 14)),
+    ],
+)
+def test_night_obligation_reads_the_venue_stated_date(
+    monkeypatch: pytest.MonkeyPatch, instant: str, expected_trade: date, expected_settlement: date
+) -> None:
+
+    at = datetime.fromisoformat(instant).astimezone(UTC)
+    for module in (test_lifecycle, test_policy_and_venue, test_trade):
+        monkeypatch.setattr(module, "NOW", at)
+    terms = default_terms(issue="000000000")
+    journal, captured, _ = _allocated(terms)
+    fact = _fact(MatchingOutcome.MATCHED_AND_AFFIRMED)
+    matched = record_match(
+        journal,
+        order_id=captured.order_id,
+        fact=fact,
+        exception_id="SYNTHETIC-NIGHT-EXCEPTION",
+        actor=_actor(),
+        event=_event(24),
+    )
+    affirmed = affirm(
+        matched, order_id=captured.order_id, fact=fact, actor=_actor(), event=_event(25)
+    )
+    _, _, trade_day, _ = _sealed_order(
+        affirmed.journal,
+        order_id=captured.order_id,
+        approved_intent=_envelope(),
+        approved_intent_bytes=_wire_bytes(_payload()),
+        instrument=InstrumentReference(
+            cusip="000000000", asset_class=AssetClass.US_EQUITY, quantity_unit=QuantityUnit.SHARES
+        ),
+        securities_leg=SecuritiesLeg(
+            instrument_id=captured.instrument_id,
+            quantity=captured.quantity,
+            delivering_account_id="SYNTHETIC-SELLER",
+            receiving_account_id="SYNTHETIC-BUYER",
+        ),
+    )
+    settlement = _business_days_after(trade_day, 1, us_equities_holidays()[2026])
+    assert (trade_day, settlement) == (expected_trade, expected_settlement), (
+        f"TRADE_DATE_AUTHORITY observed trade={trade_day}, settlement={settlement}; "
+        "must read the venue-stated date"
+    )
+
+
+def test_obligation_has_no_timestamp_to_trade_date_derivation() -> None:
+
+    tree = ast.parse(inspect.getsource(lc.obligation))
+    calls = [
+        node.lineno
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "date"
+    ]
+    assert not calls, (
+        f"TRADE_DATE_AUTHORITY forbids datetime.date() in obligation functions: {calls}"
+    )
+
+
+def test_missing_sealed_venue_date_holds_without_timestamp_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+
+    original = lc.policy._transition_with_terms
+
+    def legacy_fill(*args: Any, **kwargs: Any) -> LifecycleRegister:
+        kwargs.pop("execution", None)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(lc.policy, "_transition_with_terms", legacy_fill)
+    with pytest.raises(TradeDateRefusedError, match="TRADE_DATE_NOT_STATED") as error:
+        _formed()
+    assert error.value.disposition is Disposition.HOLD, "TRADE_DATE_NOT_STATED must HOLD"
+
+
+def test_split_venue_dates_raise_an_exception_instead_of_choosing_latest(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+
+    def two_dates(
+        terms: OrderTerms | None = None, intent_payload: ApprovedIntentPayload | None = None
+    ) -> tuple[LifecycleRegister, tuple[ExecutionReport, ...]]:
+        expires = datetime(2026, 12, 9, tzinfo=UTC)
+        journal = _child_register(
+            terms=default_terms(policy_expires_at=expires), intent_payload=intent_payload
+        )
+        reports = []
+        for index, instant in enumerate(("2026-12-07T19:59:00-05:00", "2026-12-07T21:05:00-05:00")):
+            order = _venue_order().model_copy(
+                update={"quantity": Decimal(50), "policy_expires_at": expires}
+            )
+            venue = VenueEmulator(seed=800 + index).execute(
+                order,
+                outcome=VenueOutcome.FILL,
+                event_time=datetime.fromisoformat(instant).astimezone(UTC),
+            )
+            assert isinstance(venue.event, Recorded) and isinstance(venue.report, Recorded)
+            report = ExecutionReport.model_validate(venue.report.value.model_dump(mode="python"))
+            event = _event(2000 + index)
+            applied = apply_execution(
+                journal,
+                venue.event.value,
+                report,
+                actor=_actor(),
+                event=EventInput(
+                    event_id=event.event_id,
+                    times=venue.event.value.times,
+                    idempotency_key=event.idempotency_key,
+                ),
+            )
+            assert applied.disposition is Disposition.PASS
+            journal = applied.journal
+            reports.append(report)
+        return journal, tuple(reports)
+
+    monkeypatch.setattr(test_trade, "_executed", two_dates)
+    with pytest.raises(TradeDateRefusedError, match="TRADE_DATE_SPLIT"):
+        _formed()

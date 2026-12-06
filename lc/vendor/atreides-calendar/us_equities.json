@@ -1,5 +1,5 @@
 {
-  "schema_version": "atreides.market_calendar/1",
+  "schema_version": "atreides.market_calendar/2",
   "market": "US_EQUITIES",
   "source": "NYSE holidays and trading hours",
   "source_url": "https://www.nyse.com/markets/hours-calendars",
@@ -34,17 +34,648 @@
       "name": "NYSE Holidays and Trading Hours, early closes at 1:00 p.m. ET (read 20 Nov 2026)",
       "url": "https://www.nyse.com/markets/hours-calendars",
       "license_class": "A"
+    },
+    {
+      "name": "NYSE Group 2026, 2027 and 2028 Holiday and Early Closings Calendar, 23 Dec 2025 (2028 read 22 Nov 2026)",
+      "url": "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/",
+      "license_class": "A"
     }
   ],
   "early_closes": {
-    "2026": ["2026-11-27", "2026-12-24"],
-    "2027": ["2027-11-26"]
+    "2026": [
+      "2026-11-27",
+      "2026-12-24"
+    ],
+    "2027": [
+      "2027-11-26"
+    ],
+    "2028": [
+      "2028-07-03",
+      "2028-11-24"
+    ]
   },
   "holidays": {
-    "2019": ["2019-01-01", "2019-01-21", "2019-02-18", "2019-04-19", "2019-05-27", "2019-07-04", "2019-09-02", "2019-11-28", "2019-12-25"],
-    "2020": ["2020-01-01", "2020-01-20", "2020-02-17", "2020-04-10", "2020-05-25", "2020-07-03", "2020-09-07", "2020-11-26", "2020-12-25"],
-    "2023": ["2023-01-02", "2023-01-16", "2023-02-20", "2023-04-07", "2023-05-29", "2023-06-19", "2023-07-04", "2023-09-04", "2023-11-23", "2023-12-25"],
-    "2026": ["2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19", "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25"],
-    "2027": ["2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"]
-  }
+    "2019": [
+      "2019-01-01",
+      "2019-01-21",
+      "2019-02-18",
+      "2019-04-19",
+      "2019-05-27",
+      "2019-07-04",
+      "2019-09-02",
+      "2019-11-28",
+      "2019-12-25"
+    ],
+    "2020": [
+      "2020-01-01",
+      "2020-01-20",
+      "2020-02-17",
+      "2020-04-10",
+      "2020-05-25",
+      "2020-07-03",
+      "2020-09-07",
+      "2020-11-26",
+      "2020-12-25"
+    ],
+    "2023": [
+      "2023-01-02",
+      "2023-01-16",
+      "2023-02-20",
+      "2023-04-07",
+      "2023-05-29",
+      "2023-06-19",
+      "2023-07-04",
+      "2023-09-04",
+      "2023-11-23",
+      "2023-12-25"
+    ],
+    "2026": [
+      "2026-01-01",
+      "2026-01-19",
+      "2026-02-16",
+      "2026-04-03",
+      "2026-05-25",
+      "2026-06-19",
+      "2026-07-03",
+      "2026-09-07",
+      "2026-11-26",
+      "2026-12-25"
+    ],
+    "2027": [
+      "2027-01-01",
+      "2027-01-18",
+      "2027-02-15",
+      "2027-03-26",
+      "2027-05-31",
+      "2027-06-18",
+      "2027-07-05",
+      "2027-09-06",
+      "2027-11-25",
+      "2027-12-24"
+    ],
+    "2028": [
+      "2028-01-17",
+      "2028-02-21",
+      "2028-04-14",
+      "2028-05-29",
+      "2028-06-19",
+      "2028-07-04",
+      "2028-09-04",
+      "2028-11-23",
+      "2028-12-25"
+    ]
+  },
+  "timezone": "America/New_York",
+  "unverified": [
+    "Nasdaq 03:55 night-session close: TO_VERIFY_AGAINST_PRIMARY_TEXT. SEC 34-105199 states 04:00; this table uses the pinned approval.",
+    "Early-close daytime order-type and session policy is not implemented by these standard-session rows; consumers must refuse unsupported early-close daytime routing.",
+    "Complete exchange order subtypes and modifiers are outside this synthetic LIMIT/MARKET vocabulary."
+  ],
+  "rows": [
+    {
+      "row_id": "NASDAQ-OVERNIGHT-21",
+      "venue_family": "NASDAQ",
+      "session": "OVERNIGHT",
+      "open": "21:00:00",
+      "close": "00:00:00",
+      "close_next_day": true,
+      "trade_date_offset": 1,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": "LULD_OVERNIGHT_PHASE_1",
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105199",
+          "sha256": "f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944",
+          "quote": "Going forward, Nasdaq proposes to conduct trading 23 hours per day, 5 days per week. It\nproposes doing so in two trading sessions rather than three. First, it will conduct a \u201cDay\u201d trading\nsession, which will be the same and comprise its existing Pre-Market Hours, Regular Market\nHours, and Post-Market Hours trading sessions.19 The Day Session will commence at 4:00 AM\nET and end at 8:00 PM ET, and it will continue to feature both the Nasdaq Opening Cross and\nthe Nasdaq Closing Cross. Second, Nasdaq will conduct a \u201cNight\u201d trading session, which will\n18 See FINRA Rule 2265 (Extended Hours Trading Risk Disclosure).\n19 See Rule Equity 1, Section 1(a)(9). 7\ncommence at 9:00PM ET and end at 4:00AM ET the next calendar day.20 All NMS Stocks\nwould be eligible to trade during the proposed Night Session. As we explain below, between\n8:00 PM and 9:00 PM ET on each weekday, the Exchange will pause trading on its market to\nconduct maintenance, testing, and to process those corporate actions, such as mergers, stock\nsplits, and dividends, that will become effective the following trading day. The pause will also\nallow for market participants to process and clear trades before proceeding to a new trading day.\nNasdaq proposes to keep its markets closed during all weekend hours, except that the trading\nweek will commence with a Night Session on Sunday nights at 9:00 PM ET.21 The trading week\nwill end at the conclusion of the Day Session on Friday.22\nOn a holiday or another day when the Exchange is closed for business, the closure will be\neffective as of 8:00 PM ET on the calendar day prior to the closure date, and the market will\nreopen at 9:00 PM ET on the closure date, unless the closure date is a Friday, in which case the\nmarket will reopen on Sunday evening at 9:00 PM ET.23 On a day when Nasdaq closes the\nmarket early, it will resume trading at 9:00 PM ET on the same calendar day, unless again, the\n20 See proposed Rule Equity 1, Section 1(a)(19) (defining the term \u201cNight Session\u201d as \u201cthe time between 9:00\np.m. on one calendar day through 4:00 a.m. the next calendar day Sunday through Thursday provided that\neach such next calendar day is a Business Day.\u201d). To enhance clarity and consistent with approved rules of\nother national securities exchanges, and specifically 24X, the Exchange proposes to define the term\n\u201cBusiness Day\u201d to means any Monday, Tuesday, Wednesday, Thursday or Friday other than any of the\nfollowing U.S. holidays if they are celebrated on a Monday, Tuesday, Wednesday, Thursday or Friday:\nNew Year's Day, Martin Luther King Jr. Day, Presidents' Day, Good Friday, Memorial Day, Juneteenth\nNational Independence Day, Independence Day, Labor Day, Thanksgiving Day and Christmas Day ET, or\nsuch other U.S. holiday(s) as published by the Exchange from time to time). See proposed Rule Equity 1,\nSection 1(a)(17)."
+        },
+        {
+          "source_id": "sec-34-105199",
+          "sha256": "f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944",
+          "quote": "Session will be like the existing Post-Market Hours and Pre-Market Hours trading sessions in\nthat it will feature limited functionality to reflect that only certain rules of Reg. NMS apply and\nthe reduced trading activity. The Night Session will also feature a limited number of Order Types\nand Attributes.35 Only limit orders would be permitted during the Night Session.36 Unpriced\norders would not be permitted.37 Moreover, limit orders entered during the Night Session would\nbe subject to Limit Order Protection (\u201cLOP\u201d) as provided under subparagraph (c) of Equity 4,"
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "NASDAQ-OVERNIGHT-00",
+      "venue_family": "NASDAQ",
+      "session": "OVERNIGHT",
+      "open": "00:00:00",
+      "close": "04:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": "LULD_OVERNIGHT_PHASE_1",
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105199",
+          "sha256": "f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944",
+          "quote": "Going forward, Nasdaq proposes to conduct trading 23 hours per day, 5 days per week. It\nproposes doing so in two trading sessions rather than three. First, it will conduct a \u201cDay\u201d trading\nsession, which will be the same and comprise its existing Pre-Market Hours, Regular Market\nHours, and Post-Market Hours trading sessions.19 The Day Session will commence at 4:00 AM\nET and end at 8:00 PM ET, and it will continue to feature both the Nasdaq Opening Cross and\nthe Nasdaq Closing Cross. Second, Nasdaq will conduct a \u201cNight\u201d trading session, which will\n18 See FINRA Rule 2265 (Extended Hours Trading Risk Disclosure).\n19 See Rule Equity 1, Section 1(a)(9). 7\ncommence at 9:00PM ET and end at 4:00AM ET the next calendar day.20 All NMS Stocks\nwould be eligible to trade during the proposed Night Session. As we explain below, between\n8:00 PM and 9:00 PM ET on each weekday, the Exchange will pause trading on its market to\nconduct maintenance, testing, and to process those corporate actions, such as mergers, stock\nsplits, and dividends, that will become effective the following trading day. The pause will also\nallow for market participants to process and clear trades before proceeding to a new trading day.\nNasdaq proposes to keep its markets closed during all weekend hours, except that the trading\nweek will commence with a Night Session on Sunday nights at 9:00 PM ET.21 The trading week\nwill end at the conclusion of the Day Session on Friday.22\nOn a holiday or another day when the Exchange is closed for business, the closure will be\neffective as of 8:00 PM ET on the calendar day prior to the closure date, and the market will\nreopen at 9:00 PM ET on the closure date, unless the closure date is a Friday, in which case the\nmarket will reopen on Sunday evening at 9:00 PM ET.23 On a day when Nasdaq closes the\nmarket early, it will resume trading at 9:00 PM ET on the same calendar day, unless again, the\n20 See proposed Rule Equity 1, Section 1(a)(19) (defining the term \u201cNight Session\u201d as \u201cthe time between 9:00\np.m. on one calendar day through 4:00 a.m. the next calendar day Sunday through Thursday provided that\neach such next calendar day is a Business Day.\u201d). To enhance clarity and consistent with approved rules of\nother national securities exchanges, and specifically 24X, the Exchange proposes to define the term\n\u201cBusiness Day\u201d to means any Monday, Tuesday, Wednesday, Thursday or Friday other than any of the\nfollowing U.S. holidays if they are celebrated on a Monday, Tuesday, Wednesday, Thursday or Friday:\nNew Year's Day, Martin Luther King Jr. Day, Presidents' Day, Good Friday, Memorial Day, Juneteenth\nNational Independence Day, Independence Day, Labor Day, Thanksgiving Day and Christmas Day ET, or\nsuch other U.S. holiday(s) as published by the Exchange from time to time). See proposed Rule Equity 1,\nSection 1(a)(17)."
+        },
+        {
+          "source_id": "sec-34-105199",
+          "sha256": "f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944",
+          "quote": "Session will be like the existing Post-Market Hours and Pre-Market Hours trading sessions in\nthat it will feature limited functionality to reflect that only certain rules of Reg. NMS apply and\nthe reduced trading activity. The Night Session will also feature a limited number of Order Types\nand Attributes.35 Only limit orders would be permitted during the Night Session.36 Unpriced\norders would not be permitted.37 Moreover, limit orders entered during the Night Session would\nbe subject to Limit Order Protection (\u201cLOP\u201d) as provided under subparagraph (c) of Equity 4,"
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "NASDAQ-PRE_MARKET-04",
+      "venue_family": "NASDAQ",
+      "session": "PRE_MARKET",
+      "open": "04:00:00",
+      "close": "09:30:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105199",
+          "sha256": "f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944",
+          "quote": "By way of background, Nasdaq presently trades securities in three daily sessions during\neach weekday from Monday through Friday. First, Nasdaq operates a Pre-Market Hours session\nfrom 4:00AM to 9:30AM ET.11 Second, commencing at 9:30AM with the execution of the\nNasdaq Opening Cross, Nasdaq conducts its Regular Market Hours trading session until\n4:00PM.12 Third, commencing at 4:00PM with the execution of the Nasdaq Closing Cross,\nNasdaq conducts a Post-Market Hours13 trading session until 8:00 PM.14 During weekdays,"
+        },
+        {
+          "source_id": "sec-34-105199",
+          "sha256": "f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944",
+          "quote": "Session will be like the existing Post-Market Hours and Pre-Market Hours trading sessions in\nthat it will feature limited functionality to reflect that only certain rules of Reg. NMS apply and\nthe reduced trading activity. The Night Session will also feature a limited number of Order Types\nand Attributes.35 Only limit orders would be permitted during the Night Session.36 Unpriced\norders would not be permitted.37 Moreover, limit orders entered during the Night Session would\nbe subject to Limit Order Protection (\u201cLOP\u201d) as provided under subparagraph (c) of Equity 4,"
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "NASDAQ-REGULAR-09",
+      "venue_family": "NASDAQ",
+      "session": "REGULAR",
+      "open": "09:30:00",
+      "close": "16:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT",
+        "MARKET"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105199",
+          "sha256": "f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944",
+          "quote": "By way of background, Nasdaq presently trades securities in three daily sessions during\neach weekday from Monday through Friday. First, Nasdaq operates a Pre-Market Hours session\nfrom 4:00AM to 9:30AM ET.11 Second, commencing at 9:30AM with the execution of the\nNasdaq Opening Cross, Nasdaq conducts its Regular Market Hours trading session until\n4:00PM.12 Third, commencing at 4:00PM with the execution of the Nasdaq Closing Cross,\nNasdaq conducts a Post-Market Hours13 trading session until 8:00 PM.14 During weekdays,"
+        },
+        {
+          "source_id": "sec-34-105199",
+          "sha256": "f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944",
+          "quote": "Session will be like the existing Post-Market Hours and Pre-Market Hours trading sessions in\nthat it will feature limited functionality to reflect that only certain rules of Reg. NMS apply and\nthe reduced trading activity. The Night Session will also feature a limited number of Order Types\nand Attributes.35 Only limit orders would be permitted during the Night Session.36 Unpriced\norders would not be permitted.37 Moreover, limit orders entered during the Night Session would\nbe subject to Limit Order Protection (\u201cLOP\u201d) as provided under subparagraph (c) of Equity 4,"
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "NASDAQ-POST_MARKET-16",
+      "venue_family": "NASDAQ",
+      "session": "POST_MARKET",
+      "open": "16:00:00",
+      "close": "20:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105199",
+          "sha256": "f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944",
+          "quote": "By way of background, Nasdaq presently trades securities in three daily sessions during\neach weekday from Monday through Friday. First, Nasdaq operates a Pre-Market Hours session\nfrom 4:00AM to 9:30AM ET.11 Second, commencing at 9:30AM with the execution of the\nNasdaq Opening Cross, Nasdaq conducts its Regular Market Hours trading session until\n4:00PM.12 Third, commencing at 4:00PM with the execution of the Nasdaq Closing Cross,\nNasdaq conducts a Post-Market Hours13 trading session until 8:00 PM.14 During weekdays,"
+        },
+        {
+          "source_id": "sec-34-105199",
+          "sha256": "f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944",
+          "quote": "Session will be like the existing Post-Market Hours and Pre-Market Hours trading sessions in\nthat it will feature limited functionality to reflect that only certain rules of Reg. NMS apply and\nthe reduced trading activity. The Night Session will also feature a limited number of Order Types\nand Attributes.35 Only limit orders would be permitted during the Night Session.36 Unpriced\norders would not be permitted.37 Moreover, limit orders entered during the Night Session would\nbe subject to Limit Order Protection (\u201cLOP\u201d) as provided under subparagraph (c) of Equity 4,"
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "NYSE_ARCA-OVERNIGHT-21",
+      "venue_family": "NYSE_ARCA",
+      "session": "OVERNIGHT",
+      "open": "21:00:00",
+      "close": "00:00:00",
+      "close_next_day": true,
+      "trade_date_offset": 1,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": "LULD_OVERNIGHT_PHASE_1",
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105532",
+          "sha256": "b187a263b08b34342934c7513f382fc27eb66539badbb3c7cdfc1c963d518518",
+          "quote": "Specifically, to facilitate 23/5 Trading, the Exchange proposes to add a definition for a\nfourth trading session \u2013 the \u201cOvernight Trading Session\u201d \u2013 and to amend the definitions of\n\u201cEarly Trading Session\u201d and \u201cLate Trading Session\u201d in Rule 7.34-E(T)(a).\n5 \u201cEquity Data Plans\u201d is defined in Rule 1.1 (Definitions).4\nIn Rule 7.34-E(T)(a)(1), the Exchange proposes to add a definition for \u201cOvernight\nTrading Session\u201d and to renumber the remaining provisions of Rule 7.34-E(T)(a) accordingly.\nThe first sentence of the definition would provide that \u201cThe Overnight Trading Session will\nbegin at 9:00 p.m. Eastern Time on Sunday through Thursday and conclude at the\ncommencement of the next calendar day\u2019s Early Trading Session.\u201d\nIn addition, proposed Rule 7.34-E(T)(a)(1) would also provide that the \u201cExchange will\nbegin accepting orders for all of that trading day\u2019s trading sessions at 8:59 p.m. Eastern Time,\none minute before the Overnight Trading Session begins\u201d \u2013 not 30 minutes before trading opens,\nas the current version of the temporary rule provides.6\n Under 23/5 Trading, the Exchange\u2019s\nsystems would undergo a technical refresh during the one-hour pause in trading from 8:00 p.m.\nEastern Time on Monday through Thursday and would not be available to accept orders at 8:30\np.m. Eastern Time, but would be available to begin accepting orders for all of the trading day\u2019s\nsessions at 8:59 p.m. Eastern Time before the session starts at 9:00 p.m. Eastern Time. Proposed\nRule 7.34-E(T)(a)(1) would specify that the \u201cOvernight Trading Session will begin with\ncontinuous trading,\u201d not an opening auction.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(1), concerning the\nEarly Trading Session, to subparagraph (a)(2). The Exchange proposes to amend the first"
+        },
+        {
+          "source_id": "sec-34-105532",
+          "sha256": "b187a263b08b34342934c7513f382fc27eb66539badbb3c7cdfc1c963d518518",
+          "quote": "Specifically, proposed Rule 7.34-E(T)(c)(1)(A) would provide that Market Orders and\nPegged Orders are not eligible to participate in the Overnight Trading Session; that Market\nOrders and Pegged Orders that include a designation for the Overnight Trading Session would be\nrejected; and that Market Pegged Orders and Discretionary Pegged Orders, regardless of the\nsession designated for the order, may not be entered before or during the Overnight Trading\nSession and will be rejected. This proposed rule text is based on the current text of Rule 7.34-7\nE(T)(c)(1)(A) concerning the Exchange\u2019s Early Trading Session, without alteration except for\nreplacing \u201cEarly Trading Session\u201d with \u201cOvernight Trading Session.\u201d\nProposed Rule 7.34-E(T)(c)(1)(B) would provide that Limit Orders designated IOC will\nbe accepted if entered during the Overnight Trading Session, and will be rejected if designated\nfor execution in any trading session other than the Overnight Trading Session. This proposed\nrule text is based on the current text of Rule 7.34-E(T)(c)(1)(B) and (C), which permit the entry\nof Limit Orders designated IOC only during the session in which they will execute."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        },
+        {
+          "source_id": "sec-34-102400",
+          "sha256": "685677804713a91992a58712378a0ac19714a55b669d0996993962a287f77245",
+          "quote": "unless the Exchange determines otherwise. Under NYSE Arca Rule 7.34-E, the Exchange\u2019s pre\u0002market trading session \u2013 the \u201cEarly Trading Session\u201d - begins at 4:00 a.m. Eastern Time (\u201cE.T.\u201d)\nand concludes at the commencement of the \u201cCore Trading Session.\u201d10 The Core Trading Session\nbegins for each security at 9:30 a.m. E.T. and ends at the conclusion of Core Trading Hours or the\nCore Closing Auction, whichever comes later.11 The final, post-market trading session - the \u201cLate\n8 See Securities Exchange Act Release No. 102002 (Dec. 19, 2024), 89 FR 105650 (Dec. 27, 2024).\n9\nIn Amendment No. 2, the Exchange, in addition to incorporating the changes to the Initial Proposal set forth\nin Amendment No. 1, corrected typographical errors in the proposed preamble to NYSE Arca Rule 7.34-E and\nrevised the numbering of NYSE Arca Rule 7.34-E(d)(3). Amendment No. 2 is available at\nhttps://www.sec.gov/comments/sr-nysearca-2024-89/srnysearca202489-560875-1609542.pdf.\n10 See NYSE Arca Rule 7.34-E(a)(1).\n11 See NYSE Arca Rule 7.34-E(a)(2). NYSE Arca Rule 1.1 defines \u201cCore Trading Hours\u201d as the hours of 9:30\na.m. E.T. through 4:00 p.m. E.T. or such other hours as may be determined by the Exchange from time to\ntime.3"
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "NYSE_ARCA-OVERNIGHT-00",
+      "venue_family": "NYSE_ARCA",
+      "session": "OVERNIGHT",
+      "open": "00:00:00",
+      "close": "04:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": "LULD_OVERNIGHT_PHASE_1",
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105532",
+          "sha256": "b187a263b08b34342934c7513f382fc27eb66539badbb3c7cdfc1c963d518518",
+          "quote": "Specifically, to facilitate 23/5 Trading, the Exchange proposes to add a definition for a\nfourth trading session \u2013 the \u201cOvernight Trading Session\u201d \u2013 and to amend the definitions of\n\u201cEarly Trading Session\u201d and \u201cLate Trading Session\u201d in Rule 7.34-E(T)(a).\n5 \u201cEquity Data Plans\u201d is defined in Rule 1.1 (Definitions).4\nIn Rule 7.34-E(T)(a)(1), the Exchange proposes to add a definition for \u201cOvernight\nTrading Session\u201d and to renumber the remaining provisions of Rule 7.34-E(T)(a) accordingly.\nThe first sentence of the definition would provide that \u201cThe Overnight Trading Session will\nbegin at 9:00 p.m. Eastern Time on Sunday through Thursday and conclude at the\ncommencement of the next calendar day\u2019s Early Trading Session.\u201d\nIn addition, proposed Rule 7.34-E(T)(a)(1) would also provide that the \u201cExchange will\nbegin accepting orders for all of that trading day\u2019s trading sessions at 8:59 p.m. Eastern Time,\none minute before the Overnight Trading Session begins\u201d \u2013 not 30 minutes before trading opens,\nas the current version of the temporary rule provides.6\n Under 23/5 Trading, the Exchange\u2019s\nsystems would undergo a technical refresh during the one-hour pause in trading from 8:00 p.m.\nEastern Time on Monday through Thursday and would not be available to accept orders at 8:30\np.m. Eastern Time, but would be available to begin accepting orders for all of the trading day\u2019s\nsessions at 8:59 p.m. Eastern Time before the session starts at 9:00 p.m. Eastern Time. Proposed\nRule 7.34-E(T)(a)(1) would specify that the \u201cOvernight Trading Session will begin with\ncontinuous trading,\u201d not an opening auction.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(1), concerning the\nEarly Trading Session, to subparagraph (a)(2). The Exchange proposes to amend the first"
+        },
+        {
+          "source_id": "sec-34-105532",
+          "sha256": "b187a263b08b34342934c7513f382fc27eb66539badbb3c7cdfc1c963d518518",
+          "quote": "Specifically, proposed Rule 7.34-E(T)(c)(1)(A) would provide that Market Orders and\nPegged Orders are not eligible to participate in the Overnight Trading Session; that Market\nOrders and Pegged Orders that include a designation for the Overnight Trading Session would be\nrejected; and that Market Pegged Orders and Discretionary Pegged Orders, regardless of the\nsession designated for the order, may not be entered before or during the Overnight Trading\nSession and will be rejected. This proposed rule text is based on the current text of Rule 7.34-7\nE(T)(c)(1)(A) concerning the Exchange\u2019s Early Trading Session, without alteration except for\nreplacing \u201cEarly Trading Session\u201d with \u201cOvernight Trading Session.\u201d\nProposed Rule 7.34-E(T)(c)(1)(B) would provide that Limit Orders designated IOC will\nbe accepted if entered during the Overnight Trading Session, and will be rejected if designated\nfor execution in any trading session other than the Overnight Trading Session. This proposed\nrule text is based on the current text of Rule 7.34-E(T)(c)(1)(B) and (C), which permit the entry\nof Limit Orders designated IOC only during the session in which they will execute."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        },
+        {
+          "source_id": "sec-34-102400",
+          "sha256": "685677804713a91992a58712378a0ac19714a55b669d0996993962a287f77245",
+          "quote": "unless the Exchange determines otherwise. Under NYSE Arca Rule 7.34-E, the Exchange\u2019s pre\u0002market trading session \u2013 the \u201cEarly Trading Session\u201d - begins at 4:00 a.m. Eastern Time (\u201cE.T.\u201d)\nand concludes at the commencement of the \u201cCore Trading Session.\u201d10 The Core Trading Session\nbegins for each security at 9:30 a.m. E.T. and ends at the conclusion of Core Trading Hours or the\nCore Closing Auction, whichever comes later.11 The final, post-market trading session - the \u201cLate\n8 See Securities Exchange Act Release No. 102002 (Dec. 19, 2024), 89 FR 105650 (Dec. 27, 2024).\n9\nIn Amendment No. 2, the Exchange, in addition to incorporating the changes to the Initial Proposal set forth\nin Amendment No. 1, corrected typographical errors in the proposed preamble to NYSE Arca Rule 7.34-E and\nrevised the numbering of NYSE Arca Rule 7.34-E(d)(3). Amendment No. 2 is available at\nhttps://www.sec.gov/comments/sr-nysearca-2024-89/srnysearca202489-560875-1609542.pdf.\n10 See NYSE Arca Rule 7.34-E(a)(1).\n11 See NYSE Arca Rule 7.34-E(a)(2). NYSE Arca Rule 1.1 defines \u201cCore Trading Hours\u201d as the hours of 9:30\na.m. E.T. through 4:00 p.m. E.T. or such other hours as may be determined by the Exchange from time to\ntime.3"
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "NYSE_ARCA-PRE_MARKET-04",
+      "venue_family": "NYSE_ARCA",
+      "session": "PRE_MARKET",
+      "open": "04:00:00",
+      "close": "09:30:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105532",
+          "sha256": "b187a263b08b34342934c7513f382fc27eb66539badbb3c7cdfc1c963d518518",
+          "quote": "Rule 7.34-E(T)(a)(1) would specify that the \u201cOvernight Trading Session will begin with\ncontinuous trading,\u201d not an opening auction.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(1), concerning the\nEarly Trading Session, to subparagraph (a)(2). The Exchange proposes to amend the first\nsentence to provide that the \u201cEarly Trading Session will begin at 4:00 a.m. Eastern Time and\nconclude at the commencement of the Core Trading Session.\u201d The Exchange also proposes to\nremove the second sentence, which provides that the Exchange \u201cwill begin accepting orders 30\nminutes before the Early Trading Session begins,\u201d as inconsistent with the proposed revision to\n6 See current Rule 7.34-E(T)(a)(1), providing that \u201cThe Exchange will begin accepting orders 30 minutes\nbefore the Early Trading Session begins.\u201d5\nsubparagraph (a)(1) specifying that the Exchange will begin accepting orders for all of the\ntrading day\u2019s trading sessions at 8:59 p.m. Eastern Time.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(2), concerning the\nCore Trading Session, to subparagraph (a)(3). The Exchange proposes no other changes to that\nprovision.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(3), concerning the\nLate Trading Session, to subparagraph (a)(4). The Exchange proposes to amend that provision to\nspecify that the \u201cLate Trading Session will begin following the conclusion of the Core Trading\nSession and conclude at 8:00 p.m. Eastern Time,\u201d and to delete the remainder of the current text.\nThe Exchange also proposes to add subparagraph (a)(5) of Rule 7.34-E(T), titled \u201cNote\nabout Holidays,\u201d which would provide: \u201cIf the Exchange is closed for a holiday falling between\nMonday and Friday, the Exchange will conclude its Late Trading Session the evening before the\nholiday and will commence the next Overnight Trading Session at 9:00 p.m. Eastern Time on the\nevening of the holiday.\u201d"
+        },
+        {
+          "source_id": "sec-34-105532",
+          "sha256": "b187a263b08b34342934c7513f382fc27eb66539badbb3c7cdfc1c963d518518",
+          "quote": "Specifically, proposed Rule 7.34-E(T)(c)(1)(A) would provide that Market Orders and\nPegged Orders are not eligible to participate in the Overnight Trading Session; that Market\nOrders and Pegged Orders that include a designation for the Overnight Trading Session would be\nrejected; and that Market Pegged Orders and Discretionary Pegged Orders, regardless of the\nsession designated for the order, may not be entered before or during the Overnight Trading\nSession and will be rejected. This proposed rule text is based on the current text of Rule 7.34-7\nE(T)(c)(1)(A) concerning the Exchange\u2019s Early Trading Session, without alteration except for\nreplacing \u201cEarly Trading Session\u201d with \u201cOvernight Trading Session.\u201d\nProposed Rule 7.34-E(T)(c)(1)(B) would provide that Limit Orders designated IOC will\nbe accepted if entered during the Overnight Trading Session, and will be rejected if designated\nfor execution in any trading session other than the Overnight Trading Session. This proposed\nrule text is based on the current text of Rule 7.34-E(T)(c)(1)(B) and (C), which permit the entry\nof Limit Orders designated IOC only during the session in which they will execute."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        },
+        {
+          "source_id": "sec-34-102400",
+          "sha256": "685677804713a91992a58712378a0ac19714a55b669d0996993962a287f77245",
+          "quote": "unless the Exchange determines otherwise. Under NYSE Arca Rule 7.34-E, the Exchange\u2019s pre\u0002market trading session \u2013 the \u201cEarly Trading Session\u201d - begins at 4:00 a.m. Eastern Time (\u201cE.T.\u201d)\nand concludes at the commencement of the \u201cCore Trading Session.\u201d10 The Core Trading Session\nbegins for each security at 9:30 a.m. E.T. and ends at the conclusion of Core Trading Hours or the\nCore Closing Auction, whichever comes later.11 The final, post-market trading session - the \u201cLate\n8 See Securities Exchange Act Release No. 102002 (Dec. 19, 2024), 89 FR 105650 (Dec. 27, 2024).\n9\nIn Amendment No. 2, the Exchange, in addition to incorporating the changes to the Initial Proposal set forth\nin Amendment No. 1, corrected typographical errors in the proposed preamble to NYSE Arca Rule 7.34-E and\nrevised the numbering of NYSE Arca Rule 7.34-E(d)(3). Amendment No. 2 is available at\nhttps://www.sec.gov/comments/sr-nysearca-2024-89/srnysearca202489-560875-1609542.pdf.\n10 See NYSE Arca Rule 7.34-E(a)(1).\n11 See NYSE Arca Rule 7.34-E(a)(2). NYSE Arca Rule 1.1 defines \u201cCore Trading Hours\u201d as the hours of 9:30\na.m. E.T. through 4:00 p.m. E.T. or such other hours as may be determined by the Exchange from time to\ntime.3"
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "NYSE_ARCA-REGULAR-09",
+      "venue_family": "NYSE_ARCA",
+      "session": "REGULAR",
+      "open": "09:30:00",
+      "close": "16:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT",
+        "MARKET"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105532",
+          "sha256": "b187a263b08b34342934c7513f382fc27eb66539badbb3c7cdfc1c963d518518",
+          "quote": "Rule 7.34-E(T)(a)(1) would specify that the \u201cOvernight Trading Session will begin with\ncontinuous trading,\u201d not an opening auction.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(1), concerning the\nEarly Trading Session, to subparagraph (a)(2). The Exchange proposes to amend the first\nsentence to provide that the \u201cEarly Trading Session will begin at 4:00 a.m. Eastern Time and\nconclude at the commencement of the Core Trading Session.\u201d The Exchange also proposes to\nremove the second sentence, which provides that the Exchange \u201cwill begin accepting orders 30\nminutes before the Early Trading Session begins,\u201d as inconsistent with the proposed revision to\n6 See current Rule 7.34-E(T)(a)(1), providing that \u201cThe Exchange will begin accepting orders 30 minutes\nbefore the Early Trading Session begins.\u201d5\nsubparagraph (a)(1) specifying that the Exchange will begin accepting orders for all of the\ntrading day\u2019s trading sessions at 8:59 p.m. Eastern Time.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(2), concerning the\nCore Trading Session, to subparagraph (a)(3). The Exchange proposes no other changes to that\nprovision.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(3), concerning the\nLate Trading Session, to subparagraph (a)(4). The Exchange proposes to amend that provision to\nspecify that the \u201cLate Trading Session will begin following the conclusion of the Core Trading\nSession and conclude at 8:00 p.m. Eastern Time,\u201d and to delete the remainder of the current text.\nThe Exchange also proposes to add subparagraph (a)(5) of Rule 7.34-E(T), titled \u201cNote\nabout Holidays,\u201d which would provide: \u201cIf the Exchange is closed for a holiday falling between\nMonday and Friday, the Exchange will conclude its Late Trading Session the evening before the\nholiday and will commence the next Overnight Trading Session at 9:00 p.m. Eastern Time on the\nevening of the holiday.\u201d"
+        },
+        {
+          "source_id": "sec-34-105532",
+          "sha256": "b187a263b08b34342934c7513f382fc27eb66539badbb3c7cdfc1c963d518518",
+          "quote": "Specifically, proposed Rule 7.34-E(T)(c)(1)(A) would provide that Market Orders and\nPegged Orders are not eligible to participate in the Overnight Trading Session; that Market\nOrders and Pegged Orders that include a designation for the Overnight Trading Session would be\nrejected; and that Market Pegged Orders and Discretionary Pegged Orders, regardless of the\nsession designated for the order, may not be entered before or during the Overnight Trading\nSession and will be rejected. This proposed rule text is based on the current text of Rule 7.34-7\nE(T)(c)(1)(A) concerning the Exchange\u2019s Early Trading Session, without alteration except for\nreplacing \u201cEarly Trading Session\u201d with \u201cOvernight Trading Session.\u201d\nProposed Rule 7.34-E(T)(c)(1)(B) would provide that Limit Orders designated IOC will\nbe accepted if entered during the Overnight Trading Session, and will be rejected if designated\nfor execution in any trading session other than the Overnight Trading Session. This proposed\nrule text is based on the current text of Rule 7.34-E(T)(c)(1)(B) and (C), which permit the entry\nof Limit Orders designated IOC only during the session in which they will execute."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        },
+        {
+          "source_id": "sec-34-102400",
+          "sha256": "685677804713a91992a58712378a0ac19714a55b669d0996993962a287f77245",
+          "quote": "unless the Exchange determines otherwise. Under NYSE Arca Rule 7.34-E, the Exchange\u2019s pre\u0002market trading session \u2013 the \u201cEarly Trading Session\u201d - begins at 4:00 a.m. Eastern Time (\u201cE.T.\u201d)\nand concludes at the commencement of the \u201cCore Trading Session.\u201d10 The Core Trading Session\nbegins for each security at 9:30 a.m. E.T. and ends at the conclusion of Core Trading Hours or the\nCore Closing Auction, whichever comes later.11 The final, post-market trading session - the \u201cLate\n8 See Securities Exchange Act Release No. 102002 (Dec. 19, 2024), 89 FR 105650 (Dec. 27, 2024).\n9\nIn Amendment No. 2, the Exchange, in addition to incorporating the changes to the Initial Proposal set forth\nin Amendment No. 1, corrected typographical errors in the proposed preamble to NYSE Arca Rule 7.34-E and\nrevised the numbering of NYSE Arca Rule 7.34-E(d)(3). Amendment No. 2 is available at\nhttps://www.sec.gov/comments/sr-nysearca-2024-89/srnysearca202489-560875-1609542.pdf.\n10 See NYSE Arca Rule 7.34-E(a)(1).\n11 See NYSE Arca Rule 7.34-E(a)(2). NYSE Arca Rule 1.1 defines \u201cCore Trading Hours\u201d as the hours of 9:30\na.m. E.T. through 4:00 p.m. E.T. or such other hours as may be determined by the Exchange from time to\ntime.3"
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "NYSE_ARCA-POST_MARKET-16",
+      "venue_family": "NYSE_ARCA",
+      "session": "POST_MARKET",
+      "open": "16:00:00",
+      "close": "20:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105532",
+          "sha256": "b187a263b08b34342934c7513f382fc27eb66539badbb3c7cdfc1c963d518518",
+          "quote": "Rule 7.34-E(T)(a)(1) would specify that the \u201cOvernight Trading Session will begin with\ncontinuous trading,\u201d not an opening auction.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(1), concerning the\nEarly Trading Session, to subparagraph (a)(2). The Exchange proposes to amend the first\nsentence to provide that the \u201cEarly Trading Session will begin at 4:00 a.m. Eastern Time and\nconclude at the commencement of the Core Trading Session.\u201d The Exchange also proposes to\nremove the second sentence, which provides that the Exchange \u201cwill begin accepting orders 30\nminutes before the Early Trading Session begins,\u201d as inconsistent with the proposed revision to\n6 See current Rule 7.34-E(T)(a)(1), providing that \u201cThe Exchange will begin accepting orders 30 minutes\nbefore the Early Trading Session begins.\u201d5\nsubparagraph (a)(1) specifying that the Exchange will begin accepting orders for all of the\ntrading day\u2019s trading sessions at 8:59 p.m. Eastern Time.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(2), concerning the\nCore Trading Session, to subparagraph (a)(3). The Exchange proposes no other changes to that\nprovision.\nThe Exchange proposes to move the current text of Rule 7.34-E(T)(a)(3), concerning the\nLate Trading Session, to subparagraph (a)(4). The Exchange proposes to amend that provision to\nspecify that the \u201cLate Trading Session will begin following the conclusion of the Core Trading\nSession and conclude at 8:00 p.m. Eastern Time,\u201d and to delete the remainder of the current text.\nThe Exchange also proposes to add subparagraph (a)(5) of Rule 7.34-E(T), titled \u201cNote\nabout Holidays,\u201d which would provide: \u201cIf the Exchange is closed for a holiday falling between\nMonday and Friday, the Exchange will conclude its Late Trading Session the evening before the\nholiday and will commence the next Overnight Trading Session at 9:00 p.m. Eastern Time on the\nevening of the holiday.\u201d"
+        },
+        {
+          "source_id": "sec-34-105532",
+          "sha256": "b187a263b08b34342934c7513f382fc27eb66539badbb3c7cdfc1c963d518518",
+          "quote": "Specifically, proposed Rule 7.34-E(T)(c)(1)(A) would provide that Market Orders and\nPegged Orders are not eligible to participate in the Overnight Trading Session; that Market\nOrders and Pegged Orders that include a designation for the Overnight Trading Session would be\nrejected; and that Market Pegged Orders and Discretionary Pegged Orders, regardless of the\nsession designated for the order, may not be entered before or during the Overnight Trading\nSession and will be rejected. This proposed rule text is based on the current text of Rule 7.34-7\nE(T)(c)(1)(A) concerning the Exchange\u2019s Early Trading Session, without alteration except for\nreplacing \u201cEarly Trading Session\u201d with \u201cOvernight Trading Session.\u201d\nProposed Rule 7.34-E(T)(c)(1)(B) would provide that Limit Orders designated IOC will\nbe accepted if entered during the Overnight Trading Session, and will be rejected if designated\nfor execution in any trading session other than the Overnight Trading Session. This proposed\nrule text is based on the current text of Rule 7.34-E(T)(c)(1)(B) and (C), which permit the entry\nof Limit Orders designated IOC only during the session in which they will execute."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        },
+        {
+          "source_id": "sec-34-102400",
+          "sha256": "685677804713a91992a58712378a0ac19714a55b669d0996993962a287f77245",
+          "quote": "unless the Exchange determines otherwise. Under NYSE Arca Rule 7.34-E, the Exchange\u2019s pre\u0002market trading session \u2013 the \u201cEarly Trading Session\u201d - begins at 4:00 a.m. Eastern Time (\u201cE.T.\u201d)\nand concludes at the commencement of the \u201cCore Trading Session.\u201d10 The Core Trading Session\nbegins for each security at 9:30 a.m. E.T. and ends at the conclusion of Core Trading Hours or the\nCore Closing Auction, whichever comes later.11 The final, post-market trading session - the \u201cLate\n8 See Securities Exchange Act Release No. 102002 (Dec. 19, 2024), 89 FR 105650 (Dec. 27, 2024).\n9\nIn Amendment No. 2, the Exchange, in addition to incorporating the changes to the Initial Proposal set forth\nin Amendment No. 1, corrected typographical errors in the proposed preamble to NYSE Arca Rule 7.34-E and\nrevised the numbering of NYSE Arca Rule 7.34-E(d)(3). Amendment No. 2 is available at\nhttps://www.sec.gov/comments/sr-nysearca-2024-89/srnysearca202489-560875-1609542.pdf.\n10 See NYSE Arca Rule 7.34-E(a)(1).\n11 See NYSE Arca Rule 7.34-E(a)(2). NYSE Arca Rule 1.1 defines \u201cCore Trading Hours\u201d as the hours of 9:30\na.m. E.T. through 4:00 p.m. E.T. or such other hours as may be determined by the Exchange from time to\ntime.3"
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "CBOE_EDGX-OVERNIGHT-21",
+      "venue_family": "CBOE_EDGX",
+      "session": "OVERNIGHT",
+      "open": "21:00:00",
+      "close": "00:00:00",
+      "close_next_day": true,
+      "trade_date_offset": 1,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": "LULD_OVERNIGHT_PHASE_1",
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "First, the Exchange proposes to expand the Pre-Opening Session under Rule 1.5(s) from\n8:00 a.m. to 4:00 a.m., covering the period from 4:00 a.m. to 9:30 a.m. Because this expansion\nabsorbs the period currently covered by the Early Trading Session under Rule 1.5(jj), the\nExchange also proposes to delete the \u201cEarly Trading Session\u201d definition and replace it with a\nnew defined term, \u201cOvernight Trading Session.\u201d\nAs proposed, the Overnight Trading Session shall mean the time between 9:00 p.m. on\nany night preceding a business day31 and 4:00 a.m. on the following calendar day. Rather than\ndefining the Overnight Trading Session by reference to specific calendar days of the week (e.g.,\nSunday through Thursday), the proposed definition is anchored to the concept of a \u201cnight\n31 See proposed Rule 11.1(b). A business day is any day the Exchange is open for trading, which includes any\nMonday, Tuesday, Wednesday, Thursday, and Friday, other than a holiday. 7\npreceding a business day.\u201d This approach provides that the Overnight Trading Session is\ntriggered by the existence of an upcoming trading day rather than by enumeration of calendar\ndays, providing a more durable and flexible framework that is consistent with the Exchange\u2019s\nproposed Order Acceptance Queueing Time definition in proposed Rule 1.5(kk), as discussed\nbelow, and that accommodates changes to the Exchange\u2019s trading calendar (including holidays\nand other non-business days) without requiring conforming amendments to the session definition\nitself. For example, when a holiday falls on a Monday, there is no night preceding a business day\non the prior Sunday and therefore no Overnight Trading Session will commence that Sunday\nevening, consistent with the Exchange\u2019s proposed holiday schedule under Rule 11.1(b). As\ndiscussed further below under \u201cContingency on Industry Readiness,\u201d the Exchange shall not\ncommence operation of the Overnight Trading Session until specified Equity Data Plan readiness\nconditions have been satisfied. The proposed term would provide \u201cOvernight Trading Session\u201d\nshall mean the time between 9:00 p.m. on any night preceding a business day, as provided in\nRule 11.1(b), and 4:00 a.m. Eastern Time on the following calendar day. For the avoidance of"
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "The Exchange proposes conforming amendments to Rule 11.8 to replace references to the\nEarly Trading Session with the Overnight Trading Session across each order type that currently\nspecifies session eligibility, including Limit Orders, ISOs, MidPoint Peg Orders,36 Market Maker\nPeg Orders,37 Supplemental Peg Orders,38 and MidPoint Discretionary Orders.39\nOutside of Regular Trading Hours, only Limit Orders are eligible for execution. Under\nproposed Rule 11.8(a)(6), a Limit Order may be eligible for execution during the Overnight\nTrading Session, Pre-Opening Session, Regular Session, Regular Trading Hours, and the Post\u0002Closing Session. This is consistent with the other order types eligible outside of Regular Trading\nHours; ISOs must be Limit Orders by definition, and Market Maker Peg Orders, Supplemental\nPeg Orders, and MidPoint Discretionary Orders are each expressly defined as or characterized as\nLimit Orders under their respective provisions."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "CBOE_EDGX-OVERNIGHT-00",
+      "venue_family": "CBOE_EDGX",
+      "session": "OVERNIGHT",
+      "open": "00:00:00",
+      "close": "04:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": "LULD_OVERNIGHT_PHASE_1",
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "First, the Exchange proposes to expand the Pre-Opening Session under Rule 1.5(s) from\n8:00 a.m. to 4:00 a.m., covering the period from 4:00 a.m. to 9:30 a.m. Because this expansion\nabsorbs the period currently covered by the Early Trading Session under Rule 1.5(jj), the\nExchange also proposes to delete the \u201cEarly Trading Session\u201d definition and replace it with a\nnew defined term, \u201cOvernight Trading Session.\u201d\nAs proposed, the Overnight Trading Session shall mean the time between 9:00 p.m. on\nany night preceding a business day31 and 4:00 a.m. on the following calendar day. Rather than\ndefining the Overnight Trading Session by reference to specific calendar days of the week (e.g.,\nSunday through Thursday), the proposed definition is anchored to the concept of a \u201cnight\n31 See proposed Rule 11.1(b). A business day is any day the Exchange is open for trading, which includes any\nMonday, Tuesday, Wednesday, Thursday, and Friday, other than a holiday. 7\npreceding a business day.\u201d This approach provides that the Overnight Trading Session is\ntriggered by the existence of an upcoming trading day rather than by enumeration of calendar\ndays, providing a more durable and flexible framework that is consistent with the Exchange\u2019s\nproposed Order Acceptance Queueing Time definition in proposed Rule 1.5(kk), as discussed\nbelow, and that accommodates changes to the Exchange\u2019s trading calendar (including holidays\nand other non-business days) without requiring conforming amendments to the session definition\nitself. For example, when a holiday falls on a Monday, there is no night preceding a business day\non the prior Sunday and therefore no Overnight Trading Session will commence that Sunday\nevening, consistent with the Exchange\u2019s proposed holiday schedule under Rule 11.1(b). As\ndiscussed further below under \u201cContingency on Industry Readiness,\u201d the Exchange shall not\ncommence operation of the Overnight Trading Session until specified Equity Data Plan readiness\nconditions have been satisfied. The proposed term would provide \u201cOvernight Trading Session\u201d\nshall mean the time between 9:00 p.m. on any night preceding a business day, as provided in\nRule 11.1(b), and 4:00 a.m. Eastern Time on the following calendar day. For the avoidance of"
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "The Exchange proposes conforming amendments to Rule 11.8 to replace references to the\nEarly Trading Session with the Overnight Trading Session across each order type that currently\nspecifies session eligibility, including Limit Orders, ISOs, MidPoint Peg Orders,36 Market Maker\nPeg Orders,37 Supplemental Peg Orders,38 and MidPoint Discretionary Orders.39\nOutside of Regular Trading Hours, only Limit Orders are eligible for execution. Under\nproposed Rule 11.8(a)(6), a Limit Order may be eligible for execution during the Overnight\nTrading Session, Pre-Opening Session, Regular Session, Regular Trading Hours, and the Post\u0002Closing Session. This is consistent with the other order types eligible outside of Regular Trading\nHours; ISOs must be Limit Orders by definition, and Market Maker Peg Orders, Supplemental\nPeg Orders, and MidPoint Discretionary Orders are each expressly defined as or characterized as\nLimit Orders under their respective provisions."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "CBOE_EDGX-PRE_MARKET-04",
+      "venue_family": "CBOE_EDGX",
+      "session": "PRE_MARKET",
+      "open": "04:00:00",
+      "close": "09:30:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "on each business day, including the Overnight Trading Session on the preceding calendar day.\nUnder the proposed 23x5 framework, the trading day will be structured as follows. The\nOvernight Trading Session will run from 9:00 p.m. to 4:00 a.m., followed by the Pre-Opening\nSession from 4:00 a.m. to 9:30 a.m., Regular Trading Hours from 9:30 a.m. to 4:00 p.m., and the\nPost-Closing Session from 4:00 p.m. to 8:00 p.m. Between 8:00 p.m. and 9:00 p.m. each\nweekday, the Exchange will pause trading to conduct maintenance, testing, and processing of\ncorporate actions (such as mergers, stock splits, and dividends) that become effective the\nfollowing trading day. This pause also provides market participants with time to process and\nclear trades before the start of a new trading day. For dates on which the Exchange is not open\nfor business under Rule 11.1(b), the market closure will be effective at 8:00 p.m. on the calendar\nday preceding the closure date. For Early Market Close days,35 the closure will instead be\neffective at 5:00 p.m. on the calendar day preceding the closure date. In either case, the\nExchange will re-open at 9:00 p.m. on the closure date, unless the closure date is immediately\nfollowed by a non-business day, in which case the Exchange will re-open at 9:00 p.m. on the day\npreceding the next business day."
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "The Exchange proposes conforming amendments to Rule 11.8 to replace references to the\nEarly Trading Session with the Overnight Trading Session across each order type that currently\nspecifies session eligibility, including Limit Orders, ISOs, MidPoint Peg Orders,36 Market Maker\nPeg Orders,37 Supplemental Peg Orders,38 and MidPoint Discretionary Orders.39\nOutside of Regular Trading Hours, only Limit Orders are eligible for execution. Under\nproposed Rule 11.8(a)(6), a Limit Order may be eligible for execution during the Overnight\nTrading Session, Pre-Opening Session, Regular Session, Regular Trading Hours, and the Post\u0002Closing Session. This is consistent with the other order types eligible outside of Regular Trading\nHours; ISOs must be Limit Orders by definition, and Market Maker Peg Orders, Supplemental\nPeg Orders, and MidPoint Discretionary Orders are each expressly defined as or characterized as\nLimit Orders under their respective provisions."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "CBOE_EDGX-REGULAR-09",
+      "venue_family": "CBOE_EDGX",
+      "session": "REGULAR",
+      "open": "09:30:00",
+      "close": "16:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT",
+        "MARKET"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "on each business day, including the Overnight Trading Session on the preceding calendar day.\nUnder the proposed 23x5 framework, the trading day will be structured as follows. The\nOvernight Trading Session will run from 9:00 p.m. to 4:00 a.m., followed by the Pre-Opening\nSession from 4:00 a.m. to 9:30 a.m., Regular Trading Hours from 9:30 a.m. to 4:00 p.m., and the\nPost-Closing Session from 4:00 p.m. to 8:00 p.m. Between 8:00 p.m. and 9:00 p.m. each\nweekday, the Exchange will pause trading to conduct maintenance, testing, and processing of\ncorporate actions (such as mergers, stock splits, and dividends) that become effective the\nfollowing trading day. This pause also provides market participants with time to process and\nclear trades before the start of a new trading day. For dates on which the Exchange is not open\nfor business under Rule 11.1(b), the market closure will be effective at 8:00 p.m. on the calendar\nday preceding the closure date. For Early Market Close days,35 the closure will instead be\neffective at 5:00 p.m. on the calendar day preceding the closure date. In either case, the\nExchange will re-open at 9:00 p.m. on the closure date, unless the closure date is immediately\nfollowed by a non-business day, in which case the Exchange will re-open at 9:00 p.m. on the day\npreceding the next business day."
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "The Exchange proposes conforming amendments to Rule 11.8 to replace references to the\nEarly Trading Session with the Overnight Trading Session across each order type that currently\nspecifies session eligibility, including Limit Orders, ISOs, MidPoint Peg Orders,36 Market Maker\nPeg Orders,37 Supplemental Peg Orders,38 and MidPoint Discretionary Orders.39\nOutside of Regular Trading Hours, only Limit Orders are eligible for execution. Under\nproposed Rule 11.8(a)(6), a Limit Order may be eligible for execution during the Overnight\nTrading Session, Pre-Opening Session, Regular Session, Regular Trading Hours, and the Post\u0002Closing Session. This is consistent with the other order types eligible outside of Regular Trading\nHours; ISOs must be Limit Orders by definition, and Market Maker Peg Orders, Supplemental\nPeg Orders, and MidPoint Discretionary Orders are each expressly defined as or characterized as\nLimit Orders under their respective provisions."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    },
+    {
+      "row_id": "CBOE_EDGX-POST_MARKET-16",
+      "venue_family": "CBOE_EDGX",
+      "session": "POST_MARKET",
+      "open": "16:00:00",
+      "close": "20:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "on each business day, including the Overnight Trading Session on the preceding calendar day.\nUnder the proposed 23x5 framework, the trading day will be structured as follows. The\nOvernight Trading Session will run from 9:00 p.m. to 4:00 a.m., followed by the Pre-Opening\nSession from 4:00 a.m. to 9:30 a.m., Regular Trading Hours from 9:30 a.m. to 4:00 p.m., and the\nPost-Closing Session from 4:00 p.m. to 8:00 p.m. Between 8:00 p.m. and 9:00 p.m. each\nweekday, the Exchange will pause trading to conduct maintenance, testing, and processing of\ncorporate actions (such as mergers, stock splits, and dividends) that become effective the\nfollowing trading day. This pause also provides market participants with time to process and\nclear trades before the start of a new trading day. For dates on which the Exchange is not open\nfor business under Rule 11.1(b), the market closure will be effective at 8:00 p.m. on the calendar\nday preceding the closure date. For Early Market Close days,35 the closure will instead be\neffective at 5:00 p.m. on the calendar day preceding the closure date. In either case, the\nExchange will re-open at 9:00 p.m. on the closure date, unless the closure date is immediately\nfollowed by a non-business day, in which case the Exchange will re-open at 9:00 p.m. on the day\npreceding the next business day."
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "The Exchange proposes conforming amendments to Rule 11.8 to replace references to the\nEarly Trading Session with the Overnight Trading Session across each order type that currently\nspecifies session eligibility, including Limit Orders, ISOs, MidPoint Peg Orders,36 Market Maker\nPeg Orders,37 Supplemental Peg Orders,38 and MidPoint Discretionary Orders.39\nOutside of Regular Trading Hours, only Limit Orders are eligible for execution. Under\nproposed Rule 11.8(a)(6), a Limit Order may be eligible for execution during the Overnight\nTrading Session, Pre-Opening Session, Regular Session, Regular Trading Hours, and the Post\u0002Closing Session. This is consistent with the other order types eligible outside of Regular Trading\nHours; ISOs must be Limit Orders by definition, and Market Maker Peg Orders, Supplemental\nPeg Orders, and MidPoint Discretionary Orders are each expressly defined as or characterized as\nLimit Orders under their respective provisions."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED"
+    }
+  ],
+  "band_rules": [
+    {
+      "rule_id": "LULD_OVERNIGHT_PHASE_1",
+      "percentage": "0.20",
+      "last_round_lot_reference_time": "19:45:00",
+      "low_close_threshold": "1.00",
+      "low_close_minimum_offset": "1.00",
+      "other_minimum_offset": "3.00",
+      "leverage_adjusted": true,
+      "protected_open": "21:00:00",
+      "protected_close": "04:00:00",
+      "automatic_pause_at_band": false,
+      "reject_during_regulatory_halt": true,
+      "sources": [
+        {
+          "source_id": "sec-34-106042",
+          "sha256": "64062524ef40a58ecbebcd173393fca20b45e1bc5bd3424f3be244a0b880e0cb",
+          "quote": "9 Additional information regarding Amendment No. 27 can be found in the Notice. See Notice, supra note\n6.\n10 See Notice, supra note 6 at 33776. The Participants state that the 9:00 p.m. Eastern Time commencement\nof the Overnight Protected Hours corresponds to the time at which the Processors will open for overnight\ntrading, thereby ensuring that the LULD mechanism is operative from the moment overnight trading\nactivity becomes available through the consolidated market data infrastructure. The Participants further\nstate that the 4:00 a.m. Eastern Time conclusion of the Overnight Protected Hours was selected to\naccommodate the well-established practice of issuers releasing earnings announcements, material\ncorporate disclosures, and other price-sensitive information during pre-market hours in advance of the\nRegular Trading Session. By terminating Overnight Protected Hours at 4:00 a.m. Eastern Time, the\nParticipants state that they intend for market participants to be able to incorporate newly disclosed\ninformation into securities prices without the constraints of pricing bands based on the prior day\u2019s activity.\nSee id.4\nmaintain, and enforce written policies and procedures that are reasonably designed to prevent\ntrades outside of such Overnight Price Bands.11\nThe proposed amendments for Phase 1 include the following key aspects:\n(1) The Primary Listing Exchange for each NMS Stock will calculate and\ndisseminate to the Processors an Overnight Lower Price Band and an Overnight Upper Price\nBand to be applied during Overnight Protected Hours for NMS Stocks.12 The Overnight Price\nBands will be based on two reference prices,\n13 as adjusted for any relevant corporate actions: (i)\nthe official closing price of a stock as reported by the listing market for such NMS Stock\n(\u201cClosing Price\u201d); and (ii) the consolidated last round lot sale as of 7:45 p.m. Eastern Time, with\nthe Overnight Lower Price Band being 20% lower than the lower of the reference prices, and\nthe Overnight Upper Price Band being 20% greater than the greater of the reference prices; the\nOvernight Percentage Parameter for a leveraged ETP will be 20%, multiplied by the ETP\u2019s\nleverage ratio.14 For NMS Stocks with a Closing Price of less than $1.00, the minimum\nOvernight Upper Price Band and minimum Overnight Lower Price Band thresholds will each be\n$1.00 from the applicable reference price; for NMS Stocks with a Closing Price of $1.00 or\nmore, the minimum Overnight Upper Price Band and minimum Overnight Lower Price Band\n\n11 See id.\n12 See id.\n13 See id. The Participants state that the use of dual reference prices is designed to mitigate the risks\nassociated with reliance on a single closing price that may become stale or unrepresentative of current\nmarket conditions by the time overnight trading commences, and that material information is frequently\ndisseminated after the close of the Regular Trading Session, and post-market trading activity may result in\nprices that differ meaningfully from the Closing Price. See id. at 33777.\n14 See id. at 33776. The Participants selected a Percentage Parameter of 20% for Overnight Price Bands to\nalign with the 20% static band protections currently employed by ATSs for overnight trading. See id. at\n33777.5\nthresholds will each be $3.00 from the applicable reference price.15 The Minimum Price Band\nthresholds for a leveraged ETP will be multiplied by the leverage ratio of such product.16\n(2) Primary Listing Exchanges will transmit the calculated Overnight Price Bands to\nthe Processors no later than 8:55 p.m. Eastern Time, and the Processors will disseminate such\nbands to the public prior to 9:00 p.m. Eastern Time.17\n(3) All trading centers in NMS Stocks that are operative during Overnight Protected\nHours, must establish, maintain, and enforce written policies and procedures that are reasonably\ndesigned to prevent both trades and the display of prices outside the Overnight Price Bands\nduring Overnight Protected Hours.\n(4) There will not be automatic Trading Pauses during the Overnight Protected\nHours if an Overnight Price Band is hit,\n18 however, the Primary Listing Exchange of a stock\nmay declare a Regulatory Halt when warranted to maintain a fair and orderly market, in\naccordance with its rules, including when orders are consistently being placed outside the bands\nor the price bands are otherwise limiting price discovery.\n19 The Primary Listing Exchange will\nnotify the Processor if it declares a Regulatory Halt.\n20 During a Regulatory Halt during\nOvernight Protected Hours, Participants will reject orders. Any NMS Stock subject to a\n\n15 See id. at 33776.\n16 See id.\n17 See id.\n18 During Regular Trading Hours, a Primary Listing Exchange must declare a Trading Pause if an NMS\nStock does not exit a Limit State with 15 seconds of entry and may declare a Trading Pause if an NMS\nStock is in a Straddle State. See LULD Plan Section VII(A)(1).\n19 See Notice, supra note 6 at 33776, 33777-78.\n20 See id. at 33776. The Participants state that Primary Listing Exchanges anticipate using halt codes"
+        }
+      ]
+    }
+  ]
 }

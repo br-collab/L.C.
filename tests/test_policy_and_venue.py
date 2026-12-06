@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 
 import pytest
@@ -391,3 +391,39 @@ def test_notional_basis_is_binding_but_quantity_estimate_is_not() -> None:
 def test_closed_session_refuses_execution() -> None:
     outcome = _application(terms=_terms(session_activity_permitted=False), price=Decimal(100))
     assert outcome.reason.startswith("SESSION_CLOSED")
+
+
+def test_venue_states_night_date_independently_of_order_context() -> None:
+
+    order = _venue_order()
+    venue = VenueEmulator(seed=901).execute(
+        order,
+        outcome=VenueOutcome.FILL,
+        event_time=datetime.fromisoformat("2026-12-06T21:05:00-05:00").astimezone(UTC),
+    )
+    assert isinstance(venue.event, Recorded) and isinstance(venue.report, Recorded)
+    assert venue.event.value.session.business_date.value == date(2026, 12, 7), (
+        "VENUE_DATE_AUTHORITY must ignore the order caller's date"
+    )
+    assert venue.report.value.trade_date == date(2026, 12, 7)
+    assert venue.report.value.session is MarketSession.OVERNIGHT
+    assert venue.report.value.session_row == "NASDAQ-OVERNIGHT-21"
+    assert venue.report.value.session_table_sha256
+    assert venue.event.value.session != order.session
+
+
+def test_conflicting_venue_report_and_event_dates_hold_without_correction() -> None:
+    venue = VenueEmulator(seed=902).execute(
+        _venue_order(), outcome=VenueOutcome.FILL, event_time=NOW
+    )
+    assert isinstance(venue.event, Recorded) and isinstance(venue.report, Recorded)
+    report = ExecutionReport.model_validate(
+        venue.report.value.model_dump(mode="python")
+    ).model_copy(update={"trade_date": date(2026, 9, 24)})
+    execution = venue.event.value.model_copy(update={"payload_digest": digest(report)})
+    applied = apply_execution(
+        _child_register(), execution, report, actor=_actor(), event=_event(904)
+    )
+    assert (
+        applied.disposition is Disposition.HOLD and "VENUE_DATE_SESSION_CONFLICT" in applied.reason
+    ), "VENUE_DATE_SESSION_CONFLICT must refuse disagreeing authority statements"

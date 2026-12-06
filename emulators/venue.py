@@ -7,11 +7,14 @@ and never turns a no-fill outcome into an execution event.
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime
+import json
+from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 from enum import StrEnum
+from pathlib import Path
 from random import Random
-from typing import Literal, cast
+from typing import Any, Literal, cast
+from zoneinfo import ZoneInfo
 
 from cannae_kernel.absence import AbsenceKind, Absent, Recorded
 from cannae_kernel.canonical import digest
@@ -19,10 +22,12 @@ from cannae_kernel.clocks import EventTimes
 from cannae_kernel.envelopes import ExecutionEvent
 from cannae_kernel.ids import EventId, IntentId, LifecycleId, OrderId
 from cannae_kernel.provenance import Provenance
-from cannae_kernel.session import SessionContext
+from cannae_kernel.session import BusinessDate, MarketSession, SessionContext
 from pydantic import BaseModel, ConfigDict, Field
 
 __all__ = ["VenueEmulator", "VenueOrder", "VenueOutcome", "VenueResult"]
+
+_SATURDAY = 5
 
 
 class _Record(BaseModel):
@@ -56,6 +61,10 @@ class VenueExecutionReport(_Record):
     quantity: Decimal = Field(gt=0)
     price: Decimal = Field(gt=0)
     outcome: Literal["FILL", "PARTIAL_FILL", "LATE_FILL", "OVERFILL"]
+    trade_date: date | None = Field(default=None, exclude_if=lambda value: value is None)
+    session: MarketSession | None = Field(default=None, exclude_if=lambda value: value is None)
+    session_row: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    session_table_sha256: str | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class VenueResult(_Record):
@@ -78,9 +87,75 @@ def _kernel_id(prefix: str, seed: str) -> str:
 class VenueEmulator:
     """One deterministic venue whose outcome is selected explicitly for testing."""
 
-    def __init__(self, *, seed: int, venue: str = "VENUE-SYNTHETIC") -> None:
+    def __init__(
+        self, *, seed: int, venue: str = "VENUE-SYNTHETIC", venue_family: str = "NASDAQ"
+    ) -> None:
         self._seed = seed
         self._venue = venue
+        self._venue_family = venue_family
+        folder = Path(__file__).parents[1] / "lc/vendor/atreides-calendar"
+        self._source = json.loads((folder / "source.json").read_bytes())
+        raw = (folder / "us_equities.json").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != self._source["sha256"]:
+            raise ValueError("VENUE_SESSION_SOURCE checksum mismatch")
+        self._table = json.loads(raw)
+        if self._table["schema_version"] != "atreides.market_calendar/2":
+            raise ValueError("VENUE_SESSION_SOURCE requires the version 2 session table")
+        self._rows = tuple(
+            row for row in self._table["rows"] if row["venue_family"] == venue_family
+        )
+        if not self._rows:
+            raise ValueError("VENUE_FAMILY_NOT_REGISTERED")
+
+    def stated_session(self, event_time: datetime) -> tuple[SessionContext, str]:
+        """Venue authority applies its pinned rows; gates consume this statement.
+
+        Nasdaq post-trade FAQ: "transactions executed after 8:00 p.m. on a Calendar
+        Day will be considered to have a Trade Date of the next Calendar Day".
+        Pinned text SHA-256:
+        bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca.
+        Each interval and its holiday exclusion cites primary text in the table.
+        """
+        if event_time.tzinfo is None or event_time.utcoffset() is None:
+            raise ValueError("VENUE_CLOCK_NOT_ZONED")
+        local = event_time.astimezone(ZoneInfo(self._table["timezone"]))
+        row: dict[str, Any] | None = next(
+            (
+                candidate
+                for candidate in self._rows
+                if time.fromisoformat(candidate["open"]) <= local.time()
+                and (
+                    candidate["close_next_day"]
+                    or local.time() < time.fromisoformat(candidate["close"])
+                )
+            ),
+            None,
+        )
+        if row is None or row["status"] != "VERIFIED":
+            raise ValueError("SESSION_CLOSED: no verified venue session row")
+        trade_date = local.date() + timedelta(days=row["trade_date_offset"])
+        holidays = self._table["holidays"].get(str(trade_date.year))
+        if holidays is None:
+            raise ValueError("SESSION_CALENDAR_UNAVAILABLE")
+        if trade_date.weekday() >= _SATURDAY or trade_date.isoformat() in holidays:
+            raise ValueError("SESSION_CLOSED: trade date is not a business day")
+        early = self._table["early_closes"].get(str(trade_date.year))
+        if row["session"] in {"REGULAR", "POST_MARKET"} and (
+            early is None or trade_date.isoformat() in early
+        ):
+            raise ValueError("SESSION_EARLY_CLOSE_TO_VERIFY_AGAINST_PRIMARY_TEXT")
+        context = SessionContext(
+            session=MarketSession(row["session"]),
+            business_date=BusinessDate(
+                value=trade_date,
+                calendar="US_EQUITIES",
+                established_by=(
+                    f"synthetic venue {self._venue}; row {row['row_id']}; "
+                    f"Atreides {self._source['commit']}; sha256:{self._source['sha256']}"
+                ),
+            ),
+        )
+        return context, row["row_id"]
 
     def execute(
         self,
@@ -96,6 +171,7 @@ class VenueEmulator:
             )
             return VenueResult(event=absent, report=absent)
 
+        session, session_row = self.stated_session(event_time)
         rng = Random(self._seed)
         if outcome is VenueOutcome.PARTIAL_FILL:
             quantity = order.quantity / Decimal(2)
@@ -115,6 +191,10 @@ class VenueEmulator:
             venue=self._venue,
             quantity=quantity,
             price=order.limit_price,
+            trade_date=session.business_date.value,
+            session=session.session,
+            session_row=session_row,
+            session_table_sha256=self._source["sha256"],
             outcome=cast(Literal["FILL", "PARTIAL_FILL", "LATE_FILL", "OVERFILL"], outcome.value),
         )
         event = ExecutionEvent(
@@ -128,7 +208,7 @@ class VenueEmulator:
                 processing_time=processing_time,
                 decision_time=None,
             ),
-            session=order.session,
+            session=session,
             provenance=Provenance.FACT_SYNTHETIC,
             payload_digest=digest(report),
         )
