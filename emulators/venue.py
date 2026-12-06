@@ -243,8 +243,8 @@ class VenueDayClosure:
     EDGX order 34-105587: DAY orders "will expire at the end of Regular Trading
     Hours"; source 259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32.
     Other DAY interpretations remain TO_VERIFY_AGAINST_PRIMARY_TEXT. EDGX early
-    closes use its separately pinned regular-session row. This authority states the closed trade date;
-    the order-management gate reads it without inspecting a timestamp.
+    closes use its separately pinned regular-session row. This authority states the closed
+    trade date; the order-management gate reads it without inspecting a timestamp.
     """
 
     def __init__(self, *, venue: VenueEmulator, clock: Callable[[], datetime]) -> None:
