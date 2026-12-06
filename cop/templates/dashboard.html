@@ -39,7 +39,8 @@
     {% set margin = facts.start_of_day_margin %}
     <p><strong>{{ margin.status }}</strong>. {% if margin.amount is not none %}USD {{ margin.amount }}{% else %}Amount unavailable; do not read this as zero.{% endif %}</p>
     <p>{{ margin.reason }} Owner: {{ margin.owner }}. Morning cycle: {{ margin.cycle_at }}.</p>
-    <p>Row h position from the books: {% for issue, quantity in margin.positions.items() %}{{ issue }}: {{ quantity }} shares{% endfor %}.</p>
+    <p>Current row h position from the books: {% for issue, quantity in margin.positions.items() %}{{ issue }}: {{ quantity }} shares{% endfor %}. This is not a validated start-of-day margin base.</p>
+    {% if margin.cutoff_reason is defined %}<p>{{ margin.cutoff_reason }}</p>{% endif %}
   {% else %}<p>No morning margin cycle published for this scenario date.</p>{% endif %}
   <h4>Good Night Messages</h4>
   <ul>{% for message in facts.messages %}<li>{{ message.sender }}: closed {{ message.closed_processing_date }}, next processing date {{ message.next_processing_date }}, issued by {{ message.issued_by }} at {{ message.issued_at }}.</li>{% endfor %}</ul>

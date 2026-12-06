@@ -43,6 +43,7 @@ def test_night_operator_questions_are_answered_from_real_engine_pack() -> None:
     assert "000000000: 25 shares" in body and "SYNTHETIC_CLEARING_RISK" in body, (
         "NIGHT_COP_MARGIN_BOOKS_OWNER"
     )
+    assert "not a validated start-of-day margin base" in body, "NIGHT_COP_MARGIN_CUTOFF"
     assert "SYNTHETIC-SENDER: closed 2026-12-04, next processing date 2026-12-07" in body, (
         "NIGHT_COP_MESSAGE_STATUS"
     )
