@@ -376,12 +376,14 @@ def test_decision_is_recorded_in_lifecycle(monkeypatch) -> None:
     decision = decide(market_gate(clock=lambda: NOW), order())
     captured = {}
     monkeypatch.setattr(
-        "lc.market_access.transition",
+        "lc.market_access._transition_with_terms",
         lambda register, **values: captured.update(values) or register,
     )
     register = object()
     assert record_decision(register, decision, actor=object(), event=object()) is register  # type: ignore[arg-type]
     assert captured["target"].value == "MARKET_ACCESS_PASSED"
+    assert captured["session_context"] == decision.session_context, "SEALED_MARKET_SESSION"
+    assert captured["session_row"] == decision.session_row, "SEALED_MARKET_SESSION_ROW"
 
 
 @pytest.mark.parametrize(
@@ -527,3 +529,17 @@ def test_inst1_capacity_reader_returns_the_document_and_names_every_refusal() ->
         read_capacity_document(
             AttestedInput(payload=unreadable, payload_digest=digest_bytes(unreadable))
         )
+
+
+def test_market_session_is_sealed_in_the_real_lifecycle_record():
+    release = order()
+    decision = decide(market_gate(clock=lambda: NOW), release)
+    recorded = record_decision(
+        release.lifecycle_register, decision, actor=_actor(), event=_event(91)
+    )
+    assert recorded.events[-1].payload.session_context == decision.session_context, (
+        "SEALED_MARKET_SESSION"
+    )
+    assert recorded.events[-1].payload.session_row == decision.session_row, (
+        "SEALED_MARKET_SESSION_ROW"
+    )

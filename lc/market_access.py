@@ -24,7 +24,7 @@ from cannae_kernel.session import SessionContext
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from lc.events import LifecycleState, OrderEvent
-from lc.lifecycle import EventInput, LifecycleRegister, replay, transition
+from lc.lifecycle import EventInput, LifecycleRegister, _transition_with_terms, replay
 from lc.recommendation_profile import (
     AccountTypeStatusDocument,
     RecommendationRefusedError,
@@ -524,7 +524,7 @@ def record_decision(
     actor: ActorRef,
     event: EventInput,
 ) -> LifecycleRegister:
-    return transition(
+    return _transition_with_terms(
         register,
         order_id=decision.order_id,
         target=(
@@ -536,4 +536,6 @@ def record_decision(
         or "all firm market access controls passed",
         actor=actor,
         event=event,
+        session_context=decision.session_context,
+        session_row=decision.session_row,
     )

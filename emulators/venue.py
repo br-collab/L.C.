@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Callable
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
 from enum import StrEnum
@@ -230,3 +231,40 @@ class VenueEmulator:
             event=Recorded[ExecutionEvent](value=event),
             report=Recorded[VenueExecutionReport](value=report),
         )
+
+
+class VenueDayClosure:
+    """Synthetic venue authority for the supported overnight DAY closures only.
+
+    Securities and Exchange Commission Nasdaq order 34-105199: "designated to
+    deactivate after 4:00 AM ET will deactivate at the conclusion of the Night Session
+    at 4:00 AM ET." See pinned
+    f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944.
+    EDGX order 34-105587: DAY orders "will expire at the end of Regular Trading
+    Hours"; source 259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32.
+    Other DAY interpretations remain TO_VERIFY_AGAINST_PRIMARY_TEXT. Early-close
+    EDGX behavior is not enabled. This authority states the closed trade date;
+    the order-management gate reads it without inspecting a timestamp.
+    """
+
+    def __init__(self, *, venue: VenueEmulator, clock: Callable[[], datetime]) -> None:
+        self._venue = venue
+        self._clock = clock
+
+    def closed_session(self) -> tuple[SessionContext, str]:
+        now = self._clock()
+        if now.tzinfo is None or now.utcoffset() is None:
+            raise ValueError("VENUE_CLOCK_NOT_ZONED")
+        local = now.astimezone(ZoneInfo(self._venue._table["timezone"]))
+        family = self._venue._venue_family
+        cutoff = {"NASDAQ": time(4), "CBOE_EDGX": time(16)}.get(family)
+        if cutoff is None:
+            raise ValueError("DAY_EXPIRY_TO_VERIFY_AGAINST_PRIMARY_TEXT")
+        if not cutoff <= local.time() < time(21):
+            raise ValueError("DAY_SESSION_NOT_CLOSED")
+        early = self._venue._table["early_closes"].get(str(local.year))
+        if family == "CBOE_EDGX" and (early is None or local.date().isoformat() in early):
+            raise ValueError("DAY_EARLY_CLOSE_TO_VERIFY_AGAINST_PRIMARY_TEXT")
+        # Only the venue authority derives the just-closed session's calendar day.
+        statement, _ = self._venue.stated_session(local.replace(hour=3, minute=0, second=0))
+        return statement, family

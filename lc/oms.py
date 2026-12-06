@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime
+from datetime import datetime
 from decimal import Decimal
 from typing import Protocol
 
 from cannae_kernel.actor import ActorRef
 from cannae_kernel.disposition import Disposition
 from cannae_kernel.ids import OrderId
+from cannae_kernel.session import SessionContext
 from pydantic import BaseModel, ConfigDict
 
 from lc.events import LifecycleState, OrderEvent, OrderTerms, TimeInForce
@@ -33,8 +34,10 @@ class _Record(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", strict=True)
 
 
-class BusinessDayCalendar(Protocol):
-    def is_business_day(self, value: date) -> bool: ...
+class DayClosureAuthority(Protocol):
+    """Configured at the composition root with the venue and its owned clock."""
+
+    def closed_session(self) -> tuple[SessionContext, str]: ...
 
 
 class FirmControlJournal(_Record):
@@ -74,13 +77,12 @@ def cancel_order(
 def expire_day_orders(
     register: LifecycleRegister,
     *,
-    session_date: date,
-    calendar: BusinessDayCalendar,
+    closure: DayClosureAuthority,
     actor: ActorRef,
     events: dict[OrderId, EventInput],
 ) -> LifecycleRegister:
-    if not calendar.is_business_day(session_date):
-        raise ValueError("session end must be a business day in the shared calendar")
+    closed, family = closure.closed_session()
+    session_date = closed.business_date.value
     result = register
     for order_id, order in replay(register.events).orders.items():
         if (
@@ -93,6 +95,22 @@ def expire_day_orders(
                 LifecycleState.PARTIALLY_EXECUTED,
             }
         ):
+            statements = [
+                item.payload
+                for item in register.events
+                if item.payload.order_id == order_id and item.payload.session_context is not None
+            ]
+            if not statements:
+                raise ValueError("DAY_TRADE_DATE_NOT_STATED: HOLD")
+            stated = statements[-1]
+            assert stated.session_context is not None
+            if (
+                stated.session_context.business_date.value != session_date
+                or stated.session_context.session != closed.session
+                or stated.session_row is None
+                or not stated.session_row.startswith(family + "-")
+            ):
+                continue
             result = transition(
                 result,
                 order_id=order_id,
