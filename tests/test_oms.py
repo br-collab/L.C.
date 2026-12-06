@@ -34,10 +34,10 @@ from lc.events import (
 from lc.lifecycle import LifecycleRegister, replay, transition
 from lc.market_access import ChildRelease, FirmHalt, HaltScope
 from lc.oms import (
+    DayOrderExpiry,
     FirmControlJournal,
     cancel_order,
     engage_halt,
-    expire_day_orders,
     release_halt,
     replace_order,
 )
@@ -212,8 +212,8 @@ def test_day_expiry_reads_owned_venue_closure_and_sealed_trade_date() -> None:
     closure = VenueDayClosure(
         venue=venue, clock=lambda: datetime.fromisoformat("2026-12-07T04:00:00-05:00")
     )
-    expired = expire_day_orders(
-        register, closure=closure, actor=_actor(), events={order_id: _event(81)}
+    expired = DayOrderExpiry(closure=closure).expire_day_orders(
+        register, actor=_actor(), events={order_id: _event(81)}
     )
     assert replay(expired.events).orders[order_id].state is LifecycleState.EXPIRED, (
         "DAY_STATED_DATE_EXPIRY"
@@ -221,13 +221,14 @@ def test_day_expiry_reads_owned_venue_closure_and_sealed_trade_date() -> None:
     later = VenueDayClosure(
         venue=venue, clock=lambda: datetime.fromisoformat("2026-12-08T04:00:00-05:00")
     )
-    assert expire_day_orders(register, closure=later, actor=_actor(), events={}) == register, (
-        "DAY_CLOSURE_DATE_MATCH"
-    )
+    assert (
+        DayOrderExpiry(closure=later).expire_day_orders(register, actor=_actor(), events={})
+        == register
+    ), "DAY_CLOSURE_DATE_MATCH"
     with pytest.raises(ValueError, match="DAY_TRADE_DATE_NOT_STATED"):
-        expire_day_orders(_register(), closure=closure, actor=_actor(), events={})
+        DayOrderExpiry(closure=closure).expire_day_orders(_register(), actor=_actor(), events={})
     gtc = _register(terms=_terms(time_in_force=TimeInForce.GOOD_TILL_CANCELLED))
-    assert expire_day_orders(gtc, closure=closure, actor=_actor(), events={}) == gtc
+    assert DayOrderExpiry(closure=closure).expire_day_orders(gtc, actor=_actor(), events={}) == gtc
 
 
 @pytest.mark.parametrize(
@@ -256,8 +257,8 @@ def test_edgx_night_day_order_expires_at_regular_close() -> None:
         venue=venue, clock=lambda: datetime.fromisoformat("2026-12-07T16:00:00-05:00")
     )
     order_id = OrderId(_id("ord_", 80))
-    expired = expire_day_orders(
-        register, closure=closure, actor=_actor(), events={order_id: _event(81)}
+    expired = DayOrderExpiry(closure=closure).expire_day_orders(
+        register, actor=_actor(), events={order_id: _event(81)}
     )
     assert replay(expired.events).orders[order_id].state is LifecycleState.EXPIRED, (
         "EDGX_DAY_END_REGULAR"
@@ -1065,4 +1066,13 @@ def test_replace_active_account_status_passes_account_gate() -> None:
 
 
 def test_day_expiry_requires_owned_closure_and_stated_date() -> None:
-    assert "closure" in inspect.signature(expire_day_orders).parameters, "DAY_EXPIRY_OWNED_CLOSURE"
+    assert "session_date" not in inspect.signature(DayOrderExpiry.expire_day_orders).parameters, (
+        "DAY_EXPIRY_OWNED_CLOSURE"
+    )
+
+
+def test_day_expiry_authority_is_bound_once_at_composition() -> None:
+    assert hasattr(DayOrderExpiry, "expire_day_orders"), "DAY_CLOSURE_AUTHORITY_BOUND"
+    assert "closure" not in inspect.signature(DayOrderExpiry.expire_day_orders).parameters, (
+        "DAY_CLOSURE_NO_CALLER_OVERRIDE"
+    )

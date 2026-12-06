@@ -35,7 +35,7 @@ from lc.market_access import (
     SellMark,
     consume_producer_attestation,
 )
-from lc.oms import expire_day_orders
+from lc.oms import DayOrderExpiry
 from lc.recommendation_profile import (
     AccountType,
     AccountTypeStatusDocument,
@@ -231,6 +231,6 @@ def test_day_expiry_holds_without_a_sealed_session_statement() -> None:
     release = _order("6")
     closure = VenueDayClosure(venue=VenueEmulator(seed=1), clock=lambda: AT)
     with pytest.raises(ValueError, match="DAY_TRADE_DATE_NOT_STATED"):
-        expire_day_orders(
-            release.lifecycle_register, closure=closure, actor=release.order_event.actor, events={}
+        DayOrderExpiry(closure=closure).expire_day_orders(
+            release.lifecycle_register, actor=release.order_event.actor, events={}
         )

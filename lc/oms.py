@@ -74,52 +74,59 @@ def cancel_order(
     )
 
 
-def expire_day_orders(
-    register: LifecycleRegister,
-    *,
-    closure: DayClosureAuthority,
-    actor: ActorRef,
-    events: dict[OrderId, EventInput],
-) -> LifecycleRegister:
-    closed, family = closure.closed_session()
-    session_date = closed.business_date.value
-    result = register
-    for order_id, order in replay(register.events).orders.items():
-        if (
-            order.terms is not None
-            and order.terms.time_in_force is TimeInForce.DAY
-            and order.state
-            in {
-                LifecycleState.PARENT_ACTIVE,
-                LifecycleState.MARKET_ACCESS_PASSED,
-                LifecycleState.PARTIALLY_EXECUTED,
-            }
-        ):
-            statements = [
-                item.payload
-                for item in register.events
-                if item.payload.order_id == order_id and item.payload.session_context is not None
-            ]
-            if not statements:
-                raise ValueError("DAY_TRADE_DATE_NOT_STATED: HOLD")
-            stated = statements[-1]
-            assert stated.session_context is not None
+class DayOrderExpiry:
+    """Bind the independent venue closure authority once at composition time."""
+
+    def __init__(self, *, closure: DayClosureAuthority) -> None:
+        self._closure = closure
+
+    def expire_day_orders(
+        self,
+        register: LifecycleRegister,
+        *,
+        actor: ActorRef,
+        events: dict[OrderId, EventInput],
+    ) -> LifecycleRegister:
+        closed, family = self._closure.closed_session()
+        session_date = closed.business_date.value
+        result = register
+        for order_id, order in replay(register.events).orders.items():
             if (
-                stated.session_context.business_date.value != session_date
-                or stated.session_context.session != closed.session
-                or stated.session_row is None
-                or not stated.session_row.startswith(family + "-")
+                order.terms is not None
+                and order.terms.time_in_force is TimeInForce.DAY
+                and order.state
+                in {
+                    LifecycleState.PARENT_ACTIVE,
+                    LifecycleState.MARKET_ACCESS_PASSED,
+                    LifecycleState.PARTIALLY_EXECUTED,
+                }
             ):
-                continue
-            result = transition(
-                result,
-                order_id=order_id,
-                target=LifecycleState.EXPIRED,
-                reason=f"DAY order expired at session end {session_date.isoformat()}",
-                actor=actor,
-                event=events[order_id],
-            )
-    return result
+                statements = [
+                    item.payload
+                    for item in register.events
+                    if item.payload.order_id == order_id
+                    and item.payload.session_context is not None
+                ]
+                if not statements:
+                    raise ValueError("DAY_TRADE_DATE_NOT_STATED: HOLD")
+                stated = statements[-1]
+                assert stated.session_context is not None
+                if (
+                    stated.session_context.business_date.value != session_date
+                    or stated.session_context.session != closed.session
+                    or stated.session_row is None
+                    or not stated.session_row.startswith(family + "-")
+                ):
+                    continue
+                result = transition(
+                    result,
+                    order_id=order_id,
+                    target=LifecycleState.EXPIRED,
+                    reason=f"DAY order expired at session end {session_date.isoformat()}",
+                    actor=actor,
+                    event=events[order_id],
+                )
+        return result
 
 
 def engage_halt(  # noqa: PLR0913 - halt authority and cancellation events are evidence
