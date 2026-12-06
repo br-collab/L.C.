@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from decimal import Decimal
 from typing import Literal, Self
 
@@ -13,10 +13,11 @@ from cannae_kernel.disposition import Disposition
 from cannae_kernel.envelopes import ExecutionEvent
 from cannae_kernel.ids import IntentId, OrderId
 from cannae_kernel.provenance import Provenance
+from cannae_kernel.session import MarketSession
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from lc.events import LifecycleState, TimeInForce
-from lc.lifecycle import EventInput, LifecycleRegister, replay, transition
+from lc.lifecycle import EventInput, LifecycleRegister, _transition_with_terms, replay, transition
 
 __all__ = [
     "CounterfactualExecutionPolicy",
@@ -153,12 +154,29 @@ class ExecutionReport(_Record):
     quantity: Decimal = Field(gt=0)
     price: Decimal = Field(gt=0)
     outcome: Literal["FILL", "PARTIAL_FILL", "LATE_FILL", "OVERFILL"]
+    trade_date: date | None = Field(default=None, exclude_if=lambda value: value is None)
+    session: MarketSession | None = Field(default=None, exclude_if=lambda value: value is None)
+    session_row: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    session_table_sha256: str | None = Field(default=None, exclude_if=lambda value: value is None)
+
+
+class ExecutionDateBreak(_Record):
+    execution_id: str
+    report_trade_date: date | None
+    event_trade_date: date
+    report_session: MarketSession | None
+    event_session: MarketSession
+    owner: str = "SYNTHETIC_EXECUTION_OPERATIONS"
+    resolution: Literal["OPEN"] = "OPEN"
 
 
 class ExecutionApplication(_Record):
     journal: LifecycleRegister
     disposition: Disposition
     reason: str = Field(min_length=1)
+    date_break: ExecutionDateBreak | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
 
 def execution_recorded_reason(execution_id: str) -> str:
@@ -188,6 +206,21 @@ def apply_execution(  # noqa: PLR0911, PLR0912, PLR0913 - every outcome is expli
             journal=register,
             disposition=Disposition.HOLD,
             reason="execution payload digest mismatch",
+        )
+    if (
+        report.trade_date is not None and report.trade_date != execution.session.business_date.value
+    ) or (report.session is not None and report.session is not execution.session.session):
+        return ExecutionApplication(
+            journal=register,
+            disposition=Disposition.HOLD,
+            reason="VENUE_DATE_SESSION_CONFLICT: execution and report statements disagree",
+            date_break=ExecutionDateBreak(
+                execution_id=report.execution_id,
+                report_trade_date=report.trade_date,
+                event_trade_date=execution.session.business_date.value,
+                report_session=report.session,
+                event_session=execution.session.session,
+            ),
         )
     snapshot = replay(register.events)
     order = snapshot.orders[report.order_id]
@@ -323,7 +356,7 @@ def apply_execution(  # noqa: PLR0911, PLR0912, PLR0913 - every outcome is expli
         if report.quantity == remaining
         else LifecycleState.PARTIALLY_EXECUTED
     )
-    updated = transition(
+    updated = _transition_with_terms(
         register,
         order_id=report.order_id,
         target=target,
@@ -332,6 +365,7 @@ def apply_execution(  # noqa: PLR0911, PLR0912, PLR0913 - every outcome is expli
         event=event,
         quantity=report.quantity,
         consideration=consideration,
+        execution=execution,
     )
     if (
         time_in_force is TimeInForce.IMMEDIATE_OR_CANCEL

@@ -104,7 +104,7 @@ wheels = [
 [[package]]
 name = "cannae-kernel"
 version = "3.0.6"
-source = { git = "https://github.com/br-collab/cannae-kernel.git?rev=5ea352e5ce9234370398c4a6f243ba58c79fc1e4#5ea352e5ce9234370398c4a6f243ba58c79fc1e4" }
+source = { git = "https://github.com/br-collab/cannae-kernel.git?rev=ec6affdf06ad7eff28de91a3ec333ad1a55d366e#ec6affdf06ad7eff28de91a3ec333ad1a55d366e" }
 dependencies = [
     { name = "cryptography" },
     { name = "pydantic" },
@@ -562,10 +562,10 @@ harness = [
 
 [package.metadata]
 requires-dist = [
-    { name = "cannae-kernel", git = "https://github.com/br-collab/cannae-kernel.git?rev=5ea352e5ce9234370398c4a6f243ba58c79fc1e4" },
-    { name = "cannae-kernel", marker = "extra == 'cop'", git = "https://github.com/br-collab/cannae-kernel.git?rev=5ea352e5ce9234370398c4a6f243ba58c79fc1e4" },
-    { name = "cannae-kernel", marker = "extra == 'h'", git = "https://github.com/br-collab/cannae-kernel.git?rev=5ea352e5ce9234370398c4a6f243ba58c79fc1e4" },
-    { name = "cannae-kernel", marker = "extra == 'harness'", git = "https://github.com/br-collab/cannae-kernel.git?rev=5ea352e5ce9234370398c4a6f243ba58c79fc1e4" },
+    { name = "cannae-kernel", git = "https://github.com/br-collab/cannae-kernel.git?rev=ec6affdf06ad7eff28de91a3ec333ad1a55d366e" },
+    { name = "cannae-kernel", marker = "extra == 'cop'", git = "https://github.com/br-collab/cannae-kernel.git?rev=ec6affdf06ad7eff28de91a3ec333ad1a55d366e" },
+    { name = "cannae-kernel", marker = "extra == 'h'", git = "https://github.com/br-collab/cannae-kernel.git?rev=ec6affdf06ad7eff28de91a3ec333ad1a55d366e" },
+    { name = "cannae-kernel", marker = "extra == 'harness'", git = "https://github.com/br-collab/cannae-kernel.git?rev=ec6affdf06ad7eff28de91a3ec333ad1a55d366e" },
     { name = "cryptography", specifier = "==50.0.2" },
     { name = "flask", marker = "extra == 'cop'", specifier = ">=3.0,<4.0" },
     { name = "gunicorn", marker = "extra == 'cop'", specifier = ">=22.0" },

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 
 import pytest
@@ -391,3 +391,106 @@ def test_notional_basis_is_binding_but_quantity_estimate_is_not() -> None:
 def test_closed_session_refuses_execution() -> None:
     outcome = _application(terms=_terms(session_activity_permitted=False), price=Decimal(100))
     assert outcome.reason.startswith("SESSION_CLOSED")
+
+
+def test_venue_states_night_date_independently_of_order_context() -> None:
+
+    order = _venue_order()
+    venue = VenueEmulator(seed=901).execute(
+        order,
+        outcome=VenueOutcome.FILL,
+        event_time=datetime.fromisoformat("2026-12-06T21:05:00-05:00").astimezone(UTC),
+    )
+    assert isinstance(venue.event, Recorded) and isinstance(venue.report, Recorded)
+    assert venue.event.value.session.business_date.value == date(2026, 12, 7), (
+        "VENUE_DATE_AUTHORITY must ignore the order caller's date"
+    )
+    assert venue.report.value.trade_date == date(2026, 12, 7)
+    assert venue.report.value.session is MarketSession.OVERNIGHT
+    assert venue.report.value.session_row == "NASDAQ-OVERNIGHT-21"
+    assert venue.report.value.session_table_sha256
+    assert venue.event.value.session != order.session
+
+
+def test_conflicting_venue_report_and_event_dates_hold_without_correction() -> None:
+    venue = VenueEmulator(seed=902).execute(
+        _venue_order(), outcome=VenueOutcome.FILL, event_time=NOW
+    )
+    assert isinstance(venue.event, Recorded) and isinstance(venue.report, Recorded)
+    report = ExecutionReport.model_validate(
+        venue.report.value.model_dump(mode="python")
+    ).model_copy(update={"trade_date": date(2026, 9, 24)})
+    execution = venue.event.value.model_copy(update={"payload_digest": digest(report)})
+    applied = apply_execution(
+        _child_register(), execution, report, actor=_actor(), event=_event(904)
+    )
+    assert (
+        applied.disposition is Disposition.HOLD and "VENUE_DATE_SESSION_CONFLICT" in applied.reason
+    ), "VENUE_DATE_SESSION_CONFLICT must refuse disagreeing authority statements"
+    assert hasattr(applied, "date_break") and applied.date_break is not None, (
+        "VENUE_DATE_BREAK must have an owned record"
+    )
+    assert applied.date_break.owner and applied.date_break.resolution == "OPEN", (
+        "VENUE_DATE_BREAK_OWNER"
+    )
+    assert applied.date_break.report_trade_date == date(2026, 9, 24)
+    assert applied.date_break.event_trade_date == execution.session.business_date.value
+
+
+@pytest.mark.parametrize(
+    "instant",
+    [
+        "2026-12-06T20:59:59-05:00",
+        "2026-12-07T20:00:00-05:00",
+        "2026-12-24T21:05:00-05:00",
+        "2026-12-11T21:05:00-05:00",
+    ],
+)
+def test_venue_refuses_closed_or_nonbusiness_night(instant: str) -> None:
+    with pytest.raises(ValueError, match="SESSION_CLOSED"):
+        VenueEmulator(seed=905).stated_session(datetime.fromisoformat(instant))
+
+
+@pytest.mark.parametrize(
+    ("instant", "expected", "row"),
+    [
+        ("2026-12-06T21:00:00-05:00", MarketSession.OVERNIGHT, "NASDAQ-OVERNIGHT-21"),
+        ("2026-12-07T00:00:00-05:00", MarketSession.OVERNIGHT, "NASDAQ-OVERNIGHT-00"),
+        ("2026-12-07T04:00:00-05:00", MarketSession.PRE_MARKET, "NASDAQ-PRE_MARKET-04"),
+        ("2026-12-07T09:30:00-05:00", MarketSession.REGULAR, "NASDAQ-REGULAR-09"),
+        ("2026-12-07T16:00:00-05:00", MarketSession.POST_MARKET, "NASDAQ-POST_MARKET-16"),
+    ],
+)
+def test_venue_boundaries_use_half_open_pinned_rows(
+    instant: str, expected: MarketSession, row: str
+) -> None:
+    context, used = VenueEmulator(seed=906).stated_session(datetime.fromisoformat(instant))
+    assert (context.session, used) == (expected, row), "VENUE_SESSION_BOUNDARY"
+    assert context.business_date.value == date(2026, 12, 7), "VENUE_DATE_AUTHORITY"
+
+
+def test_edgx_early_close_is_stated_from_its_pinned_rows() -> None:
+    venue = VenueEmulator(seed=1, venue_family="CBOE_EDGX")
+    try:
+        regular, row = venue.stated_session(datetime(2026, 11, 27, 17, tzinfo=UTC))
+        post, post_row = venue.stated_session(datetime(2026, 11, 27, 18, tzinfo=UTC))
+    except ValueError as error:
+        pytest.fail(f"EDGX_VENUE_EARLY_CLOSE: {error}")
+    assert regular.session is MarketSession.REGULAR and row.endswith("EARLY"), (
+        "EDGX_REGULAR_EARLY_ROW"
+    )
+    assert post.session is MarketSession.POST_MARKET and post_row.endswith("EARLY"), (
+        "EDGX_POST_EARLY_ROW"
+    )
+    with pytest.raises(ValueError, match="SESSION_CLOSED"):
+        venue.stated_session(datetime(2026, 11, 27, 22, tzinfo=UTC))
+
+
+def test_edgx_historical_clock_uses_only_the_pinned_common_interval() -> None:
+    venue = VenueEmulator(seed=1, venue_family="CBOE_EDGX")
+    statement, row = venue.stated_session(datetime(2019, 9, 17, 14, 30, tzinfo=UTC))
+    assert statement.session is MarketSession.REGULAR and row.endswith("COMMON"), (
+        "EDGX_COMMON_INTERVAL"
+    )
+    with pytest.raises(ValueError, match="SESSION_CLOSED"):
+        venue.stated_session(datetime(2019, 9, 17, 18, tzinfo=UTC))

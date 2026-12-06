@@ -16,6 +16,7 @@ from cannae_kernel.absence import Absent, Recorded
 from cannae_kernel.actor import ActorRef
 from cannae_kernel.clocks import EventTimes
 from cannae_kernel.domains import Domain
+from cannae_kernel.envelopes import ExecutionEvent
 from cannae_kernel.events import EventEnvelope, seal
 from cannae_kernel.ids import EventId, IntentId, LifecycleId, OrderId
 from cannae_kernel.provenance import Provenance
@@ -130,6 +131,7 @@ class OrderEventPayload(BaseModel):
     reason: str = Field(min_length=1)
     quantity: Recorded[Decimal] | Absent
     consideration: Decimal = Field(default=Decimal(0), ge=0)
+    execution: ExecutionEvent | None = Field(default=None, exclude_if=lambda value: value is None)
     terms: OrderTerms | None = None
 
     @model_validator(mode="after")

@@ -12,7 +12,7 @@ from cannae_kernel.actor import ActorRef
 from cannae_kernel.canonical import canonical_bytes_of, digest, digest_bytes
 from cannae_kernel.clocks import EventTimes
 from cannae_kernel.disposition import Disposition
-from cannae_kernel.envelopes import ApprovedIntentEnvelope
+from cannae_kernel.envelopes import ApprovedIntentEnvelope, ExecutionEvent
 from cannae_kernel.events import verify
 from cannae_kernel.ids import ActorId, EventId, IntentId, LifecycleId, OrderId
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -243,6 +243,7 @@ def _append(  # noqa: PLR0913 - every sealed-event field remains explicit
     rule_version: str,
     terms: OrderTerms | None = None,
     consideration: Decimal = Decimal(0),
+    execution: ExecutionEvent | None = None,
 ) -> LifecycleRegister:
     sealed = seal_order_event(
         event_id=event.event_id,
@@ -260,6 +261,7 @@ def _append(  # noqa: PLR0913 - every sealed-event field remains explicit
             reason=reason,
             quantity=Recorded[Decimal](value=quantity),
             consideration=consideration,
+            execution=execution,
             terms=terms,
         ),
         prior_event_digest=register.events[-1].envelope_digest if register.events else None,
@@ -538,6 +540,7 @@ def _transition_with_terms(  # noqa: PLR0913
     quantity: Decimal | None = None,
     replacement_terms: OrderTerms | None = None,
     consideration: Decimal = Decimal(0),
+    execution: ExecutionEvent | None = None,
 ) -> LifecycleRegister:
     snapshot = replay(register.events)
     current = snapshot.orders[order_id]
@@ -562,6 +565,7 @@ def _transition_with_terms(  # noqa: PLR0913
         rule_version="lc-m3-lifecycle/1.0",
         terms=replacement_terms if replacement_terms is not None else current.terms,
         consideration=consideration,
+        execution=execution,
     )
 
 
