@@ -222,7 +222,9 @@ def test_day_expiry_reads_owned_venue_closure_and_sealed_trade_date() -> None:
         venue=venue, clock=lambda: datetime.fromisoformat("2026-12-08T04:00:00-05:00")
     )
     assert (
-        DayOrderExpiry(closure=later).expire_day_orders(register, actor=_actor(), events={})
+        DayOrderExpiry(closure=later).expire_day_orders(
+            register, actor=_actor(), events={order_id: _event(82)}
+        )
         == register
     ), "DAY_CLOSURE_DATE_MATCH"
     with pytest.raises(ValueError, match="DAY_TRADE_DATE_NOT_STATED"):
