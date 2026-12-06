@@ -15,7 +15,7 @@ classifiers = [
 dependencies = [
     "cryptography==50.0.2",
     "pydantic>=2.6,<3.0",
-    "cannae-kernel @ git+https://github.com/br-collab/cannae-kernel.git@ec6affdf06ad7eff28de91a3ec333ad1a55d366e",
+    "cannae-kernel @ git+https://github.com/br-collab/cannae-kernel.git@814a6b2334c97c7fc79b4e6aa5c4184e756169fe",
 ]
 
 [project.optional-dependencies]
@@ -33,7 +33,7 @@ dev = [
 # fail there rather than pass because `cop` happened to bring it along.
 harness = [
     "pydantic>=2.6,<3.0",
-    "cannae-kernel @ git+https://github.com/br-collab/cannae-kernel.git@ec6affdf06ad7eff28de91a3ec333ad1a55d366e",
+    "cannae-kernel @ git+https://github.com/br-collab/cannae-kernel.git@814a6b2334c97c7fc79b4e6aa5c4184e756169fe",
 ]
 # Thifur-H, the adaptive intelligence class (thifur_h/). Phase C.
 #
@@ -47,7 +47,7 @@ harness = [
 # how a reader will know conditions B, C and D arrived.
 h = [
     "pydantic>=2.6,<3.0",
-    "cannae-kernel @ git+https://github.com/br-collab/cannae-kernel.git@ec6affdf06ad7eff28de91a3ec333ad1a55d366e",
+    "cannae-kernel @ git+https://github.com/br-collab/cannae-kernel.git@814a6b2334c97c7fc79b4e6aa5c4184e756169fe",
 ]
 # COP-0 (Common Operating Picture) program picture (cop/). Not needed by `lc`, which keeps
 # zero runtime dependencies. Install with: pip install -e ".[cop,dev]"
@@ -57,7 +57,7 @@ cop = [
     "httpx>=0.27,<1.0",
     "PyYAML>=6.0",
     "pydantic>=2.6,<3.0",
-    "cannae-kernel @ git+https://github.com/br-collab/cannae-kernel.git@ec6affdf06ad7eff28de91a3ec333ad1a55d366e",
+    "cannae-kernel @ git+https://github.com/br-collab/cannae-kernel.git@814a6b2334c97c7fc79b4e6aa5c4184e756169fe",
 ]
 
 [build-system]

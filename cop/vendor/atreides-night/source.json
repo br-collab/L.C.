@@ -1,7 +1,6 @@
 {
   "repository": "br-collab/Project-Atreides",
-  "commit": "f7f66c79a7dec900e707ddd246295813b3114a2f",
-  "source_path": "simulator/publication/night-2026-12-06-v1/evidence-pack.json",
-  "sha256": "45f893a14655137206531ac5509efa356b64b8bcb2037e81f500b5833cd0cce3",
-  "status": "LOCAL_PREPARATION_REPIN_TO_MERGED_SCENARIOS"
+  "commit": "cc5fa6a2402744b19d2a6d49075f0693b4b96e25",
+  "source_path": "simulator/publication/night-2026-12-06-v2/evidence-pack.json",
+  "sha256": "657c3844dd53e9e0c5131bd4be70c0da4dada53479c328718afae3408481787e"
 }

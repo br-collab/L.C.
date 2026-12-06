@@ -2,11 +2,11 @@
   "blocked": [
     "Row h morning margin quantum: TO_VERIFY_AGAINST_PRIMARY_TEXT; no complete pinned NSCC methodology."
   ],
-  "pack_version": "2026-12-06.1",
+  "pack_version": "2026-12-06.2",
   "publication_change": {
-    "new_figure": "Separate synthetic night pack",
-    "old_figure": "No night scenario pack",
-    "reason": "NIGHT-1; accepted golden path untouched"
+    "new_figure": "Night pack 2026-12-06.2: stated date and zoned execution time",
+    "old_figure": "Night pack 2026-12-06.1: no confirmation fields",
+    "reason": "NIGHT-1 Part 6; engine counts and accepted golden path unchanged"
   },
   "rows": {
     "a": {
@@ -124,6 +124,109 @@
           "trade_id": "synthetic-1001-835349"
         }
       ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-1",
+        "confirmation_id": "CONF-12664485202d048f8f6ccd00",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-06T21:05:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "10"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1001-835349"
+      },
       "date_breaks": [],
       "execution": {
         "event_id": "evt_2JRHHCG2TAHY5SW4EAFA9WA7YJ",
@@ -735,6 +838,109 @@
           "trade_id": "synthetic-1005-506577"
         }
       ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-5",
+        "confirmation_id": "CONF-26168768739eeb958c09b116",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-06T21:05:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "10"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1005-506577"
+      },
       "date_breaks": [],
       "execution": {
         "event_id": "evt_6DRGERB48G1915QFZ0FNQKVW87",
@@ -1199,6 +1405,109 @@
           "trade_id": "synthetic-1006-363457"
         }
       ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-6",
+        "confirmation_id": "CONF-bab5a1390372f589990a881f",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-06T21:05:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "10"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1006-363457"
+      },
       "date_breaks": [
         {
           "assigned_clearing_date": "2026-12-04",
@@ -1504,6 +1813,109 @@
           "trade_id": "synthetic-1007-897517"
         }
       ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-7",
+        "confirmation_id": "CONF-d52a9648976cea208202ecb4",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-11"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-10T23:00:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "10"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1007-897517"
+      },
       "date_breaks": [],
       "execution": {
         "event_id": "evt_7TM6P89XRYVRCT5TRAHYQCH08X",
@@ -1941,6 +2353,109 @@
           "trade_id": "synthetic-1010-703600"
         }
       ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-10",
+        "confirmation_id": "CONF-25bd2cbd9687756ef785b9d7",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07T03:30:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "15"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1010-703600"
+      },
       "date_breaks": [],
       "execution": {
         "event_id": "evt_5QA6YK09DYSSWPHGGJP0HJSNVM",
@@ -2237,6 +2752,109 @@
           "trade_id": "synthetic-1009-188945"
         }
       ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-9",
+        "confirmation_id": "CONF-259d3dd679c32d0a97270906",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-06T23:00:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "10"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1009-188945"
+      },
       "date_breaks": [],
       "execution": {
         "event_id": "evt_2EHP46FMQ5B6CN7SEKAESAQD1G",
