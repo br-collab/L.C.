@@ -242,8 +242,8 @@ class VenueDayClosure:
     f8e761c51b6f00b9b01987a3c38f3cc0cb4760b911425274bd831b9892025944.
     EDGX order 34-105587: DAY orders "will expire at the end of Regular Trading
     Hours"; source 259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32.
-    Other DAY interpretations remain TO_VERIFY_AGAINST_PRIMARY_TEXT. Early-close
-    EDGX behavior is not enabled. This authority states the closed trade date;
+    Other DAY interpretations remain TO_VERIFY_AGAINST_PRIMARY_TEXT. EDGX early
+    closes use its separately pinned regular-session row. This authority states the closed trade date;
     the order-management gate reads it without inspecting a timestamp.
     """
 
@@ -257,14 +257,29 @@ class VenueDayClosure:
             raise ValueError("VENUE_CLOCK_NOT_ZONED")
         local = now.astimezone(ZoneInfo(self._venue._table["timezone"]))
         family = self._venue._venue_family
-        cutoff = {"NASDAQ": time(4), "CBOE_EDGX": time(16)}.get(family)
-        if cutoff is None:
+        if family == "NASDAQ":
+            row = next(
+                row
+                for row in self._venue._rows
+                if row["session"] == "OVERNIGHT" and not row["close_next_day"]
+            )
+        elif family == "CBOE_EDGX":
+            early = self._venue._table["early_closes"].get(str(local.year))
+            if early is None:
+                raise ValueError("DAY_EARLY_CLOSE_TO_VERIFY_AGAINST_PRIMARY_TEXT")
+            early_day = local.date().isoformat() in early
+            row = next(
+                row
+                for row in self._venue._rows
+                if row["session"] == "REGULAR"
+                and row.get("early_close_only", False) == early_day
+                and not row.get("early_calendar_unknown_only", False)
+            )
+        else:
             raise ValueError("DAY_EXPIRY_TO_VERIFY_AGAINST_PRIMARY_TEXT")
+        cutoff = time.fromisoformat(row["close"])
         if not cutoff <= local.time() < time(21):
             raise ValueError("DAY_SESSION_NOT_CLOSED")
-        early = self._venue._table["early_closes"].get(str(local.year))
-        if family == "CBOE_EDGX" and (early is None or local.date().isoformat() in early):
-            raise ValueError("DAY_EARLY_CLOSE_TO_VERIFY_AGAINST_PRIMARY_TEXT")
         # Only the venue authority derives the just-closed session's calendar day.
         statement, _ = self._venue.stated_session(local.replace(hour=3, minute=0, second=0))
         return statement, family

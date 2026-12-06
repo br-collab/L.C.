@@ -238,7 +238,7 @@ def test_day_expiry_reads_owned_venue_closure_and_sealed_trade_date() -> None:
         ("CBOE_EDGX", "2026-12-07T04:00:00-05:00", "DAY_SESSION_NOT_CLOSED"),
         ("NYSE_ARCA", "2026-12-07T04:00:00-05:00", "DAY_EXPIRY_TO_VERIFY"),
         ("NASDAQ", "2026-12-25T04:00:00-05:00", "SESSION_CLOSED"),
-        ("CBOE_EDGX", "2026-12-24T16:00:00-05:00", "DAY_EARLY_CLOSE_TO_VERIFY"),
+        ("CBOE_EDGX", "2019-09-17T16:00:00-04:00", "DAY_EARLY_CLOSE_TO_VERIFY"),
     ],
 )
 def test_day_closure_refuses_unsupported_or_open_session(family: str, at: str, error: str) -> None:
@@ -1075,4 +1075,17 @@ def test_day_expiry_authority_is_bound_once_at_composition() -> None:
     assert hasattr(DayOrderExpiry, "expire_day_orders"), "DAY_CLOSURE_AUTHORITY_BOUND"
     assert "closure" not in inspect.signature(DayOrderExpiry.expire_day_orders).parameters, (
         "DAY_CLOSURE_NO_CALLER_OVERRIDE"
+    )
+
+
+def test_edgx_early_day_expiry_uses_pinned_thirteen_hundred_close() -> None:
+    venue = VenueEmulator(seed=1, venue_family="CBOE_EDGX")
+    context, row = venue.stated_session(datetime.fromisoformat("2026-12-23T21:05:00-05:00"))
+    register = _register(session_context=context, session_row=row)
+    now = datetime.fromisoformat("2026-12-24T13:00:00-05:00")
+    service = DayOrderExpiry(closure=VenueDayClosure(venue=venue, clock=lambda: now))
+    order_id = OrderId(_id("ord_", 80))
+    expired = service.expire_day_orders(register, actor=_actor(), events={order_id: _event(81)})
+    assert replay(expired.events).orders[order_id].state is LifecycleState.EXPIRED, (
+        "EDGX_EARLY_DAY_EXPIRY"
     )
