@@ -8,6 +8,7 @@ declared, not built. Decisions are records only; this module submits nothing.
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import datetime, timedelta
 from decimal import Decimal
 from enum import StrEnum
@@ -19,6 +20,7 @@ from cannae_kernel.actor import ActorRef
 from cannae_kernel.canonical import digest, digest_bytes
 from cannae_kernel.disposition import Disposition
 from cannae_kernel.ids import OrderId
+from cannae_kernel.session import SessionContext
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
 from lc.events import LifecycleState, OrderEvent
@@ -28,6 +30,7 @@ from lc.recommendation_profile import (
     RecommendationRefusedError,
     read_account_status_document,
 )
+from lc.session_access import MarketDataAuthority, SessionAccess, SessionAuthority
 
 # 17 CFR 240.15c3-5 and 17 CFR 242.200/203, quoted from the pinned sources
 # beside the market-access and short-sale controls that implement them.
@@ -208,6 +211,14 @@ class MarketAccessDecision(_Record):
     capacity_journal_digest: str | None
     capacity_margin_result_digest: str | None
     locates_digest: str | None
+    session_context: SessionContext | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    session_row: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    session_table_sha256: str | None = Field(default=None, exclude_if=lambda value: value is None)
+    relationship_register_sha256: str | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
 
 T = TypeVar("T", bound=BaseModel)
@@ -237,7 +248,14 @@ def _parse_attested(item: AttestedInput | None, model: type[T]) -> tuple[T | Non
 
 
 class MarketAccessGate:
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        *,
+        clock: Callable[[], datetime],
+        session_authority: SessionAuthority,
+        market_data: MarketDataAuthority,
+    ) -> None:
+        self._session_access = SessionAccess(clock, session_authority, market_data)
         self._seen: dict[tuple[str, str, str, Decimal, Decimal], datetime] = {}
         self._locate_used: dict[str, Decimal] = {}
         self.decisions: list[MarketAccessDecision] = []
@@ -258,8 +276,14 @@ class MarketAccessGate:
         order_id = order.order_event.payload.order_id
         quantity = require_recorded(order.order_event.payload.quantity)
         snapshot = replay(order.lifecycle_register.events)
-        if order_id not in snapshot.orders:
-            raise ValueError("sealed order event is not in the lifecycle register")
+        if (
+            order_id not in snapshot.orders
+            or order.order_event not in order.lifecycle_register.events
+        ):
+            raise ValueError(
+                "ORDER_EVENT_NOT_SEALED_IN_REGISTER: "
+                "sealed order event is not in the lifecycle register"
+            )
         first_account_order = not any(
             event.envelope_digest != order.order_event.envelope_digest
             and event.payload.terms is not None
@@ -295,8 +319,12 @@ class MarketAccessGate:
                 account_open_order_notional += open_notional
         capacity, capacity_status = _parse_attested(capacity_input, CapacityDocument)
         locates, locates_status = _parse_attested(locates_input, LocateDocument)
-        checks: list[CheckResult] = []
-        now = order.submitted_at
+        session_access = self._session_access.evaluate(order.order_event)
+        checks = [
+            CheckResult(code=item.code, passed=item.passed, reason=item.reason)
+            for item in session_access.checks
+        ]
+        now = session_access.observed_at
 
         def check(code: str, passed: bool, reason: str) -> None:
             checks.append(CheckResult(code=code, passed=passed, reason=reason))
@@ -395,8 +423,9 @@ class MarketAccessGate:
             firm_open_order_notional + notional <= limits.firm_aggregate_threshold,
             "FIRM_AGGREGATE_LIMIT",
         )
-        collar = abs(terms.control_price - order.reference_price) / order.reference_price
-        check("PRICE_COLLAR", collar <= limits.price_collar_percent, "ERRONEOUS_PRICE")
+        if session_access.apply_day_collar:
+            collar = abs(terms.control_price - order.reference_price) / order.reference_price
+            check("PRICE_COLLAR", collar <= limits.price_collar_percent, "ERRONEOUS_PRICE")
         check("MAXIMUM_QUANTITY", quantity <= limits.maximum_quantity, "MAXIMUM_QUANTITY")
         check("MAXIMUM_NOTIONAL", notional <= limits.maximum_notional, "MAXIMUM_NOTIONAL")
         key = (terms.account_id, terms.issue, terms.side, quantity, terms.control_price)
@@ -479,6 +508,10 @@ class MarketAccessGate:
             capacity_journal_digest=capacity.journal_digest if capacity else None,
             capacity_margin_result_digest=account.margin_result_digest if account else None,
             locates_digest=locates_input.payload_digest if locates_input else None,
+            session_context=session_access.session,
+            session_row=session_access.row_id,
+            session_table_sha256=session_access.table_sha256,
+            relationship_register_sha256=session_access.relationship_sha256,
         )
         self.decisions.append(decision)
         return decision

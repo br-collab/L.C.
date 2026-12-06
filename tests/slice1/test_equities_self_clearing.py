@@ -17,6 +17,8 @@ from cannae_kernel.clocks import EventTimes
 from cannae_kernel.disposition import Disposition
 from cannae_kernel.ids import ActorId, EventId, IntentId, LifecycleId, OrderId
 
+from emulators.market_data import SyntheticMarketData
+from emulators.venue import VenueEmulator
 from lc.events import (
     LifecycleState,
     OrderEventPayload,
@@ -138,7 +140,9 @@ def _run() -> tuple[dict[str, bytes], bytes]:
         maximum_notional=Decimal(50000),
         duplicate_window_seconds=30,
     )
-    gate = MarketAccessGate()
+    gate = MarketAccessGate(
+        clock=lambda: AT, session_authority=VenueEmulator(seed=0), market_data=SyntheticMarketData()
+    )
     status_document = attest_status(
         AccountTypeStatusDocument(
             schema_version="atreides.account_type_status/1",

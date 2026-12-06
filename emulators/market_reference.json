@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "owner": "SYNTHETIC_MARKET_DATA_AND_ROUTING_OPERATIONS",
+  "source": "Independent seeded consolidated-price snapshot and firm account routing; not order-author values",
+  "quotes": [
+    {
+      "issue": "000000000",
+      "trade_date": "2026-12-07",
+      "fixed_at": "2026-12-06T19:45:00-05:00",
+      "official_close": "100",
+      "last_round_lot": "100",
+      "leverage": "1",
+      "regulatory_halt": false
+    },
+    {
+      "issue": "000000001",
+      "trade_date": "2026-12-07",
+      "fixed_at": "2026-12-06T19:45:00-05:00",
+      "official_close": "100",
+      "last_round_lot": "105",
+      "leverage": "2",
+      "regulatory_halt": false
+    },
+    {
+      "issue": "000000002",
+      "trade_date": "2026-12-07",
+      "fixed_at": "2026-12-06T19:45:00-05:00",
+      "official_close": "0.50",
+      "last_round_lot": "0.60",
+      "leverage": "1",
+      "regulatory_halt": false
+    },
+    {
+      "issue": "000000003",
+      "trade_date": "2026-12-07",
+      "fixed_at": "2026-12-06T19:45:00-05:00",
+      "official_close": "10",
+      "last_round_lot": "12",
+      "leverage": "1",
+      "regulatory_halt": false
+    },
+    {
+      "issue": "000000000",
+      "trade_date": "2026-12-11",
+      "fixed_at": "2026-12-10T19:45:00-05:00",
+      "official_close": "100",
+      "last_round_lot": "100",
+      "leverage": "1",
+      "regulatory_halt": false
+    },
+    {
+      "issue": "000000001",
+      "trade_date": "2026-12-11",
+      "fixed_at": "2026-12-10T19:45:00-05:00",
+      "official_close": "100",
+      "last_round_lot": "105",
+      "leverage": "2",
+      "regulatory_halt": false
+    },
+    {
+      "issue": "000000002",
+      "trade_date": "2026-12-11",
+      "fixed_at": "2026-12-10T19:45:00-05:00",
+      "official_close": "0.50",
+      "last_round_lot": "0.60",
+      "leverage": "1",
+      "regulatory_halt": false
+    },
+    {
+      "issue": "000000003",
+      "trade_date": "2026-12-11",
+      "fixed_at": "2026-12-10T19:45:00-05:00",
+      "official_close": "10",
+      "last_round_lot": "12",
+      "leverage": "1",
+      "regulatory_halt": false
+    }
+  ],
+  "routes": [
+    {
+      "account_id": "SYN-NIGHT-QSR",
+      "member": "SYNTHETIC-QSR",
+      "counterparty": "SYNTHETIC-MEMBER",
+      "kind": "QSR"
+    },
+    {
+      "account_id": "SYN-NIGHT-DAY-QSR",
+      "member": "SYNTHETIC-DAY-QSR",
+      "counterparty": "SYNTHETIC-MEMBER",
+      "kind": "QSR"
+    },
+    {
+      "account_id": "SYN-NIGHT-CORR",
+      "member": "SYNTHETIC-CORR",
+      "counterparty": "SYNTHETIC-MEMBER",
+      "kind": "CORRESPONDENT_CLEARING"
+    },
+    {
+      "account_id": "SYN-NIGHT-AGU",
+      "member": "SYNTHETIC-AGU",
+      "counterparty": "SYNTHETIC-MEMBER",
+      "kind": "AGU"
+    }
+  ]
+}

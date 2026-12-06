@@ -107,6 +107,10 @@ class VenueEmulator:
         if not self._rows:
             raise ValueError("VENUE_FAMILY_NOT_REGISTERED")
 
+    @property
+    def session_table_sha256(self) -> str:
+        return str(self._source["sha256"])
+
     def stated_session(self, event_time: datetime) -> tuple[SessionContext, str]:
         """Venue authority applies its pinned rows; gates consume this statement.
 
