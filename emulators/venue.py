@@ -119,11 +119,26 @@ class VenueEmulator:
         if event_time.tzinfo is None or event_time.utcoffset() is None:
             raise ValueError("VENUE_CLOCK_NOT_ZONED")
         local = event_time.astimezone(ZoneInfo(self._table["timezone"]))
+        early_dates = self._table["early_closes"].get(str(local.year))
+        early_day = early_dates is not None and local.date().isoformat() in early_dates
+        if time(9, 30) <= local.time() < time(20) and (
+            self._venue_family != "CBOE_EDGX" and (early_dates is None or early_day)
+        ):
+            raise ValueError("SESSION_EARLY_CLOSE_TO_VERIFY_AGAINST_PRIMARY_TEXT")
         row: dict[str, Any] | None = next(
             (
                 candidate
                 for candidate in self._rows
-                if time.fromisoformat(candidate["open"]) <= local.time()
+                if (
+                    candidate["session"] not in {"REGULAR", "POST_MARKET"}
+                    or (
+                        candidate.get("early_calendar_unknown_only", False)
+                        if early_dates is None
+                        else not candidate.get("early_calendar_unknown_only", False)
+                        and candidate.get("early_close_only", False) == early_day
+                    )
+                )
+                and time.fromisoformat(candidate["open"]) <= local.time()
                 and (
                     candidate["close_next_day"]
                     or local.time() < time.fromisoformat(candidate["close"])
@@ -139,11 +154,6 @@ class VenueEmulator:
             raise ValueError("SESSION_CALENDAR_UNAVAILABLE")
         if trade_date.weekday() >= _SATURDAY or trade_date.isoformat() in holidays:
             raise ValueError("SESSION_CLOSED: trade date is not a business day")
-        early = self._table["early_closes"].get(str(trade_date.year))
-        if row["session"] in {"REGULAR", "POST_MARKET"} and (
-            early is None or trade_date.isoformat() in early
-        ):
-            raise ValueError("SESSION_EARLY_CLOSE_TO_VERIFY_AGAINST_PRIMARY_TEXT")
         context = SessionContext(
             session=MarketSession(row["session"]),
             business_date=BusinessDate(

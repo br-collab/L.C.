@@ -467,3 +467,30 @@ def test_venue_boundaries_use_half_open_pinned_rows(
     context, used = VenueEmulator(seed=906).stated_session(datetime.fromisoformat(instant))
     assert (context.session, used) == (expected, row), "VENUE_SESSION_BOUNDARY"
     assert context.business_date.value == date(2026, 12, 7), "VENUE_DATE_AUTHORITY"
+
+
+def test_edgx_early_close_is_stated_from_its_pinned_rows() -> None:
+    venue = VenueEmulator(seed=1, venue_family="CBOE_EDGX")
+    try:
+        regular, row = venue.stated_session(datetime(2026, 11, 27, 17, tzinfo=UTC))
+        post, post_row = venue.stated_session(datetime(2026, 11, 27, 18, tzinfo=UTC))
+    except ValueError as error:
+        pytest.fail(f"EDGX_VENUE_EARLY_CLOSE: {error}")
+    assert regular.session is MarketSession.REGULAR and row.endswith("EARLY"), (
+        "EDGX_REGULAR_EARLY_ROW"
+    )
+    assert post.session is MarketSession.POST_MARKET and post_row.endswith("EARLY"), (
+        "EDGX_POST_EARLY_ROW"
+    )
+    with pytest.raises(ValueError, match="SESSION_CLOSED"):
+        venue.stated_session(datetime(2026, 11, 27, 22, tzinfo=UTC))
+
+
+def test_edgx_historical_clock_uses_only_the_pinned_common_interval() -> None:
+    venue = VenueEmulator(seed=1, venue_family="CBOE_EDGX")
+    statement, row = venue.stated_session(datetime(2019, 9, 17, 14, 30, tzinfo=UTC))
+    assert statement.session is MarketSession.REGULAR and row.endswith("COMMON"), (
+        "EDGX_COMMON_INTERVAL"
+    )
+    with pytest.raises(ValueError, match="SESSION_CLOSED"):
+        venue.stated_session(datetime(2019, 9, 17, 18, tzinfo=UTC))

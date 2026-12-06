@@ -128,7 +128,7 @@
   "timezone": "America/New_York",
   "unverified": [
     "Nasdaq 03:55 night-session close: TO_VERIFY_AGAINST_PRIMARY_TEXT. SEC 34-105199 states 04:00; this table uses the pinned approval.",
-    "Early-close daytime order-type and session policy is not implemented by these standard-session rows; consumers must refuse unsupported early-close daytime routing.",
+    "Nasdaq and Arca early-close daytime order-type and session policy is not implemented by these standard-session rows; consumers must refuse unsupported early-close daytime routing.",
     "Complete exchange order subtypes and modifiers are outside this synthetic LIMIT/MARKET vocabulary."
   ],
   "rows": [
@@ -654,6 +654,126 @@
       ],
       "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
       "status": "VERIFIED"
+    },
+    {
+      "row_id": "CBOE_EDGX-REGULAR-EARLY",
+      "venue_family": "CBOE_EDGX",
+      "session": "REGULAR",
+      "open": "09:30:00",
+      "close": "13:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT",
+        "MARKET"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "on each business day, including the Overnight Trading Session on the preceding calendar day.\nUnder the proposed 23x5 framework, the trading day will be structured as follows. The\nOvernight Trading Session will run from 9:00 p.m. to 4:00 a.m., followed by the Pre-Opening\nSession from 4:00 a.m. to 9:30 a.m., Regular Trading Hours from 9:30 a.m. to 4:00 p.m., and the\nPost-Closing Session from 4:00 p.m. to 8:00 p.m. Between 8:00 p.m. and 9:00 p.m. each\nweekday, the Exchange will pause trading to conduct maintenance, testing, and processing of\ncorporate actions (such as mergers, stock splits, and dividends) that become effective the\nfollowing trading day. This pause also provides market participants with time to process and\nclear trades before the start of a new trading day. For dates on which the Exchange is not open\nfor business under Rule 11.1(b), the market closure will be effective at 8:00 p.m. on the calendar\nday preceding the closure date. For Early Market Close days,35 the closure will instead be\neffective at 5:00 p.m. on the calendar day preceding the closure date. In either case, the\nExchange will re-open at 9:00 p.m. on the closure date, unless the closure date is immediately\nfollowed by a non-business day, in which case the Exchange will re-open at 9:00 p.m. on the day\npreceding the next business day."
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "The Exchange proposes conforming amendments to Rule 11.8 to replace references to the\nEarly Trading Session with the Overnight Trading Session across each order type that currently\nspecifies session eligibility, including Limit Orders, ISOs, MidPoint Peg Orders,36 Market Maker\nPeg Orders,37 Supplemental Peg Orders,38 and MidPoint Discretionary Orders.39\nOutside of Regular Trading Hours, only Limit Orders are eligible for execution. Under\nproposed Rule 11.8(a)(6), a Limit Order may be eligible for execution during the Overnight\nTrading Session, Pre-Opening Session, Regular Session, Regular Trading Hours, and the Post\u0002Closing Session. This is consistent with the other order types eligible outside of Regular Trading\nHours; ISOs must be Limit Orders by definition, and Market Maker Peg Orders, Supplemental\nPeg Orders, and MidPoint Discretionary Orders are each expressly defined as or characterized as\nLimit Orders under their respective provisions."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "On days when the Exchange\ncloses early (\u201cEarly Market Close\u201d), Regular Trading Hours will be from 9:30 a.m. to 1:00 p.m.\nand the Post-Closing Session will be from 1:00 p.m. to 5:00 p.m."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED",
+      "early_close_only": true
+    },
+    {
+      "row_id": "CBOE_EDGX-POST_MARKET-EARLY",
+      "venue_family": "CBOE_EDGX",
+      "session": "POST_MARKET",
+      "open": "13:00:00",
+      "close": "17:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "on each business day, including the Overnight Trading Session on the preceding calendar day.\nUnder the proposed 23x5 framework, the trading day will be structured as follows. The\nOvernight Trading Session will run from 9:00 p.m. to 4:00 a.m., followed by the Pre-Opening\nSession from 4:00 a.m. to 9:30 a.m., Regular Trading Hours from 9:30 a.m. to 4:00 p.m., and the\nPost-Closing Session from 4:00 p.m. to 8:00 p.m. Between 8:00 p.m. and 9:00 p.m. each\nweekday, the Exchange will pause trading to conduct maintenance, testing, and processing of\ncorporate actions (such as mergers, stock splits, and dividends) that become effective the\nfollowing trading day. This pause also provides market participants with time to process and\nclear trades before the start of a new trading day. For dates on which the Exchange is not open\nfor business under Rule 11.1(b), the market closure will be effective at 8:00 p.m. on the calendar\nday preceding the closure date. For Early Market Close days,35 the closure will instead be\neffective at 5:00 p.m. on the calendar day preceding the closure date. In either case, the\nExchange will re-open at 9:00 p.m. on the closure date, unless the closure date is immediately\nfollowed by a non-business day, in which case the Exchange will re-open at 9:00 p.m. on the day\npreceding the next business day."
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "The Exchange proposes conforming amendments to Rule 11.8 to replace references to the\nEarly Trading Session with the Overnight Trading Session across each order type that currently\nspecifies session eligibility, including Limit Orders, ISOs, MidPoint Peg Orders,36 Market Maker\nPeg Orders,37 Supplemental Peg Orders,38 and MidPoint Discretionary Orders.39\nOutside of Regular Trading Hours, only Limit Orders are eligible for execution. Under\nproposed Rule 11.8(a)(6), a Limit Order may be eligible for execution during the Overnight\nTrading Session, Pre-Opening Session, Regular Session, Regular Trading Hours, and the Post\u0002Closing Session. This is consistent with the other order types eligible outside of Regular Trading\nHours; ISOs must be Limit Orders by definition, and Market Maker Peg Orders, Supplemental\nPeg Orders, and MidPoint Discretionary Orders are each expressly defined as or characterized as\nLimit Orders under their respective provisions."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "On days when the Exchange\ncloses early (\u201cEarly Market Close\u201d), Regular Trading Hours will be from 9:30 a.m. to 1:00 p.m.\nand the Post-Closing Session will be from 1:00 p.m. to 5:00 p.m."
+        }
+      ],
+      "note": "Synthetic simple order vocabulary; exchange-specific modifiers are not represented.",
+      "status": "VERIFIED",
+      "early_close_only": true
+    },
+    {
+      "row_id": "CBOE_EDGX-REGULAR-COMMON",
+      "venue_family": "CBOE_EDGX",
+      "session": "REGULAR",
+      "open": "09:30:00",
+      "close": "13:00:00",
+      "close_next_day": false,
+      "trade_date_offset": 0,
+      "order_types": [
+        "LIMIT",
+        "MARKET"
+      ],
+      "band_rule_ref": null,
+      "requires_business_trade_date": true,
+      "sources": [
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "on each business day, including the Overnight Trading Session on the preceding calendar day.\nUnder the proposed 23x5 framework, the trading day will be structured as follows. The\nOvernight Trading Session will run from 9:00 p.m. to 4:00 a.m., followed by the Pre-Opening\nSession from 4:00 a.m. to 9:30 a.m., Regular Trading Hours from 9:30 a.m. to 4:00 p.m., and the\nPost-Closing Session from 4:00 p.m. to 8:00 p.m. Between 8:00 p.m. and 9:00 p.m. each\nweekday, the Exchange will pause trading to conduct maintenance, testing, and processing of\ncorporate actions (such as mergers, stock splits, and dividends) that become effective the\nfollowing trading day. This pause also provides market participants with time to process and\nclear trades before the start of a new trading day. For dates on which the Exchange is not open\nfor business under Rule 11.1(b), the market closure will be effective at 8:00 p.m. on the calendar\nday preceding the closure date. For Early Market Close days,35 the closure will instead be\neffective at 5:00 p.m. on the calendar day preceding the closure date. In either case, the\nExchange will re-open at 9:00 p.m. on the closure date, unless the closure date is immediately\nfollowed by a non-business day, in which case the Exchange will re-open at 9:00 p.m. on the day\npreceding the next business day."
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "The Exchange proposes conforming amendments to Rule 11.8 to replace references to the\nEarly Trading Session with the Overnight Trading Session across each order type that currently\nspecifies session eligibility, including Limit Orders, ISOs, MidPoint Peg Orders,36 Market Maker\nPeg Orders,37 Supplemental Peg Orders,38 and MidPoint Discretionary Orders.39\nOutside of Regular Trading Hours, only Limit Orders are eligible for execution. Under\nproposed Rule 11.8(a)(6), a Limit Order may be eligible for execution during the Overnight\nTrading Session, Pre-Opening Session, Regular Session, Regular Trading Hours, and the Post\u0002Closing Session. This is consistent with the other order types eligible outside of Regular Trading\nHours; ISOs must be Limit Orders by definition, and Market Maker Peg Orders, Supplemental\nPeg Orders, and MidPoint Discretionary Orders are each expressly defined as or characterized as\nLimit Orders under their respective provisions."
+        },
+        {
+          "source_id": "nasdaq-post-trade-23-5-faq",
+          "sha256": "bf24ec9711d916a6ba77d1228da3c605fb48d9a721d6afc53035ff37cc39e3ca",
+          "quote": "\u201cTrade Date\u201d would be defined to mean the Calendar Day attributed to a transaction as its Trade Date based on its time of\nexecution, with a Trade Date considered to start at 8:00 p.m. on a Calendar Day and end at 8:00 p.m. the following Calendar Day.\nThus, transactions executed between midnight and 8:00 p.m. on a Calendar Day will be designated with a Trade Date of that same\nCalendar Day, and transactions executed after 8:00 p.m. on a Calendar Day will be considered to have a Trade Date of the next\nCalendar Day, regardless of whether the Calendar Day is a Business Day or a holiday or weekend."
+        },
+        {
+          "source_id": "sec-34-105587",
+          "sha256": "259d80e4c9c5f398b861a58c6e9f76b17cae8a98abbefe6a3c25b5562bd1ed32",
+          "quote": "On days when the Exchange\ncloses early (\u201cEarly Market Close\u201d), Regular Trading Hours will be from 9:30 a.m. to 1:00 p.m.\nand the Post-Closing Session will be from 1:00 p.m. to 5:00 p.m."
+        }
+      ],
+      "note": "09:30-13:00 is regular trading under both pinned full-day and early-close hours. This conservative intersection makes no claim about the unprovided historical early-close date list.",
+      "status": "VERIFIED",
+      "early_close_only": false,
+      "early_calendar_unknown_only": true
     }
   ],
   "band_rules": [
