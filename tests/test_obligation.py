@@ -676,6 +676,10 @@ def test_split_venue_dates_raise_an_exception_instead_of_choosing_latest(
             reports.append(report)
         return journal, tuple(reports)
 
+    def unexpected_settlement_validation(**kwargs: object) -> None:
+        pytest.fail("TRADE_DATE_SPLIT must refuse before downstream settlement validation")
+
     monkeypatch.setattr(test_trade, "_executed", two_dates)
+    monkeypatch.setattr(lc.obligation, "validate_settlement_date", unexpected_settlement_validation)
     with pytest.raises(TradeDateRefusedError, match="TRADE_DATE_SPLIT"):
         _formed()

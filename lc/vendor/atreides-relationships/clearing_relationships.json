@@ -1,0 +1,64 @@
+{
+  "schema_version": "atreides.clearing_relationships/1",
+  "synthetic": true,
+  "owner": "SYNTHETIC_CLEARING_REFERENCE_OPERATIONS",
+  "source_file": "sec-34-105565.txt",
+  "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+  "source_quote": "maintain separate Special Representative and Qualified Special Representative\nrelationships for overnight trading sessions.",
+  "relationships": [
+    {
+      "member": "SYNTHETIC-QSR",
+      "counterparty": "SYNTHETIC-MEMBER",
+      "kind": "QSR",
+      "session": "DAY",
+      "effective_date": "2026-12-04",
+      "retired_date": null,
+      "confirmed_by": "SYNTHETIC_BILATERAL_REFERENCE_STEWARD"
+    },
+    {
+      "member": "SYNTHETIC-QSR",
+      "counterparty": "SYNTHETIC-MEMBER",
+      "kind": "QSR",
+      "session": "OVERNIGHT",
+      "effective_date": "2026-12-04",
+      "retired_date": null,
+      "confirmed_by": "SYNTHETIC_BILATERAL_REFERENCE_STEWARD"
+    },
+    {
+      "member": "SYNTHETIC-DAY-QSR",
+      "counterparty": "SYNTHETIC-MEMBER",
+      "kind": "QSR",
+      "session": "DAY",
+      "effective_date": "2026-12-04",
+      "retired_date": null,
+      "confirmed_by": "SYNTHETIC_BILATERAL_REFERENCE_STEWARD"
+    },
+    {
+      "member": "SYNTHETIC-CORR",
+      "counterparty": "SYNTHETIC-MEMBER",
+      "kind": "CORRESPONDENT_CLEARING",
+      "session": "DAY",
+      "effective_date": "2026-12-04",
+      "retired_date": null,
+      "confirmed_by": "SYNTHETIC_BILATERAL_REFERENCE_STEWARD"
+    },
+    {
+      "member": "SYNTHETIC-CORR",
+      "counterparty": "SYNTHETIC-MEMBER",
+      "kind": "CORRESPONDENT_CLEARING",
+      "session": "OVERNIGHT",
+      "effective_date": "2026-12-04",
+      "retired_date": null,
+      "confirmed_by": "SYNTHETIC_BILATERAL_REFERENCE_STEWARD"
+    },
+    {
+      "member": "SYNTHETIC-AGU",
+      "counterparty": "SYNTHETIC-MEMBER",
+      "kind": "AGU",
+      "session": "DAY",
+      "effective_date": "2026-12-04",
+      "retired_date": null,
+      "confirmed_by": "SYNTHETIC_BILATERAL_REFERENCE_STEWARD"
+    }
+  ]
+}

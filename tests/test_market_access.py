@@ -1,6 +1,7 @@
 # mypy: disable-error-code=no-untyped-def
 
 import json
+from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
@@ -13,6 +14,8 @@ from cannae_kernel.ids import EventId, IntentId, LifecycleId, OrderId
 from pydantic import BaseModel
 from test_lifecycle import _actor, _event, _id
 
+from emulators.market_data import SyntheticMarketData
+from emulators.venue import VenueEmulator
 from lc.events import (
     LifecycleState,
     OrderEventPayload,
@@ -47,6 +50,12 @@ from test_fixtures.signed_status import attest_status
 
 NOW = datetime(2026, 10, 22, 14, tzinfo=UTC)
 ORDER = OrderId("ord_" + "1" * 26)
+
+
+def market_gate(*, clock: Callable[[], datetime]) -> MarketAccessGate:
+    return MarketAccessGate(
+        clock=clock, session_authority=VenueEmulator(seed=0), market_data=SyntheticMarketData()
+    )
 
 
 def attested(model: BaseModel) -> AttestedInput:
@@ -259,7 +268,7 @@ def failed(decision, code: str, reason: str) -> None:
 
 
 def test_pass_duplicate_and_limit_change_record() -> None:
-    gate = MarketAccessGate()
+    gate = market_gate(clock=lambda: NOW)
     first = decide(gate, order())
     assert first.disposition is Disposition.PASS and not first.terminal
     assert first.capacity_journal_digest == "sha256:" + "1" * 64
@@ -279,7 +288,7 @@ def test_pass_duplicate_and_limit_change_record() -> None:
     ],
 )
 def test_non_active_account_is_refused(status: AccountStatus) -> None:
-    decision = MarketAccessGate().evaluate(
+    decision = market_gate(clock=lambda: NOW).evaluate(
         order(),
         limits=limits(),
         capacity_input=capacity(),
@@ -290,7 +299,7 @@ def test_non_active_account_is_refused(status: AccountStatus) -> None:
 
 
 def test_first_trade_can_release_from_funded_then_lifecycle_must_activate() -> None:
-    decision = MarketAccessGate().evaluate(
+    decision = market_gate(clock=lambda: NOW).evaluate(
         order(),
         limits=limits(),
         capacity_input=capacity(),
@@ -301,7 +310,7 @@ def test_first_trade_can_release_from_funded_then_lifecycle_must_activate() -> N
 
 
 def test_stale_account_status_is_refused() -> None:
-    decision = MarketAccessGate().evaluate(
+    decision = market_gate(clock=lambda: NOW).evaluate(
         order(),
         limits=limits(),
         capacity_input=capacity(),
@@ -320,7 +329,7 @@ def test_stale_account_status_is_refused() -> None:
     ],
 )
 def test_unusable_account_status_is_refused(status_input: bytes | None, reason: str) -> None:
-    decision = MarketAccessGate().evaluate(
+    decision = market_gate(clock=lambda: NOW).evaluate(
         order(),
         limits=limits(),
         capacity_input=capacity(),
@@ -334,7 +343,7 @@ def test_tampered_account_status_is_refused() -> None:
     wrapper = json.loads(account_status())
     wrapper["payload_b64"] = "dGFtcGVyZWQ="
     raw = json.dumps(wrapper).encode()
-    decision = MarketAccessGate().evaluate(
+    decision = market_gate(clock=lambda: NOW).evaluate(
         order(),
         limits=limits(),
         capacity_input=capacity(),
@@ -364,15 +373,17 @@ def test_producer_attestation_parser_refuses_type_and_tamper() -> None:
 
 
 def test_decision_is_recorded_in_lifecycle(monkeypatch) -> None:
-    decision = decide(MarketAccessGate(), order())
+    decision = decide(market_gate(clock=lambda: NOW), order())
     captured = {}
     monkeypatch.setattr(
-        "lc.market_access.transition",
+        "lc.market_access._transition_with_terms",
         lambda register, **values: captured.update(values) or register,
     )
     register = object()
     assert record_decision(register, decision, actor=object(), event=object()) is register  # type: ignore[arg-type]
     assert captured["target"].value == "MARKET_ACCESS_PASSED"
+    assert captured["session_context"] == decision.session_context, "SEALED_MARKET_SESSION"
+    assert captured["session_row"] == decision.session_row, "SEALED_MARKET_SESSION_ROW"
 
 
 @pytest.mark.parametrize(
@@ -408,7 +419,7 @@ def test_individual_control_refusals(
 ) -> None:
     failed(
         decide(
-            MarketAccessGate(),
+            market_gate(clock=lambda: NOW),
             order(**order_changes),
             lim=limits(**limit_changes),
             firm=Decimal(firm),
@@ -420,7 +431,7 @@ def test_individual_control_refusals(
 
 
 def test_capacity_missing_tampered_stale_and_unreadable() -> None:
-    gate = MarketAccessGate()
+    gate = market_gate(clock=lambda: NOW)
     missing = gate.evaluate(
         order(),
         limits=limits(),
@@ -432,18 +443,18 @@ def test_capacity_missing_tampered_stale_and_unreadable() -> None:
     good = capacity()
     tampered = good.model_copy(update={"payload": good.payload + b" "})
     failed(
-        decide(MarketAccessGate(), order(), cap=tampered),
+        decide(market_gate(clock=lambda: NOW), order(), cap=tampered),
         "CAPACITY_DOCUMENT",
         "DOCUMENT_TAMPERED",
     )
     failed(
-        decide(MarketAccessGate(), order(), cap=capacity(NOW - timedelta(hours=1))),
+        decide(market_gate(clock=lambda: NOW), order(), cap=capacity(NOW - timedelta(hours=1))),
         "CAPACITY_DOCUMENT",
         "DOCUMENT_STALE",
     )
     bad = AttestedInput(payload=b"{}", payload_digest=digest_bytes(b"{}"))
     failed(
-        decide(MarketAccessGate(), order(), cap=bad),
+        decide(market_gate(clock=lambda: NOW), order(), cap=bad),
         "CAPACITY_DOCUMENT",
         "DOCUMENT_UNREADABLE",
     )
@@ -464,7 +475,7 @@ def test_capacity_missing_tampered_stale_and_unreadable() -> None:
 )
 def test_locate_refusals(loc_input, order_changes, reason) -> None:
     item = order(side="SELL", sell_mark=SellMark.SHORT, **order_changes)
-    decision = MarketAccessGate().evaluate(
+    decision = market_gate(clock=lambda: NOW).evaluate(
         item,
         limits=limits(),
         capacity_input=capacity(),
@@ -475,7 +486,7 @@ def test_locate_refusals(loc_input, order_changes, reason) -> None:
 
 
 def test_locate_consumes_and_cannot_be_reused_past_quantity() -> None:
-    gate = MarketAccessGate()
+    gate = market_gate(clock=lambda: NOW)
     document = locates(locate(quantity=Decimal(15)))
     first = gate.evaluate(
         order(side="SELL", sell_mark=SellMark.SHORT, locate_id="L1", quantity=Decimal(10)),
@@ -518,3 +529,17 @@ def test_inst1_capacity_reader_returns_the_document_and_names_every_refusal() ->
         read_capacity_document(
             AttestedInput(payload=unreadable, payload_digest=digest_bytes(unreadable))
         )
+
+
+def test_market_session_is_sealed_in_the_real_lifecycle_record():
+    release = order()
+    decision = decide(market_gate(clock=lambda: NOW), release)
+    recorded = record_decision(
+        release.lifecycle_register, decision, actor=_actor(), event=_event(91)
+    )
+    assert recorded.events[-1].payload.session_context == decision.session_context, (
+        "SEALED_MARKET_SESSION"
+    )
+    assert recorded.events[-1].payload.session_row == decision.session_row, (
+        "SEALED_MARKET_SESSION_ROW"
+    )

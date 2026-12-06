@@ -86,7 +86,10 @@ lc = [
     "rules/*.json",
     "trusted_producer_keys.json",
     "vendor/atreides-calendar/*.json",
+    "vendor/atreides-relationships/*.json",
 ]
+
+emulators = ["market_reference.json"]
 
 [tool.ruff]
 line-length = 100

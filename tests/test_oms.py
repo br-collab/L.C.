@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+import inspect
 import json
-from datetime import UTC, date, datetime
+from datetime import UTC, datetime
 from decimal import Decimal
 from random import Random
 from typing import Any
@@ -13,13 +14,14 @@ from cannae_kernel.absence import Recorded
 from cannae_kernel.account import AccountStatus
 from cannae_kernel.canonical import digest
 from cannae_kernel.ids import AllocationId, EventId, IntentId, LifecycleId, OrderId
+from cannae_kernel.session import SessionContext
 from cannae_kernel.signed_attestation import sign_attestation
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 from test_lifecycle import NOW, _actor, _event, _id, _payload
-from test_market_access import account_status, capacity, limits, locates
+from test_market_access import account_status, capacity, limits, locates, market_gate
 from test_policy_and_venue import _child_register, _evidence, _policy, _venue_order
 
-from emulators.venue import VenueEmulator, VenueOutcome
+from emulators.venue import VenueDayClosure, VenueEmulator, VenueOutcome
 from lc.events import (
     LifecycleState,
     OrderEvent,
@@ -30,12 +32,12 @@ from lc.events import (
     seal_order_event,
 )
 from lc.lifecycle import LifecycleRegister, replay, transition
-from lc.market_access import ChildRelease, FirmHalt, HaltScope, MarketAccessGate
+from lc.market_access import ChildRelease, FirmHalt, HaltScope
 from lc.oms import (
+    DayOrderExpiry,
     FirmControlJournal,
     cancel_order,
     engage_halt,
-    expire_day_orders,
     release_halt,
     replace_order,
 )
@@ -81,6 +83,8 @@ def _register(
     quantity: Decimal = Decimal(100),
     terms: OrderTerms | None = None,
     termless: bool = False,
+    session_context: SessionContext | None = None,
+    session_row: str | None = None,
 ) -> LifecycleRegister:
     event = seal_order_event(
         event_id=EventId(_id("evt_", 80)),
@@ -98,6 +102,8 @@ def _register(
             reason="sealed OMS order",
             quantity=Recorded(value=quantity),
             terms=None if termless else terms or _terms(),
+            session_context=session_context,
+            session_row=session_row,
         ),
         prior_event_digest=None,
     )
@@ -198,44 +204,66 @@ def test_cancel_preserves_partial_fill_and_late_fill_opens_exception() -> None:
     assert "late fill" in late.reason
 
 
-class _Calendar:
-    def __init__(self, open_day: bool) -> None:
-        self.open_day = open_day
-
-    def is_business_day(self, value: date) -> bool:
-        del value
-        return self.open_day
-
-
-def test_day_expiry_uses_shared_calendar() -> None:
-    register = _register()
+def test_day_expiry_reads_owned_venue_closure_and_sealed_trade_date() -> None:
+    venue = VenueEmulator(seed=1)
+    context, row = venue.stated_session(datetime.fromisoformat("2026-12-06T21:05:00-05:00"))
+    register = _register(session_context=context, session_row=row)
     order_id = OrderId(_id("ord_", 80))
-    expired = expire_day_orders(
-        register,
-        session_date=date(2026, 10, 22),
-        calendar=_Calendar(True),
-        actor=_actor(),
-        events={order_id: _event(81)},
+    closure = VenueDayClosure(
+        venue=venue, clock=lambda: datetime.fromisoformat("2026-12-07T04:00:00-05:00")
     )
-    assert replay(expired.events).orders[order_id].state is LifecycleState.EXPIRED
-    with pytest.raises(ValueError, match="business day"):
-        expire_day_orders(
-            register,
-            session_date=date(2026, 10, 24),
-            calendar=_Calendar(False),
-            actor=_actor(),
-            events={order_id: _event(81)},
-        )
-    gtc = _register(terms=_terms(time_in_force=TimeInForce.GOOD_TILL_CANCELLED))
+    expired = DayOrderExpiry(closure=closure).expire_day_orders(
+        register, actor=_actor(), events={order_id: _event(81)}
+    )
+    assert replay(expired.events).orders[order_id].state is LifecycleState.EXPIRED, (
+        "DAY_STATED_DATE_EXPIRY"
+    )
+    later = VenueDayClosure(
+        venue=venue, clock=lambda: datetime.fromisoformat("2026-12-08T04:00:00-05:00")
+    )
     assert (
-        expire_day_orders(
-            gtc,
-            session_date=date(2026, 10, 22),
-            calendar=_Calendar(True),
-            actor=_actor(),
-            events={},
+        DayOrderExpiry(closure=later).expire_day_orders(
+            register, actor=_actor(), events={order_id: _event(82)}
         )
-        == gtc
+        == register
+    ), "DAY_CLOSURE_DATE_MATCH"
+    with pytest.raises(ValueError, match="DAY_TRADE_DATE_NOT_STATED"):
+        DayOrderExpiry(closure=closure).expire_day_orders(_register(), actor=_actor(), events={})
+    gtc = _register(terms=_terms(time_in_force=TimeInForce.GOOD_TILL_CANCELLED))
+    assert DayOrderExpiry(closure=closure).expire_day_orders(gtc, actor=_actor(), events={}) == gtc
+
+
+@pytest.mark.parametrize(
+    ("family", "at", "error"),
+    [
+        ("NASDAQ", "2026-12-07T03:59:00-05:00", "DAY_SESSION_NOT_CLOSED"),
+        ("CBOE_EDGX", "2026-12-07T04:00:00-05:00", "DAY_SESSION_NOT_CLOSED"),
+        ("NYSE_ARCA", "2026-12-07T04:00:00-05:00", "DAY_EXPIRY_TO_VERIFY"),
+        ("NASDAQ", "2026-12-25T04:00:00-05:00", "SESSION_CLOSED"),
+        ("CBOE_EDGX", "2019-09-17T16:00:00-04:00", "DAY_EARLY_CLOSE_TO_VERIFY"),
+    ],
+)
+def test_day_closure_refuses_unsupported_or_open_session(family: str, at: str, error: str) -> None:
+    closure = VenueDayClosure(
+        venue=VenueEmulator(seed=1, venue_family=family), clock=lambda: datetime.fromisoformat(at)
+    )
+    with pytest.raises(ValueError, match=error):
+        closure.closed_session()
+
+
+def test_edgx_night_day_order_expires_at_regular_close() -> None:
+    venue = VenueEmulator(seed=1, venue_family="CBOE_EDGX")
+    context, row = venue.stated_session(datetime.fromisoformat("2026-12-06T21:05:00-05:00"))
+    register = _register(session_context=context, session_row=row)
+    closure = VenueDayClosure(
+        venue=venue, clock=lambda: datetime.fromisoformat("2026-12-07T16:00:00-05:00")
+    )
+    order_id = OrderId(_id("ord_", 80))
+    expired = DayOrderExpiry(closure=closure).expire_day_orders(
+        register, actor=_actor(), events={order_id: _event(81)}
+    )
+    assert replay(expired.events).orders[order_id].state is LifecycleState.EXPIRED, (
+        "EDGX_DAY_END_REGULAR"
     )
 
 
@@ -250,7 +278,7 @@ def test_open_order_notional_is_replayed_and_changes_after_cancel() -> None:
         reference_price=Decimal(100),
         submitted_at=NOW,
     )
-    refused = MarketAccessGate().evaluate(
+    refused = market_gate(clock=lambda: NOW).evaluate(
         release, limits=limits(), capacity_input=capacity(), locates_input=locates()
     )
     assert next(check for check in refused.checks if check.code == "ACCOUNT_CREDIT").passed is False
@@ -261,7 +289,7 @@ def test_open_order_notional_is_replayed_and_changes_after_cancel() -> None:
         event=_event(82),
         reason="cancel resting order",
     )
-    passed = MarketAccessGate().evaluate(
+    passed = market_gate(clock=lambda: NOW).evaluate(
         release.model_copy(update={"lifecycle_register": register}),
         limits=limits(),
         capacity_input=capacity(),
@@ -278,7 +306,7 @@ def test_market_access_refuses_unsealed_or_unregistered_terms() -> None:
         update={"payload": event.payload.model_copy(update={"terms": None})}
     )
     with pytest.raises(ValueError, match="terms sealed"):
-        MarketAccessGate().evaluate(
+        market_gate(clock=lambda: NOW).evaluate(
             ChildRelease(
                 order_event=without_terms,
                 lifecycle_register=register,
@@ -292,7 +320,7 @@ def test_market_access_refuses_unsealed_or_unregistered_terms() -> None:
     _, unregistered_event = _append_order(register, number=81, quantity=Decimal(1), terms=_terms())
     other = _register(terms=_terms(account_id="B"))
     with pytest.raises(ValueError, match="not in the lifecycle"):
-        MarketAccessGate().evaluate(
+        market_gate(clock=lambda: NOW).evaluate(
             ChildRelease(
                 order_event=unregistered_event,
                 lifecycle_register=other,
@@ -310,7 +338,7 @@ def test_firm_notional_includes_other_accounts_without_charging_account_limit() 
     register, second_event = _append_order(
         register, number=81, quantity=Decimal(20), terms=_terms(account_id="A")
     )
-    decision = MarketAccessGate().evaluate(
+    decision = market_gate(clock=lambda: NOW).evaluate(
         ChildRelease(
             order_event=second_event,
             lifecycle_register=register,
@@ -333,7 +361,7 @@ def test_live_order_without_terms_refuses_credit_and_names_order() -> None:
     register, candidate = _append_order(
         register, number=82, quantity=Decimal(1), terms=_terms(account_id="A")
     )
-    decision = MarketAccessGate().evaluate(
+    decision = market_gate(clock=lambda: NOW).evaluate(
         ChildRelease(
             order_event=candidate,
             lifecycle_register=register,
@@ -360,7 +388,7 @@ def test_split_parent_without_terms_is_not_a_second_street_order() -> None:
         terms=_terms(account_id="A"),
         parent_order_id=parent_id,
     )
-    decision = MarketAccessGate().evaluate(
+    decision = market_gate(clock=lambda: NOW).evaluate(
         ChildRelease(
             order_event=candidate,
             lifecycle_register=register,
@@ -812,7 +840,7 @@ def test_kill_switch_cancels_scope_refuses_new_order_and_release_replays() -> No
     )
     assert replay(cancelled.events).orders[order_id].state is LifecycleState.CANCELLED
     new_register = _register()
-    decision = MarketAccessGate().evaluate(
+    decision = market_gate(clock=lambda: NOW).evaluate(
         ChildRelease(
             order_event=new_register.events[-1],
             lifecycle_register=new_register,
@@ -870,7 +898,7 @@ def test_replace_reruns_strategy_and_market_access_on_new_terms() -> None:
         actor=_actor(),
         strategy_policy=_policy(),
         market_evidence=_evidence(price=Decimal(120)),
-        market_gate=MarketAccessGate(),
+        market_gate=market_gate(clock=lambda: NOW),
         limits=limits(),
         capacity_input=capacity(),
         locates_input=locates(),
@@ -917,7 +945,7 @@ def test_replace_order_runs_recommendation_gate() -> None:
         actor=_actor(),
         strategy_policy=_policy(),
         market_evidence=_evidence(),
-        market_gate=MarketAccessGate(),
+        market_gate=market_gate(clock=lambda: NOW),
         limits=limits(),
         capacity_input=capacity(),
         locates_input=locates(),
@@ -963,7 +991,7 @@ def test_replace_refuses_valid_signature_from_unpinned_key() -> None:
             actor=_actor(),
             strategy_policy=_policy(),
             market_evidence=_evidence(),
-            market_gate=MarketAccessGate(),
+            market_gate=market_gate(clock=lambda: NOW),
             limits=limits(),
             capacity_input=capacity(),
             locates_input=locates(),
@@ -1001,7 +1029,7 @@ def test_replace_refuses_missing_and_non_active_account_status(
         actor=_actor(),
         strategy_policy=_policy(),
         market_evidence=_evidence(),
-        market_gate=MarketAccessGate(),
+        market_gate=market_gate(clock=lambda: NOW),
         limits=limits(),
         capacity_input=capacity(),
         locates_input=locates(),
@@ -1025,7 +1053,7 @@ def test_replace_active_account_status_passes_account_gate() -> None:
         actor=_actor(),
         strategy_policy=_policy(),
         market_evidence=_evidence(),
-        market_gate=MarketAccessGate(),
+        market_gate=market_gate(clock=lambda: NOW),
         limits=limits(),
         capacity_input=capacity(),
         locates_input=locates(),
@@ -1037,3 +1065,29 @@ def test_replace_active_account_status_passes_account_gate() -> None:
         item for item in outcome.market_access_decision.checks if item.code == "ACCOUNT_STATUS"
     )
     assert check.passed
+
+
+def test_day_expiry_requires_owned_closure_and_stated_date() -> None:
+    assert "session_date" not in inspect.signature(DayOrderExpiry.expire_day_orders).parameters, (
+        "DAY_EXPIRY_OWNED_CLOSURE"
+    )
+
+
+def test_day_expiry_authority_is_bound_once_at_composition() -> None:
+    assert hasattr(DayOrderExpiry, "expire_day_orders"), "DAY_CLOSURE_AUTHORITY_BOUND"
+    assert "closure" not in inspect.signature(DayOrderExpiry.expire_day_orders).parameters, (
+        "DAY_CLOSURE_NO_CALLER_OVERRIDE"
+    )
+
+
+def test_edgx_early_day_expiry_uses_pinned_thirteen_hundred_close() -> None:
+    venue = VenueEmulator(seed=1, venue_family="CBOE_EDGX")
+    context, row = venue.stated_session(datetime.fromisoformat("2026-12-23T21:05:00-05:00"))
+    register = _register(session_context=context, session_row=row)
+    now = datetime.fromisoformat("2026-12-24T13:00:00-05:00")
+    service = DayOrderExpiry(closure=VenueDayClosure(venue=venue, clock=lambda: now))
+    order_id = OrderId(_id("ord_", 80))
+    expired = service.expire_day_orders(register, actor=_actor(), events={order_id: _event(81)})
+    assert replay(expired.events).orders[order_id].state is LifecycleState.EXPIRED, (
+        "EDGX_EARLY_DAY_EXPIRY"
+    )

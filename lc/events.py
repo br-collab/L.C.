@@ -20,6 +20,7 @@ from cannae_kernel.envelopes import ExecutionEvent
 from cannae_kernel.events import EventEnvelope, seal
 from cannae_kernel.ids import EventId, IntentId, LifecycleId, OrderId
 from cannae_kernel.provenance import Provenance
+from cannae_kernel.session import SessionContext
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 __all__ = [
@@ -132,6 +133,10 @@ class OrderEventPayload(BaseModel):
     quantity: Recorded[Decimal] | Absent
     consideration: Decimal = Field(default=Decimal(0), ge=0)
     execution: ExecutionEvent | None = Field(default=None, exclude_if=lambda value: value is None)
+    session_context: SessionContext | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    session_row: str | None = Field(default=None, exclude_if=lambda value: value is None)
     terms: OrderTerms | None = None
 
     @model_validator(mode="after")
