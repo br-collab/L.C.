@@ -130,13 +130,13 @@
         "intent_digest": "sha256:090b55d8291047bd482374e51dbbb03d9d28cca2805ca67bc7b1bb7ee12bfa01",
         "intent_id": "int_00000000000000000000008001",
         "lifecycle_id": "lif_00000000000000000000008001",
-        "payload_digest": "sha256:3133ed8e0a61bac8c3b3539e1c954ed0bc0bf2b4b38a436b182a784861bf7acd",
+        "payload_digest": "sha256:fab76f980ef11b5ed58bc6fe4334c056468409abca00bde5e1cc0e382aeefee2",
         "provenance": "FACT_SYNTHETIC",
         "schema_version": "cannae.execution_event/1.0",
         "session": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
@@ -264,13 +264,13 @@
         "session_context": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
         },
         "session_row": "NASDAQ-OVERNIGHT-21",
-        "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
         "terminal": false
       },
       "messages": [
@@ -297,7 +297,7 @@
           "quantity": "10",
           "session": "OVERNIGHT",
           "session_row": "NASDAQ-OVERNIGHT-21",
-          "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
           "trade_date": "2026-12-07",
           "venue": "VENUE-SYNTHETIC"
         }
@@ -425,13 +425,13 @@
         "session_context": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
         },
         "session_row": "NASDAQ-OVERNIGHT-21",
-        "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
         "terminal": true
       },
       "synthetic": true,
@@ -557,13 +557,13 @@
         "session_context": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
         },
         "session_row": "NASDAQ-OVERNIGHT-21",
-        "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
         "terminal": true
       },
       "synthetic": true,
@@ -741,13 +741,13 @@
         "intent_digest": "sha256:7b4763c21f4592c5677b36dfc8568b5f970a0ca64838c659f098b99e72cc232e",
         "intent_id": "int_00000000000000000000008005",
         "lifecycle_id": "lif_00000000000000000000008005",
-        "payload_digest": "sha256:8b901372611ea8b3ba91ffd49f052c1c9955bf75dc40d407ab386e7897e10e96",
+        "payload_digest": "sha256:ee2290db7ca985b96b40419c426dd6b42aeb4a00d60186cd52e21a85970b932c",
         "provenance": "FACT_SYNTHETIC",
         "schema_version": "cannae.execution_event/1.0",
         "session": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
@@ -875,13 +875,13 @@
         "session_context": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
         },
         "session_row": "NASDAQ-OVERNIGHT-21",
-        "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
         "terminal": false
       },
       "messages": [
@@ -908,7 +908,7 @@
           "quantity": "10",
           "session": "OVERNIGHT",
           "session_row": "NASDAQ-OVERNIGHT-21",
-          "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
           "trade_date": "2026-12-07",
           "venue": "VENUE-SYNTHETIC"
         }
@@ -1048,13 +1048,13 @@
         "session_context": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
         },
         "session_row": "NASDAQ-OVERNIGHT-21",
-        "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
         "terminal": true
       },
       "synthetic": true,
@@ -1214,13 +1214,13 @@
         "intent_digest": "sha256:f47ed19e3cb0bb553cfa2f64bceb5ea32fe43b36b997b939ec17a39cdd0297ac",
         "intent_id": "int_00000000000000000000008006",
         "lifecycle_id": "lif_00000000000000000000008006",
-        "payload_digest": "sha256:792e0be1fc89649d96bbb8f85dfa92069145e861871ca0cf4bc360c389a9955e",
+        "payload_digest": "sha256:9d2e8db01bbc0446dac6db3371ab3667bb71218ebcacb5843049d4c8a7f3e45b",
         "provenance": "FACT_SYNTHETIC",
         "schema_version": "cannae.execution_event/1.0",
         "session": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
@@ -1348,13 +1348,13 @@
         "session_context": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
         },
         "session_row": "NASDAQ-OVERNIGHT-21",
-        "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
         "terminal": false
       },
       "messages": [
@@ -1381,7 +1381,7 @@
           "quantity": "10",
           "session": "OVERNIGHT",
           "session_row": "NASDAQ-OVERNIGHT-21",
-          "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
           "trade_date": "2026-12-07",
           "venue": "VENUE-SYNTHETIC"
         }
@@ -1510,13 +1510,13 @@
         "intent_digest": "sha256:9cc3e5cc5901890d3ccddf971e20624be59c505687c39ad803d12d7afdefd5ab",
         "intent_id": "int_00000000000000000000008007",
         "lifecycle_id": "lif_00000000000000000000008007",
-        "payload_digest": "sha256:2880cf89c62c6c7ab999310dae4d8881c1e3f738ce2e186d1ed8ccfb039ca6aa",
+        "payload_digest": "sha256:c70b880ece159ef20f334cabea79e25013432774cfc3d1d62a1456262392695d",
         "provenance": "FACT_SYNTHETIC",
         "schema_version": "cannae.execution_event/1.0",
         "session": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-11"
           },
           "session": "OVERNIGHT"
@@ -1644,13 +1644,13 @@
         "session_context": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-11"
           },
           "session": "OVERNIGHT"
         },
         "session_row": "NASDAQ-OVERNIGHT-21",
-        "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
         "terminal": false
       },
       "messages": [
@@ -1677,7 +1677,7 @@
           "quantity": "10",
           "session": "OVERNIGHT",
           "session_row": "NASDAQ-OVERNIGHT-21",
-          "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
           "trade_date": "2026-12-11",
           "venue": "VENUE-SYNTHETIC"
         }
@@ -1805,11 +1805,16 @@
       "start_of_day_margin": {
         "amount": null,
         "books_digest": "sha256:7bd973436de15d6e4caa501516e987fc393f37c1f1d8dcf6efb284354f395425",
+        "cutoff_reason": "This scenario does not model the final system Good Night Message. The current book position is not asserted to be the start-of-day margin base.",
+        "cutoff_rule_quote": "Any overnight trades received after UTC has closed the current Trade Processing Date would be included in NSCC\u2019s intraday monitoring and margin process",
+        "cutoff_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+        "cutoff_status": "FINAL_SYSTEM_MESSAGE_NOT_MODELED",
         "cycle_at": "2026-12-07T06:00:00-05:00",
         "owner": "SYNTHETIC_CLEARING_RISK",
         "positions": {
           "000000000": "25"
         },
+        "positions_basis": "CURRENT_BOOK_POSITION_NOT_VALIDATED_SOD_MARGIN_BASE",
         "reason": "A complete NSCC clearing-fund quantum methodology is not in the pinned sources.",
         "status": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
       },
@@ -1942,13 +1947,13 @@
         "intent_digest": "sha256:dd20f3dc4d5a961f539b15fb2e3f79e46f54482e753b3b4afd77ac3800b2d487",
         "intent_id": "int_00000000000000000000008010",
         "lifecycle_id": "lif_00000000000000000000008010",
-        "payload_digest": "sha256:795bc7cfeff2471414a2e68f7c0af7cd1b69e1392ba764bae758fd882484db84",
+        "payload_digest": "sha256:b8f02fd5894b21aa7da5519fe520a6a9fe5ca26a4a3b8388a2a459e24a06d5b3",
         "provenance": "FACT_SYNTHETIC",
         "schema_version": "cannae.execution_event/1.0",
         "session": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-00; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-00; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
@@ -2076,13 +2081,13 @@
         "session_context": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-00; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-00; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
         },
         "session_row": "NASDAQ-OVERNIGHT-00",
-        "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
         "terminal": false
       },
       "messages": [
@@ -2109,7 +2114,7 @@
           "quantity": "15",
           "session": "OVERNIGHT",
           "session_row": "NASDAQ-OVERNIGHT-00",
-          "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
           "trade_date": "2026-12-07",
           "venue": "VENUE-SYNTHETIC"
         }
@@ -2238,13 +2243,13 @@
         "intent_digest": "sha256:953297498ab05a1af178a102c61585b34fca03d608ada5dd778adfb7b60715b4",
         "intent_id": "int_00000000000000000000008009",
         "lifecycle_id": "lif_00000000000000000000008009",
-        "payload_digest": "sha256:0419ebf27f444cdd4e5345fed630bec5c422b4acf4097602f7745de2578681bc",
+        "payload_digest": "sha256:cdc491af961f9e0415490765f094d1c9feee1dab8ced47abd48d3f10648b21a5",
         "provenance": "FACT_SYNTHETIC",
         "schema_version": "cannae.execution_event/1.0",
         "session": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
@@ -2372,13 +2377,13 @@
         "session_context": {
           "business_date": {
             "calendar": "US_EQUITIES",
-            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides f58bf7cce3db95bf71e0f084914235f9899822af; sha256:8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
             "value": "2026-12-07"
           },
           "session": "OVERNIGHT"
         },
         "session_row": "NASDAQ-OVERNIGHT-21",
-        "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
         "terminal": false
       },
       "messages": [
@@ -2405,7 +2410,7 @@
           "quantity": "10",
           "session": "OVERNIGHT",
           "session_row": "NASDAQ-OVERNIGHT-21",
-          "session_table_sha256": "8e75dd1c929b0a3e5c74181864c7339011f7b66a9ca7b1b457ab77dc264af13e",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
           "trade_date": "2026-12-07",
           "venue": "VENUE-SYNTHETIC"
         }
@@ -2425,6 +2430,7 @@
           "issued_at": "2026-12-07 02:05:00+00:00",
           "issued_by": "SYNTHETIC-SENDER",
           "next_processing_date": "2026-12-07",
+          "scenario": "a",
           "sender": "SYNTHETIC-SENDER",
           "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
           "synthetic": true
@@ -2434,6 +2440,7 @@
           "issued_at": "2026-12-07 02:05:00+00:00",
           "issued_by": "SYNTHETIC-SENDER",
           "next_processing_date": "2026-12-07",
+          "scenario": "d_detective",
           "sender": "SYNTHETIC-SENDER",
           "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
           "synthetic": true
@@ -2443,6 +2450,7 @@
           "issued_at": "2026-12-07 02:05:00+00:00",
           "issued_by": "SYNTHETIC-SENDER",
           "next_processing_date": "2026-12-07",
+          "scenario": "e",
           "sender": "SYNTHETIC-SENDER",
           "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
           "synthetic": true
@@ -2452,6 +2460,7 @@
           "issued_at": "2026-12-07 04:00:00+00:00",
           "issued_by": "SYNTHETIC-SENDER",
           "next_processing_date": "2026-12-07",
+          "scenario": "h_2300",
           "sender": "SYNTHETIC-SENDER",
           "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
           "synthetic": true
@@ -2461,6 +2470,7 @@
           "issued_at": "2026-12-07 08:30:00+00:00",
           "issued_by": "SYNTHETIC-SENDER",
           "next_processing_date": "2026-12-07",
+          "scenario": "h_0330",
           "sender": "SYNTHETIC-SENDER",
           "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
           "synthetic": true
@@ -2472,11 +2482,16 @@
       "start_of_day_margin": {
         "amount": null,
         "books_digest": "sha256:7bd973436de15d6e4caa501516e987fc393f37c1f1d8dcf6efb284354f395425",
+        "cutoff_reason": "This scenario does not model the final system Good Night Message. The current book position is not asserted to be the start-of-day margin base.",
+        "cutoff_rule_quote": "Any overnight trades received after UTC has closed the current Trade Processing Date would be included in NSCC\u2019s intraday monitoring and margin process",
+        "cutoff_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+        "cutoff_status": "FINAL_SYSTEM_MESSAGE_NOT_MODELED",
         "cycle_at": "2026-12-07T06:00:00-05:00",
         "owner": "SYNTHETIC_CLEARING_RISK",
         "positions": {
           "000000000": "25"
         },
+        "positions_basis": "CURRENT_BOOK_POSITION_NOT_VALIDATED_SOD_MARGIN_BASE",
         "reason": "A complete NSCC clearing-fund quantum methodology is not in the pinned sources.",
         "status": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
       },
@@ -2491,6 +2506,7 @@
           "issued_at": "2026-12-11 04:00:00+00:00",
           "issued_by": "SYNTHETIC-SENDER",
           "next_processing_date": "2026-12-11",
+          "scenario": "f",
           "sender": "SYNTHETIC-SENDER",
           "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
           "synthetic": true

@@ -43,7 +43,7 @@
     {% if margin.cutoff_reason is defined %}<p>{{ margin.cutoff_reason }}</p>{% endif %}
   {% else %}<p>No morning margin cycle published for this scenario date.</p>{% endif %}
   <h4>Good Night Messages</h4>
-  <ul>{% for message in facts.messages %}<li>{{ message.sender }}: closed {{ message.closed_processing_date }}, next processing date {{ message.next_processing_date }}, issued by {{ message.issued_by }} at {{ message.issued_at }}.</li>{% endfor %}</ul>
+  <ul>{% for message in facts.messages %}<li>Scenario {{ message.scenario }}: {{ message.sender }}: closed {{ message.closed_processing_date }}, next processing date {{ message.next_processing_date }}, issued by {{ message.issued_by }} at {{ message.issued_at }}.</li>{% endfor %}</ul>
   {% endfor %}
   <h3>Execution-to-resolution trace</h3>
   {% for name, row in night.value.rows.items() %}

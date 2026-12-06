@@ -47,6 +47,7 @@ def test_night_operator_questions_are_answered_from_real_engine_pack() -> None:
     assert "SYNTHETIC-SENDER: closed 2026-12-04, next processing date 2026-12-07" in body, (
         "NIGHT_COP_MESSAGE_STATUS"
     )
+    assert "Scenario h_2300: SYNTHETIC-SENDER" in body, "NIGHT_COP_MESSAGE_SCENARIO"
     assert "Exposure USD 1000" in body and "SYNTHETIC_CLEARING_OPERATIONS" in body, (
         "NIGHT_COP_BREAK_TRACE"
     )
