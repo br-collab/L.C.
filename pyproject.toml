@@ -78,6 +78,7 @@ cop = [
     "static/*.css",
     "static/*.js",
     "vendor/atreides-golden-path/*.json",
+    "vendor/atreides-night/*.json",
 ]
 lc = [
     "occ_rule_table.json",

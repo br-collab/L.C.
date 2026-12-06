@@ -21,6 +21,42 @@
 </nav>
 
 <div class="cop-column">
+{% if 'night' in selected %}
+<section class="panel" id="night" data-panel="night">
+  <h2>Night operations</h2>
+  <p>Separate synthetic scenarios. No live executions or submissions.</p>
+  {% if night.value %}
+  <p>Pack {{ night.value.pack_version }}. Figures are read from the execution, clearing and books engines.</p>
+  {% for trade_date, facts in night.value.trade_dates.items() %}
+  <h3>Trade date {{ trade_date }}</h3>
+  <h4>What traded overnight?</h4>
+  <ul>{% for session, count in facts.trades_by_session.items() %}<li>{{ session }}: {{ count }} trades</li>{% endfor %}</ul>
+  <h4>What is executed but not guaranteed?</h4>
+  <p>Open overnight breaks: {{ facts.open_overnight_break_count }}. Exposure: USD {{ facts.open_overnight_exposure }}.</p>
+  <p>Resolved overnight breaks: {{ facts.resolved_overnight_break_count }}. The scenario trace below retains the original reject and resolution.</p>
+  <h4>What margin is due this morning?</h4>
+  {% if facts.start_of_day_margin is defined %}
+    {% set margin = facts.start_of_day_margin %}
+    <p><strong>{{ margin.status }}</strong>. {% if margin.amount is not none %}USD {{ margin.amount }}{% else %}Amount unavailable; do not read this as zero.{% endif %}</p>
+    <p>{{ margin.reason }} Owner: {{ margin.owner }}. Morning cycle: {{ margin.cycle_at }}.</p>
+    <p>Row h position from the books: {% for issue, quantity in margin.positions.items() %}{{ issue }}: {{ quantity }} shares{% endfor %}.</p>
+  {% else %}<p>No morning margin cycle published for this scenario date.</p>{% endif %}
+  <h4>Good Night Messages</h4>
+  <ul>{% for message in facts.messages %}<li>{{ message.sender }}: closed {{ message.closed_processing_date }}, next processing date {{ message.next_processing_date }}, issued by {{ message.issued_by }} at {{ message.issued_at }}.</li>{% endfor %}</ul>
+  {% endfor %}
+  <h3>Execution-to-resolution trace</h3>
+  {% for name, row in night.value.rows.items() %}
+    {% if row.breaks_before_resolution is defined and row.breaks_before_resolution %}
+      {% for broken in row.breaks_before_resolution %}
+      <p>Scenario {{ name }}: {{ broken.trade_id }} executed and reported, not guaranteed. Counterparty {{ broken.counterparty }}. Exposure USD {{ broken.exposure }}. Owner {{ broken.owner }}. Escalate at {{ broken.escalation_at }}.</p>
+      {% endfor %}
+      {% for broken in row.breaks %}<p>{{ broken.break_id }}: {{ broken.resolution }}.</p>{% endfor %}
+    {% endif %}
+  {% endfor %}
+  {% else %}<p role="status">{{ night.reason }}. No night figures are asserted.</p>{% endif %}
+</section>
+{% endif %}
+
 <div class="clock-strip" role="status" aria-label="Clocks from records">
   <strong>CLOCKS · FROM RECORDS</strong>
   <span>Aureon <b class="clock-absent">Absent</b></span>

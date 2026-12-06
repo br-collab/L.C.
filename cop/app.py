@@ -52,6 +52,7 @@ from cop.github import HttpxGitHubClient
 from cop.golden_path import golden_path_health, load_cat_feedback, load_golden_path
 from cop.layer_clock import HttpxLayerClockClient
 from cop.lifecycle import HttpxLifecycleClient
+from cop.night import load_night_pack
 from cop.observation import NOT_CONFIGURED, Observation
 from cop.public_summary import load_public_summary, render_public_summary
 from cop.refresher import Clock, Refresher, RefresherOptions, Sources, utc_now
@@ -89,6 +90,7 @@ PANELS: dict[str, str] = {
     "traceability": "Requirement coverage (synthetic)",
     "simulation": "Market and settlement simulation",
     "lifecycles": "Lifecycle board",
+    "night": "Night operations (synthetic)",
     "escalations": "Escalation queue",
     "breaks": "Breaks across layers",
     "cashleg": "Cash leg",
@@ -105,7 +107,7 @@ PANELS: dict[str, str] = {
 
 SECTIONS: dict[str, tuple[str, ...]] = {
     "now": (),
-    "trades": ("lifecycles", "breaks"),
+    "trades": ("lifecycles", "breaks", "night"),
     "exceptions": ("exceptions",),
     "cash": ("cashleg",),
     "decisions": ("escalations", "governance", "decisions"),
@@ -523,6 +525,7 @@ def create_app(  # noqa: PLR0915 - route definitions read best in one place
             selected_exception=selected_exception,
             golden=golden,
             cat_feedback=cat_feedback,
+            night=load_night_pack(state.settings.night_pack_file),
         )
 
     @app.get("/")
