@@ -427,3 +427,35 @@ def test_conflicting_venue_report_and_event_dates_hold_without_correction() -> N
     assert (
         applied.disposition is Disposition.HOLD and "VENUE_DATE_SESSION_CONFLICT" in applied.reason
     ), "VENUE_DATE_SESSION_CONFLICT must refuse disagreeing authority statements"
+
+
+@pytest.mark.parametrize(
+    "instant",
+    [
+        "2026-12-06T20:59:59-05:00",
+        "2026-12-07T20:00:00-05:00",
+        "2026-12-24T21:05:00-05:00",
+        "2026-12-11T21:05:00-05:00",
+    ],
+)
+def test_venue_refuses_closed_or_nonbusiness_night(instant: str) -> None:
+    with pytest.raises(ValueError, match="SESSION_CLOSED"):
+        VenueEmulator(seed=905).stated_session(datetime.fromisoformat(instant))
+
+
+@pytest.mark.parametrize(
+    ("instant", "expected", "row"),
+    [
+        ("2026-12-06T21:00:00-05:00", MarketSession.OVERNIGHT, "NASDAQ-OVERNIGHT-21"),
+        ("2026-12-07T00:00:00-05:00", MarketSession.OVERNIGHT, "NASDAQ-OVERNIGHT-00"),
+        ("2026-12-07T04:00:00-05:00", MarketSession.PRE_MARKET, "NASDAQ-PRE_MARKET-04"),
+        ("2026-12-07T09:30:00-05:00", MarketSession.REGULAR, "NASDAQ-REGULAR-09"),
+        ("2026-12-07T16:00:00-05:00", MarketSession.POST_MARKET, "NASDAQ-POST_MARKET-16"),
+    ],
+)
+def test_venue_boundaries_use_half_open_pinned_rows(
+    instant: str, expected: MarketSession, row: str
+) -> None:
+    context, used = VenueEmulator(seed=906).stated_session(datetime.fromisoformat(instant))
+    assert (context.session, used) == (expected, row), "VENUE_SESSION_BOUNDARY"
+    assert context.business_date.value == date(2026, 12, 7), "VENUE_DATE_AUTHORITY"

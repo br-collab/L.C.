@@ -26,6 +26,7 @@ from test_market_access import capacity_document
 from test_policy_and_venue import INTENT_DIGEST, _child_register, _venue_order, default_terms
 from test_trade import _allocated, _fact
 
+import lc.lifecycle
 import lc.obligation
 import lc.policy
 from emulators.matching import MatchingOutcome
@@ -623,7 +624,7 @@ def test_missing_sealed_venue_date_holds_without_timestamp_fallback(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
 
-    original = lc.policy._transition_with_terms
+    original = lc.lifecycle._transition_with_terms
 
     def legacy_fill(*args: Any, **kwargs: Any) -> LifecycleRegister:
         kwargs.pop("execution", None)
