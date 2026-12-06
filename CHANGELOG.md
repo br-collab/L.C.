@@ -6,6 +6,23 @@ Gate G3 correction to PS-3D Part 7 (aureon #156): `lc/lifecycle_export.py` write
 
 Phase A: the Common Operating Picture route `/public-summary` shows the written supervisory procedure register status and version, the Rule 3120 counts, the Consolidated Audit Trail record and feedback counts, the anti-money laundering alert count, and the surveillance dispositions from `public-summary.json` in the pack. It does not recompute them. The golden path does not write that file yet.
 
+## 1.4.0 - 6 Dec 2026
+
+NIGHT-1: read venue-stated trade dates from sealed fills, with owned exceptions
+for absent, split or conflicting dates. The synthetic venue uses checksum-pinned
+Atreides session rows, including holiday exclusions and supported early closes.
+
+Night market access reads sealed orders, independent reference prices, and the
+pinned overnight relationship register. Limit Up-Limit Down bands use both pinned
+reference prices and their stated time. DAY expiry reads the sealed session date
+and an independently owned venue closure; unsupported expiry rules refuse.
+
+The Common Operating Picture (COP) night panel reads a pinned Atreides engine pack
+for per-date session counts, clearing breaks, resolutions and sender messages.
+The morning margin amount is explicitly unavailable pending a supported National
+Securities Clearing Corporation calculation method; book positions remain visible.
+All night data is synthetic and no external market submission occurs.
+
 ## 1.3.1 - 21 Nov 2026
 
 Pin the end-to-end and strict-typing jobs to the PS-3C current Aureon and

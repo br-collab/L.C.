@@ -162,3 +162,10 @@ Legate sends the token only in the `Authorization` header to `api.github.com`. I
 - The AUR-I-17 marker and failed-login counts are held in memory and reset when the process restarts.
 - **The Atreides activation snapshot is not published anywhere yet.** The reader, the panel and their tests are complete and exercised against a fake server, but until something serves that document at `ATREIDES_AGENTS_URL` the panel shows "not configured" in any real deployment. Publishing it is a deployment step, not a code change.
 - The reader accepts schema version 1 only. A document declaring any other version is refused outright rather than read field by field, because a renamed field read as absent would look like a fact about the agents instead of a fact about the reader.
+
+
+### Synthetic night operations
+
+Set `ATREIDES_NIGHT_PACK_FILE` to `cop/vendor/atreides-night/evidence-pack.json` and open Trades. The night panel reads the checksum-pinned Atreides scenario publication. It shows executions by stated trade date and session, current overnight breaks and exposure, the original reject-to-resolution trace, and Good Night Messages per sender. It cannot submit, resolve or edit anything.
+
+The morning clearing-fund margin amount is `TO_VERIFY_AGAINST_PRIMARY_TEXT`: the pinned sources provide timing but not a complete quantum methodology. The view shows the book-derived row h position and the risk owner; an unavailable amount is never shown as zero. These are separate synthetic scenarios, not live firm activity or the accepted golden path.

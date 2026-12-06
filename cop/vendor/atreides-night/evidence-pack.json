@@ -1,0 +1,3141 @@
+{
+  "blocked": [
+    "Row h morning margin quantum: TO_VERIFY_AGAINST_PRIMARY_TEXT; no complete pinned NSCC methodology."
+  ],
+  "pack_version": "2026-12-06.2",
+  "publication_change": {
+    "new_figure": "Night pack 2026-12-06.2: stated date and zoned execution time",
+    "old_figure": "Night pack 2026-12-06.1: no confirmation fields",
+    "reason": "NIGHT-1 Part 6; engine counts and accepted golden path unchanged"
+  },
+  "rows": {
+    "a": {
+      "allocation": {
+        "allocation_id": "alc_00000000000000000000008001",
+        "allocation_plan_digest": "sha256:5db40372f3269d9db96cc67adea8710bad453e8887914786f459971b8870638c",
+        "average_price": "100.000000",
+        "average_price_decimal_places": 6,
+        "average_price_rounding": "ROUND_HALF_EVEN",
+        "consideration_rounding": "ROUND_HALF_EVEN_TO_CENT",
+        "entries": [
+          {
+            "account": "SYN-NIGHT-QSR",
+            "average_price": "100.000000",
+            "consideration": "1000.00",
+            "quantity": "10"
+          }
+        ],
+        "executed_consideration": "1000.00",
+        "executed_quantity": "10",
+        "money_residuals": [],
+        "residual_assignments": [],
+        "rounding_method": "LARGEST_REMAINDER",
+        "rule": "PRO_RATA",
+        "trade_ids": [
+          "trade-synthetic-1001-835349"
+        ]
+      },
+      "books": [
+        {
+          "authority": "SYNTHETIC_VENUE_STATED_DATE",
+          "effective_date": "2026-12-07",
+          "effective_date_basis": "TRADE_DATE",
+          "entry_id": "SYNTHETIC-NIGHT-1",
+          "lines": [
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "10",
+              "record_side": "OWNERSHIP"
+            },
+            {
+              "account_id": "SYNTHETIC-PENDING",
+              "account_type": "PENDING_SETTLEMENT",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "-10",
+              "record_side": "LOCATION"
+            },
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": "USD",
+              "issue": null,
+              "money": "-1000.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            },
+            {
+              "account_id": "SYNTHETIC-PAYABLE",
+              "account_type": "CLEARING_PAYABLE",
+              "currency": "USD",
+              "issue": null,
+              "money": "1000.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            }
+          ],
+          "posting": {
+            "effective_time": "2026-12-07T02:05:00Z",
+            "posted_record_id": "SYNTHETIC-NIGHT-1",
+            "posting_authority": {
+              "actor_id": "act_00000000000000000000000071",
+              "actor_kind": "DETERMINISTIC_SERVICE",
+              "authenticated": true,
+              "entitlement_refs": [
+                "SIM-1B"
+              ],
+              "role": "sim-1b-estate-adapter"
+            },
+            "provenance": "FACT_SYNTHETIC",
+            "source_event_id": "evt_2JRHHCG2TAHY5SW4EAFA9WA7YJ"
+          },
+          "reserve_source_facts": [],
+          "reverses_entry_id": null,
+          "settles_entry_id": null,
+          "source": "ALLOCATION",
+          "source_event_id": "evt_2JRHHCG2TAHY5SW4EAFA9WA7YJ",
+          "synthetic": true
+        }
+      ],
+      "books_digest": "sha256:42bede2a10b3b7d80d5b4d73a9aad7e49564e64c3e7e356fb1d8952e553e0083",
+      "breaks": [],
+      "breaks_before_resolution": [],
+      "clearing": [
+        {
+          "accepted": true,
+          "as_of": false,
+          "clearing_business_date": "2026-12-07",
+          "date_break": null,
+          "guaranteed": true,
+          "reason": "ACCEPTED",
+          "relationship_break_id": null,
+          "relationship_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "sender": "SYNTHETIC-SENDER",
+          "session": "OVERNIGHT",
+          "source_row": "NSCC-GOOD-NIGHT-MESSAGE",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "stated_trade_date": "2026-12-07",
+          "synthetic": true,
+          "trade_id": "synthetic-1001-835349"
+        }
+      ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-1",
+        "confirmation_id": "CONF-12664485202d048f8f6ccd00",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-06T21:05:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "10"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1001-835349",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1001-835349"
+      },
+      "date_breaks": [],
+      "execution": {
+        "event_id": "evt_2JRHHCG2TAHY5SW4EAFA9WA7YJ",
+        "intent_digest": "sha256:090b55d8291047bd482374e51dbbb03d9d28cca2805ca67bc7b1bb7ee12bfa01",
+        "intent_id": "int_00000000000000000000008001",
+        "lifecycle_id": "lif_00000000000000000000008001",
+        "payload_digest": "sha256:fab76f980ef11b5ed58bc6fe4334c056468409abca00bde5e1cc0e382aeefee2",
+        "provenance": "FACT_SYNTHETIC",
+        "schema_version": "cannae.execution_event/1.0",
+        "session": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "times": {
+          "decision_time": null,
+          "event_time": "2026-12-07T02:05:00Z",
+          "observation_time": "2026-12-07T02:05:00Z",
+          "processing_time": "2026-12-07T02:05:00Z"
+        }
+      },
+      "market_access": {
+        "capacity_digest": "sha256:1a020f5b48de8a9eac005b8c05682f5b767056648e4f448dd0340643e0840c72",
+        "capacity_journal_digest": "sha256:b1c262bb4ed1bbe91d12f5cc5070d425aa4ea3502bad47f736940163dae12ae3",
+        "capacity_margin_result_digest": "sha256:3bb78535cc9555ff19fe3556aaa41c78a0a45c64d49ba2bc564507648a8e77a1",
+        "checks": [
+          {
+            "code": "VENUE_SESSION",
+            "passed": true,
+            "reason": "OVERNIGHT: NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "SESSION_ORDER_TYPE",
+            "passed": true,
+            "reason": "LIMIT in OVERNIGHT; pinned row NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "OVERNIGHT_PRICE_BAND",
+            "passed": true,
+            "reason": "SYNTHETIC independent dual references at 2026-12-06T19:45:00-05:00; [80.00, 120.00], price 100; LULD_OVERNIGHT_PHASE_1"
+          },
+          {
+            "code": "OVERNIGHT_REGULATORY_HALT",
+            "passed": true,
+            "reason": "Pinned overnight regulatory-halt rejection; no automatic pause at band"
+          },
+          {
+            "code": "OVERNIGHT_RELATIONSHIP",
+            "passed": true,
+            "reason": "SYNTHETIC QSR SYNTHETIC-QSR/SYNTHETIC-MEMBER; owner SYNTHETIC_CLEARING_REFERENCE_OPERATIONS; publication 3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e"
+          },
+          {
+            "code": "ACCOUNT_STATUS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "OPEN_ORDER_TERMS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "CAPACITY_DOCUMENT",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "ACCOUNT_CREDIT",
+            "passed": true,
+            "reason": "ACCOUNT_CREDIT_LIMIT"
+          },
+          {
+            "code": "FIRM_AGGREGATE",
+            "passed": true,
+            "reason": "FIRM_AGGREGATE_LIMIT"
+          },
+          {
+            "code": "MAXIMUM_QUANTITY",
+            "passed": true,
+            "reason": "MAXIMUM_QUANTITY"
+          },
+          {
+            "code": "MAXIMUM_NOTIONAL",
+            "passed": true,
+            "reason": "MAXIMUM_NOTIONAL"
+          },
+          {
+            "code": "DUPLICATE",
+            "passed": true,
+            "reason": "DUPLICATE_ORDER"
+          },
+          {
+            "code": "RESTRICTED_LIST",
+            "passed": true,
+            "reason": "RESTRICTED_ISSUE"
+          },
+          {
+            "code": "TRADING_HALT",
+            "passed": true,
+            "reason": "TRADING_HALT"
+          },
+          {
+            "code": "ACCOUNT_RESTRICTION",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "FIRM_HALT",
+            "passed": true,
+            "reason": "NO_ACTIVE_HALT"
+          },
+          {
+            "code": "SELL_MARKING",
+            "passed": true,
+            "reason": "SELL_MARK_MISSING"
+          },
+          {
+            "code": "LONG_OWNERSHIP",
+            "passed": true,
+            "reason": "LONG_POSITION_INSUFFICIENT"
+          },
+          {
+            "code": "LOCATE",
+            "passed": true,
+            "reason": "NOT_REQUIRED"
+          }
+        ],
+        "disposition": "PASS",
+        "limits_digest": "sha256:559f54c04e468ad607d6c7e35a2bf6d126d6ffa709d1277881b143c71a9a993d",
+        "limits_version": "SYNTHETIC-NIGHT-1",
+        "locates_digest": null,
+        "order_event_digest": "sha256:39028254e96a56fdd5ac1b9912d97d6085b332f35fdda954cfb29400fe3f48f9",
+        "order_id": "ord_00000000000000000000008001",
+        "relationship_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+        "session_context": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "session_row": "NASDAQ-OVERNIGHT-21",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+        "terminal": false
+      },
+      "messages": [
+        {
+          "closed_processing_date": "2026-12-04",
+          "issued_at": "2026-12-07 02:05:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-07",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        }
+      ],
+      "settlement_date": "2026-12-08",
+      "synthetic": true,
+      "trade_date": "2026-12-07",
+      "venue_prints": [
+        {
+          "execution_id": "synthetic-1001-835349",
+          "intent_id": "int_00000000000000000000008001",
+          "order_id": "ord_00000000000000000000008001",
+          "outcome": "FILL",
+          "price": "100",
+          "quantity": "10",
+          "session": "OVERNIGHT",
+          "session_row": "NASDAQ-OVERNIGHT-21",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+          "trade_date": "2026-12-07",
+          "venue": "VENUE-SYNTHETIC"
+        }
+      ],
+      "workbench_after_resolution": [],
+      "workbench_before_resolution": []
+    },
+    "b": {
+      "books": [],
+      "breaks": [],
+      "clearing": [],
+      "market_access": {
+        "capacity_digest": "sha256:83e3ea3c399232b134407a2392e5411cc49ddccde8c2b09853d177e34057b282",
+        "capacity_journal_digest": "sha256:3652e9a026fff918e783c50edc020e7a07b2781db34e05c8554d5f3d4534f2ef",
+        "capacity_margin_result_digest": "sha256:3bb78535cc9555ff19fe3556aaa41c78a0a45c64d49ba2bc564507648a8e77a1",
+        "checks": [
+          {
+            "code": "VENUE_SESSION",
+            "passed": true,
+            "reason": "OVERNIGHT: NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "ORDER_TYPE_NOT_ACCEPTED_IN_SESSION",
+            "passed": false,
+            "reason": "MARKET in OVERNIGHT; pinned row NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "OVERNIGHT_PRICE_BAND",
+            "passed": true,
+            "reason": "SYNTHETIC independent dual references at 2026-12-06T19:45:00-05:00; [80.00, 120.00], price 100; LULD_OVERNIGHT_PHASE_1"
+          },
+          {
+            "code": "OVERNIGHT_REGULATORY_HALT",
+            "passed": true,
+            "reason": "Pinned overnight regulatory-halt rejection; no automatic pause at band"
+          },
+          {
+            "code": "OVERNIGHT_RELATIONSHIP",
+            "passed": true,
+            "reason": "SYNTHETIC QSR SYNTHETIC-QSR/SYNTHETIC-MEMBER; owner SYNTHETIC_CLEARING_REFERENCE_OPERATIONS; publication 3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e"
+          },
+          {
+            "code": "ACCOUNT_STATUS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "OPEN_ORDER_TERMS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "CAPACITY_DOCUMENT",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "ACCOUNT_CREDIT",
+            "passed": true,
+            "reason": "ACCOUNT_CREDIT_LIMIT"
+          },
+          {
+            "code": "FIRM_AGGREGATE",
+            "passed": true,
+            "reason": "FIRM_AGGREGATE_LIMIT"
+          },
+          {
+            "code": "MAXIMUM_QUANTITY",
+            "passed": true,
+            "reason": "MAXIMUM_QUANTITY"
+          },
+          {
+            "code": "MAXIMUM_NOTIONAL",
+            "passed": true,
+            "reason": "MAXIMUM_NOTIONAL"
+          },
+          {
+            "code": "DUPLICATE",
+            "passed": true,
+            "reason": "DUPLICATE_ORDER"
+          },
+          {
+            "code": "RESTRICTED_LIST",
+            "passed": true,
+            "reason": "RESTRICTED_ISSUE"
+          },
+          {
+            "code": "TRADING_HALT",
+            "passed": true,
+            "reason": "TRADING_HALT"
+          },
+          {
+            "code": "ACCOUNT_RESTRICTION",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "FIRM_HALT",
+            "passed": true,
+            "reason": "NO_ACTIVE_HALT"
+          },
+          {
+            "code": "SELL_MARKING",
+            "passed": true,
+            "reason": "SELL_MARK_MISSING"
+          },
+          {
+            "code": "LONG_OWNERSHIP",
+            "passed": true,
+            "reason": "LONG_POSITION_INSUFFICIENT"
+          },
+          {
+            "code": "LOCATE",
+            "passed": true,
+            "reason": "NOT_REQUIRED"
+          }
+        ],
+        "disposition": "HOLD",
+        "limits_digest": "sha256:559f54c04e468ad607d6c7e35a2bf6d126d6ffa709d1277881b143c71a9a993d",
+        "limits_version": "SYNTHETIC-NIGHT-1",
+        "locates_digest": null,
+        "order_event_digest": "sha256:84473951584db91515b717b79ff866ef4f061dd3ad4dc1e6ef1e6a447387ee19",
+        "order_id": "ord_00000000000000000000008002",
+        "relationship_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+        "session_context": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "session_row": "NASDAQ-OVERNIGHT-21",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+        "terminal": true
+      },
+      "synthetic": true,
+      "venue_prints": []
+    },
+    "c": {
+      "books": [],
+      "breaks": [],
+      "clearing": [],
+      "market_access": {
+        "capacity_digest": "sha256:eb7fc3cc2ea2fd915c3273c05c9f1f12c003e6c2bd350bd34da6c9a4b767c550",
+        "capacity_journal_digest": "sha256:c3f4adeb48ead006e2bad57e7bde2c28ded9bb5a4a1bdd63862176aad1963864",
+        "capacity_margin_result_digest": "sha256:3bb78535cc9555ff19fe3556aaa41c78a0a45c64d49ba2bc564507648a8e77a1",
+        "checks": [
+          {
+            "code": "VENUE_SESSION",
+            "passed": true,
+            "reason": "OVERNIGHT: NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "SESSION_ORDER_TYPE",
+            "passed": true,
+            "reason": "LIMIT in OVERNIGHT; pinned row NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "OVERNIGHT_PRICE_BAND",
+            "passed": false,
+            "reason": "SYNTHETIC independent dual references at 2026-12-06T19:45:00-05:00; [80.00, 120.00], price 121; LULD_OVERNIGHT_PHASE_1"
+          },
+          {
+            "code": "OVERNIGHT_REGULATORY_HALT",
+            "passed": true,
+            "reason": "Pinned overnight regulatory-halt rejection; no automatic pause at band"
+          },
+          {
+            "code": "OVERNIGHT_RELATIONSHIP",
+            "passed": true,
+            "reason": "SYNTHETIC QSR SYNTHETIC-QSR/SYNTHETIC-MEMBER; owner SYNTHETIC_CLEARING_REFERENCE_OPERATIONS; publication 3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e"
+          },
+          {
+            "code": "ACCOUNT_STATUS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "OPEN_ORDER_TERMS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "CAPACITY_DOCUMENT",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "ACCOUNT_CREDIT",
+            "passed": true,
+            "reason": "ACCOUNT_CREDIT_LIMIT"
+          },
+          {
+            "code": "FIRM_AGGREGATE",
+            "passed": true,
+            "reason": "FIRM_AGGREGATE_LIMIT"
+          },
+          {
+            "code": "MAXIMUM_QUANTITY",
+            "passed": true,
+            "reason": "MAXIMUM_QUANTITY"
+          },
+          {
+            "code": "MAXIMUM_NOTIONAL",
+            "passed": true,
+            "reason": "MAXIMUM_NOTIONAL"
+          },
+          {
+            "code": "DUPLICATE",
+            "passed": true,
+            "reason": "DUPLICATE_ORDER"
+          },
+          {
+            "code": "RESTRICTED_LIST",
+            "passed": true,
+            "reason": "RESTRICTED_ISSUE"
+          },
+          {
+            "code": "TRADING_HALT",
+            "passed": true,
+            "reason": "TRADING_HALT"
+          },
+          {
+            "code": "ACCOUNT_RESTRICTION",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "FIRM_HALT",
+            "passed": true,
+            "reason": "NO_ACTIVE_HALT"
+          },
+          {
+            "code": "SELL_MARKING",
+            "passed": true,
+            "reason": "SELL_MARK_MISSING"
+          },
+          {
+            "code": "LONG_OWNERSHIP",
+            "passed": true,
+            "reason": "LONG_POSITION_INSUFFICIENT"
+          },
+          {
+            "code": "LOCATE",
+            "passed": true,
+            "reason": "NOT_REQUIRED"
+          }
+        ],
+        "disposition": "HOLD",
+        "limits_digest": "sha256:559f54c04e468ad607d6c7e35a2bf6d126d6ffa709d1277881b143c71a9a993d",
+        "limits_version": "SYNTHETIC-NIGHT-1",
+        "locates_digest": null,
+        "order_event_digest": "sha256:f50a32402232dd1d7a99393008d5c5e58e4fb40dd38998d600a5e828430c7599",
+        "order_id": "ord_00000000000000000000008003",
+        "relationship_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+        "session_context": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "session_row": "NASDAQ-OVERNIGHT-21",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+        "terminal": true
+      },
+      "synthetic": true,
+      "venue_prints": []
+    },
+    "d_detective": {
+      "allocation": {
+        "allocation_id": "alc_00000000000000000000008005",
+        "allocation_plan_digest": "sha256:5db40372f3269d9db96cc67adea8710bad453e8887914786f459971b8870638c",
+        "average_price": "100.000000",
+        "average_price_decimal_places": 6,
+        "average_price_rounding": "ROUND_HALF_EVEN",
+        "consideration_rounding": "ROUND_HALF_EVEN_TO_CENT",
+        "entries": [
+          {
+            "account": "SYN-NIGHT-QSR",
+            "average_price": "100.000000",
+            "consideration": "1000.00",
+            "quantity": "10"
+          }
+        ],
+        "executed_consideration": "1000.00",
+        "executed_quantity": "10",
+        "money_residuals": [],
+        "residual_assignments": [],
+        "rounding_method": "LARGEST_REMAINDER",
+        "rule": "PRO_RATA",
+        "trade_ids": [
+          "trade-synthetic-1005-506577"
+        ]
+      },
+      "books": [
+        {
+          "authority": "SYNTHETIC_VENUE_STATED_DATE",
+          "effective_date": "2026-12-07",
+          "effective_date_basis": "TRADE_DATE",
+          "entry_id": "SYNTHETIC-NIGHT-5",
+          "lines": [
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "10",
+              "record_side": "OWNERSHIP"
+            },
+            {
+              "account_id": "SYNTHETIC-PENDING",
+              "account_type": "PENDING_SETTLEMENT",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "-10",
+              "record_side": "LOCATION"
+            },
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": "USD",
+              "issue": null,
+              "money": "-1000.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            },
+            {
+              "account_id": "SYNTHETIC-PAYABLE",
+              "account_type": "CLEARING_PAYABLE",
+              "currency": "USD",
+              "issue": null,
+              "money": "1000.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            }
+          ],
+          "posting": {
+            "effective_time": "2026-12-07T02:05:00Z",
+            "posted_record_id": "SYNTHETIC-NIGHT-5",
+            "posting_authority": {
+              "actor_id": "act_00000000000000000000000071",
+              "actor_kind": "DETERMINISTIC_SERVICE",
+              "authenticated": true,
+              "entitlement_refs": [
+                "SIM-1B"
+              ],
+              "role": "sim-1b-estate-adapter"
+            },
+            "provenance": "FACT_SYNTHETIC",
+            "source_event_id": "evt_6DRGERB48G1915QFZ0FNQKVW87"
+          },
+          "reserve_source_facts": [],
+          "reverses_entry_id": null,
+          "settles_entry_id": null,
+          "source": "ALLOCATION",
+          "source_event_id": "evt_6DRGERB48G1915QFZ0FNQKVW87",
+          "synthetic": true
+        }
+      ],
+      "books_digest": "sha256:7a072d03ba7c09341ce6e4665addfb98323541dae3f89308b50ec78b22a8a531",
+      "breaks": [
+        {
+          "break_id": "SYNTHETIC-OVERNIGHT-synthetic-1005-506577",
+          "counterparty": "SYNTHETIC-MEMBER",
+          "escalation_at": "2026-12-07 02:20:00+00:00",
+          "executed": true,
+          "exposure": "1000",
+          "guaranteed": true,
+          "opened_at": "2026-12-07 02:05:00+00:00",
+          "owner": "SYNTHETIC_CLEARING_OPERATIONS",
+          "preventive_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+          "register_sha256": "54818713f8b94ee0b9552152b7e29dd13cd57145f43b347e1348df4333c865e2",
+          "reported": true,
+          "resolution": "RELATIONSHIP_ESTABLISHED_AND_RESUBMITTED",
+          "synthetic": true,
+          "trade_id": "synthetic-1005-506577"
+        }
+      ],
+      "breaks_before_resolution": [
+        {
+          "break_id": "SYNTHETIC-OVERNIGHT-synthetic-1005-506577",
+          "counterparty": "SYNTHETIC-MEMBER",
+          "escalation_at": "2026-12-07 02:20:00+00:00",
+          "executed": true,
+          "exposure": "1000",
+          "guaranteed": false,
+          "opened_at": "2026-12-07 02:05:00+00:00",
+          "owner": "SYNTHETIC_CLEARING_OPERATIONS",
+          "preventive_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+          "register_sha256": "54818713f8b94ee0b9552152b7e29dd13cd57145f43b347e1348df4333c865e2",
+          "reported": true,
+          "resolution": "OPEN",
+          "synthetic": true,
+          "trade_id": "synthetic-1005-506577"
+        }
+      ],
+      "clearing": [
+        {
+          "accepted": false,
+          "as_of": false,
+          "clearing_business_date": "2026-12-07",
+          "date_break": null,
+          "guaranteed": false,
+          "reason": "OVERNIGHT_RELATIONSHIP_ABSENT",
+          "relationship_break_id": "SYNTHETIC-OVERNIGHT-synthetic-1005-506577",
+          "relationship_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "sender": "SYNTHETIC-SENDER",
+          "session": "OVERNIGHT",
+          "source_row": "NSCC-GOOD-NIGHT-MESSAGE",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "stated_trade_date": "2026-12-07",
+          "synthetic": true,
+          "trade_id": "synthetic-1005-506577"
+        },
+        {
+          "accepted": true,
+          "as_of": false,
+          "clearing_business_date": "2026-12-07",
+          "date_break": null,
+          "guaranteed": true,
+          "reason": "ACCEPTED",
+          "relationship_break_id": null,
+          "relationship_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "sender": "SYNTHETIC-SENDER",
+          "session": "OVERNIGHT",
+          "source_row": "NSCC-GOOD-NIGHT-MESSAGE",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "stated_trade_date": "2026-12-07",
+          "synthetic": true,
+          "trade_id": "synthetic-1005-506577"
+        }
+      ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-5",
+        "confirmation_id": "CONF-26168768739eeb958c09b116",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-06T21:05:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "10"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1005-506577",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1005-506577"
+      },
+      "date_breaks": [],
+      "execution": {
+        "event_id": "evt_6DRGERB48G1915QFZ0FNQKVW87",
+        "intent_digest": "sha256:7b4763c21f4592c5677b36dfc8568b5f970a0ca64838c659f098b99e72cc232e",
+        "intent_id": "int_00000000000000000000008005",
+        "lifecycle_id": "lif_00000000000000000000008005",
+        "payload_digest": "sha256:ee2290db7ca985b96b40419c426dd6b42aeb4a00d60186cd52e21a85970b932c",
+        "provenance": "FACT_SYNTHETIC",
+        "schema_version": "cannae.execution_event/1.0",
+        "session": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "times": {
+          "decision_time": null,
+          "event_time": "2026-12-07T02:05:00Z",
+          "observation_time": "2026-12-07T02:05:00Z",
+          "processing_time": "2026-12-07T02:05:00Z"
+        }
+      },
+      "market_access": {
+        "capacity_digest": "sha256:d78397bafb35edfa4ad4dab173f30266c26f25f1da9485e5fccdff6767509a02",
+        "capacity_journal_digest": "sha256:5d38add220e4902dddc93da70675915c7a409abe923a654793cb0b09c6036531",
+        "capacity_margin_result_digest": "sha256:3bb78535cc9555ff19fe3556aaa41c78a0a45c64d49ba2bc564507648a8e77a1",
+        "checks": [
+          {
+            "code": "VENUE_SESSION",
+            "passed": true,
+            "reason": "OVERNIGHT: NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "SESSION_ORDER_TYPE",
+            "passed": true,
+            "reason": "LIMIT in OVERNIGHT; pinned row NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "OVERNIGHT_PRICE_BAND",
+            "passed": true,
+            "reason": "SYNTHETIC independent dual references at 2026-12-06T19:45:00-05:00; [80.00, 120.00], price 100; LULD_OVERNIGHT_PHASE_1"
+          },
+          {
+            "code": "OVERNIGHT_REGULATORY_HALT",
+            "passed": true,
+            "reason": "Pinned overnight regulatory-halt rejection; no automatic pause at band"
+          },
+          {
+            "code": "OVERNIGHT_RELATIONSHIP",
+            "passed": true,
+            "reason": "SYNTHETIC QSR SYNTHETIC-QSR/SYNTHETIC-MEMBER; owner SYNTHETIC_CLEARING_REFERENCE_OPERATIONS; publication 3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e"
+          },
+          {
+            "code": "ACCOUNT_STATUS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "OPEN_ORDER_TERMS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "CAPACITY_DOCUMENT",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "ACCOUNT_CREDIT",
+            "passed": true,
+            "reason": "ACCOUNT_CREDIT_LIMIT"
+          },
+          {
+            "code": "FIRM_AGGREGATE",
+            "passed": true,
+            "reason": "FIRM_AGGREGATE_LIMIT"
+          },
+          {
+            "code": "MAXIMUM_QUANTITY",
+            "passed": true,
+            "reason": "MAXIMUM_QUANTITY"
+          },
+          {
+            "code": "MAXIMUM_NOTIONAL",
+            "passed": true,
+            "reason": "MAXIMUM_NOTIONAL"
+          },
+          {
+            "code": "DUPLICATE",
+            "passed": true,
+            "reason": "DUPLICATE_ORDER"
+          },
+          {
+            "code": "RESTRICTED_LIST",
+            "passed": true,
+            "reason": "RESTRICTED_ISSUE"
+          },
+          {
+            "code": "TRADING_HALT",
+            "passed": true,
+            "reason": "TRADING_HALT"
+          },
+          {
+            "code": "ACCOUNT_RESTRICTION",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "FIRM_HALT",
+            "passed": true,
+            "reason": "NO_ACTIVE_HALT"
+          },
+          {
+            "code": "SELL_MARKING",
+            "passed": true,
+            "reason": "SELL_MARK_MISSING"
+          },
+          {
+            "code": "LONG_OWNERSHIP",
+            "passed": true,
+            "reason": "LONG_POSITION_INSUFFICIENT"
+          },
+          {
+            "code": "LOCATE",
+            "passed": true,
+            "reason": "NOT_REQUIRED"
+          }
+        ],
+        "disposition": "PASS",
+        "limits_digest": "sha256:559f54c04e468ad607d6c7e35a2bf6d126d6ffa709d1277881b143c71a9a993d",
+        "limits_version": "SYNTHETIC-NIGHT-1",
+        "locates_digest": null,
+        "order_event_digest": "sha256:ce164578135fec5677e3252cbdb424c173f7a70f535f8b10fc865d6a69b063e9",
+        "order_id": "ord_00000000000000000000008005",
+        "relationship_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+        "session_context": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "session_row": "NASDAQ-OVERNIGHT-21",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+        "terminal": false
+      },
+      "messages": [
+        {
+          "closed_processing_date": "2026-12-04",
+          "issued_at": "2026-12-07 02:05:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-07",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        }
+      ],
+      "settlement_date": "2026-12-08",
+      "synthetic": true,
+      "trade_date": "2026-12-07",
+      "venue_prints": [
+        {
+          "execution_id": "synthetic-1005-506577",
+          "intent_id": "int_00000000000000000000008005",
+          "order_id": "ord_00000000000000000000008005",
+          "outcome": "FILL",
+          "price": "100",
+          "quantity": "10",
+          "session": "OVERNIGHT",
+          "session_row": "NASDAQ-OVERNIGHT-21",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+          "trade_date": "2026-12-07",
+          "venue": "VENUE-SYNTHETIC"
+        }
+      ],
+      "workbench_after_resolution": [],
+      "workbench_before_resolution": [
+        {
+          "break_id": "SYNTHETIC-OVERNIGHT-synthetic-1005-506577",
+          "detail": "{\"break_id\": \"SYNTHETIC-OVERNIGHT-synthetic-1005-506577\", \"counterparty\": \"SYNTHETIC-MEMBER\", \"escalation_at\": \"2026-12-07 02:20:00+00:00\", \"executed\": true, \"exposure\": \"1000\", \"guaranteed\": false, \"opened_at\": \"2026-12-07 02:05:00+00:00\", \"owner\": \"SYNTHETIC_CLEARING_OPERATIONS\", \"preventive_register_sha256\": \"3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e\", \"register_sha256\": \"54818713f8b94ee0b9552152b7e29dd13cd57145f43b347e1348df4333c865e2\", \"reported\": true, \"resolution\": \"OPEN\", \"synthetic\": true, \"trade_id\": \"synthetic-1005-506577\"}",
+          "dsor_record_id": null,
+          "leg": "risk_control_break",
+          "operation_id": "dd792425-0c87-5563-8a66-9d55cc6a7cb2",
+          "priority_rank": 10,
+          "raised_at": "2026-12-07T02:05:00Z",
+          "regime": "ccp",
+          "status": "OPEN_ON_WORKBENCH"
+        }
+      ]
+    },
+    "d_preventive": {
+      "books": [],
+      "breaks": [],
+      "clearing": [],
+      "market_access": {
+        "capacity_digest": "sha256:cc083fbe6b148bc91887f29cacbffdf9d9d4e5d4d5498e89f38dc89ac48911e5",
+        "capacity_journal_digest": "sha256:151a23a95d8bb79efd81f60a68b286cf9fe9ddcd7d6ea0fc0403e5c4d3df347f",
+        "capacity_margin_result_digest": "sha256:3bb78535cc9555ff19fe3556aaa41c78a0a45c64d49ba2bc564507648a8e77a1",
+        "checks": [
+          {
+            "code": "VENUE_SESSION",
+            "passed": true,
+            "reason": "OVERNIGHT: NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "SESSION_ORDER_TYPE",
+            "passed": true,
+            "reason": "LIMIT in OVERNIGHT; pinned row NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "OVERNIGHT_PRICE_BAND",
+            "passed": true,
+            "reason": "SYNTHETIC independent dual references at 2026-12-06T19:45:00-05:00; [80.00, 120.00], price 100; LULD_OVERNIGHT_PHASE_1"
+          },
+          {
+            "code": "OVERNIGHT_REGULATORY_HALT",
+            "passed": true,
+            "reason": "Pinned overnight regulatory-halt rejection; no automatic pause at band"
+          },
+          {
+            "code": "OVERNIGHT_RELATIONSHIP_ABSENT",
+            "passed": false,
+            "reason": "SYNTHETIC QSR SYNTHETIC-DAY-QSR/SYNTHETIC-MEMBER; owner SYNTHETIC_CLEARING_REFERENCE_OPERATIONS; publication 3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e"
+          },
+          {
+            "code": "ACCOUNT_STATUS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "OPEN_ORDER_TERMS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "CAPACITY_DOCUMENT",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "ACCOUNT_CREDIT",
+            "passed": true,
+            "reason": "ACCOUNT_CREDIT_LIMIT"
+          },
+          {
+            "code": "FIRM_AGGREGATE",
+            "passed": true,
+            "reason": "FIRM_AGGREGATE_LIMIT"
+          },
+          {
+            "code": "MAXIMUM_QUANTITY",
+            "passed": true,
+            "reason": "MAXIMUM_QUANTITY"
+          },
+          {
+            "code": "MAXIMUM_NOTIONAL",
+            "passed": true,
+            "reason": "MAXIMUM_NOTIONAL"
+          },
+          {
+            "code": "DUPLICATE",
+            "passed": true,
+            "reason": "DUPLICATE_ORDER"
+          },
+          {
+            "code": "RESTRICTED_LIST",
+            "passed": true,
+            "reason": "RESTRICTED_ISSUE"
+          },
+          {
+            "code": "TRADING_HALT",
+            "passed": true,
+            "reason": "TRADING_HALT"
+          },
+          {
+            "code": "ACCOUNT_RESTRICTION",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "FIRM_HALT",
+            "passed": true,
+            "reason": "NO_ACTIVE_HALT"
+          },
+          {
+            "code": "SELL_MARKING",
+            "passed": true,
+            "reason": "SELL_MARK_MISSING"
+          },
+          {
+            "code": "LONG_OWNERSHIP",
+            "passed": true,
+            "reason": "LONG_POSITION_INSUFFICIENT"
+          },
+          {
+            "code": "LOCATE",
+            "passed": true,
+            "reason": "NOT_REQUIRED"
+          }
+        ],
+        "disposition": "HOLD",
+        "limits_digest": "sha256:b76cccb18326af3eed79d3346da62e71b70ae35b774db8a04f6b9814fa73906a",
+        "limits_version": "SYNTHETIC-NIGHT-1",
+        "locates_digest": null,
+        "order_event_digest": "sha256:9ac66f5d25c18aadb04bb80381829550ef1e19b90f6f3a1cae9fe335e2e44eff",
+        "order_id": "ord_00000000000000000000008004",
+        "relationship_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+        "session_context": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "session_row": "NASDAQ-OVERNIGHT-21",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+        "terminal": true
+      },
+      "synthetic": true,
+      "venue_prints": []
+    },
+    "e": {
+      "allocation": {
+        "allocation_id": "alc_00000000000000000000008006",
+        "allocation_plan_digest": "sha256:5db40372f3269d9db96cc67adea8710bad453e8887914786f459971b8870638c",
+        "average_price": "100.000000",
+        "average_price_decimal_places": 6,
+        "average_price_rounding": "ROUND_HALF_EVEN",
+        "consideration_rounding": "ROUND_HALF_EVEN_TO_CENT",
+        "entries": [
+          {
+            "account": "SYN-NIGHT-QSR",
+            "average_price": "100.000000",
+            "consideration": "1000.00",
+            "quantity": "10"
+          }
+        ],
+        "executed_consideration": "1000.00",
+        "executed_quantity": "10",
+        "money_residuals": [],
+        "residual_assignments": [],
+        "rounding_method": "LARGEST_REMAINDER",
+        "rule": "PRO_RATA",
+        "trade_ids": [
+          "trade-synthetic-1006-363457"
+        ]
+      },
+      "books": [
+        {
+          "authority": "SYNTHETIC_VENUE_STATED_DATE",
+          "effective_date": "2026-12-07",
+          "effective_date_basis": "TRADE_DATE",
+          "entry_id": "SYNTHETIC-NIGHT-6",
+          "lines": [
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "10",
+              "record_side": "OWNERSHIP"
+            },
+            {
+              "account_id": "SYNTHETIC-PENDING",
+              "account_type": "PENDING_SETTLEMENT",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "-10",
+              "record_side": "LOCATION"
+            },
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": "USD",
+              "issue": null,
+              "money": "-1000.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            },
+            {
+              "account_id": "SYNTHETIC-PAYABLE",
+              "account_type": "CLEARING_PAYABLE",
+              "currency": "USD",
+              "issue": null,
+              "money": "1000.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            }
+          ],
+          "posting": {
+            "effective_time": "2026-12-07T02:05:00Z",
+            "posted_record_id": "SYNTHETIC-NIGHT-6",
+            "posting_authority": {
+              "actor_id": "act_00000000000000000000000071",
+              "actor_kind": "DETERMINISTIC_SERVICE",
+              "authenticated": true,
+              "entitlement_refs": [
+                "SIM-1B"
+              ],
+              "role": "sim-1b-estate-adapter"
+            },
+            "provenance": "FACT_SYNTHETIC",
+            "source_event_id": "evt_398N1J24Y2XCXFGMYW6J91D7XE"
+          },
+          "reserve_source_facts": [],
+          "reverses_entry_id": null,
+          "settles_entry_id": null,
+          "source": "ALLOCATION",
+          "source_event_id": "evt_398N1J24Y2XCXFGMYW6J91D7XE",
+          "synthetic": true
+        }
+      ],
+      "books_digest": "sha256:9d92206dd1544aa95cb4740b473c3ddd13c218df66b6a79da5913fae217b46a0",
+      "breaks": [],
+      "breaks_before_resolution": [],
+      "clearing": [
+        {
+          "accepted": false,
+          "as_of": false,
+          "clearing_business_date": "2026-12-04",
+          "date_break": {
+            "assigned_clearing_date": "2026-12-04",
+            "owner": "SYNTHETIC_CLEARING_OPERATIONS",
+            "resolution": "OPEN",
+            "stated_trade_date": "2026-12-07",
+            "synthetic": true,
+            "trade_id": "synthetic-1006-363457"
+          },
+          "guaranteed": false,
+          "reason": "INVALID_TRADE_DATE",
+          "relationship_break_id": null,
+          "relationship_source_sha256": null,
+          "sender": "SYNTHETIC-SENDER",
+          "session": "OVERNIGHT",
+          "source_row": "NSCC-GOOD-NIGHT-MESSAGE",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "stated_trade_date": "2026-12-07",
+          "synthetic": true,
+          "trade_id": "synthetic-1006-363457"
+        },
+        {
+          "accepted": true,
+          "as_of": false,
+          "clearing_business_date": "2026-12-07",
+          "date_break": null,
+          "guaranteed": true,
+          "reason": "ACCEPTED",
+          "relationship_break_id": null,
+          "relationship_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "sender": "SYNTHETIC-SENDER",
+          "session": "OVERNIGHT",
+          "source_row": "NSCC-GOOD-NIGHT-MESSAGE",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "stated_trade_date": "2026-12-07",
+          "synthetic": true,
+          "trade_id": "synthetic-1006-363457"
+        }
+      ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-6",
+        "confirmation_id": "CONF-bab5a1390372f589990a881f",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-06T21:05:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "10"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1006-363457",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1006-363457"
+      },
+      "date_breaks": [
+        {
+          "assigned_clearing_date": "2026-12-04",
+          "owner": "SYNTHETIC_CLEARING_OPERATIONS",
+          "resolution": "GOOD_NIGHT_MESSAGE_AND_RESUBMISSION",
+          "stated_trade_date": "2026-12-07",
+          "synthetic": true,
+          "trade_id": "synthetic-1006-363457"
+        }
+      ],
+      "execution": {
+        "event_id": "evt_398N1J24Y2XCXFGMYW6J91D7XE",
+        "intent_digest": "sha256:f47ed19e3cb0bb553cfa2f64bceb5ea32fe43b36b997b939ec17a39cdd0297ac",
+        "intent_id": "int_00000000000000000000008006",
+        "lifecycle_id": "lif_00000000000000000000008006",
+        "payload_digest": "sha256:9d2e8db01bbc0446dac6db3371ab3667bb71218ebcacb5843049d4c8a7f3e45b",
+        "provenance": "FACT_SYNTHETIC",
+        "schema_version": "cannae.execution_event/1.0",
+        "session": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "times": {
+          "decision_time": null,
+          "event_time": "2026-12-07T02:05:00Z",
+          "observation_time": "2026-12-07T02:05:00Z",
+          "processing_time": "2026-12-07T02:05:00Z"
+        }
+      },
+      "market_access": {
+        "capacity_digest": "sha256:ed92251231c3b80d5aef5a08c7ddeb5fe3206898e9876d7843e15f5d9a547332",
+        "capacity_journal_digest": "sha256:ee824416bf0ebe084f1b23c89c58632f004cb01e434eb060bb67d1ccffca51cf",
+        "capacity_margin_result_digest": "sha256:3bb78535cc9555ff19fe3556aaa41c78a0a45c64d49ba2bc564507648a8e77a1",
+        "checks": [
+          {
+            "code": "VENUE_SESSION",
+            "passed": true,
+            "reason": "OVERNIGHT: NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "SESSION_ORDER_TYPE",
+            "passed": true,
+            "reason": "LIMIT in OVERNIGHT; pinned row NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "OVERNIGHT_PRICE_BAND",
+            "passed": true,
+            "reason": "SYNTHETIC independent dual references at 2026-12-06T19:45:00-05:00; [80.00, 120.00], price 100; LULD_OVERNIGHT_PHASE_1"
+          },
+          {
+            "code": "OVERNIGHT_REGULATORY_HALT",
+            "passed": true,
+            "reason": "Pinned overnight regulatory-halt rejection; no automatic pause at band"
+          },
+          {
+            "code": "OVERNIGHT_RELATIONSHIP",
+            "passed": true,
+            "reason": "SYNTHETIC QSR SYNTHETIC-QSR/SYNTHETIC-MEMBER; owner SYNTHETIC_CLEARING_REFERENCE_OPERATIONS; publication 3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e"
+          },
+          {
+            "code": "ACCOUNT_STATUS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "OPEN_ORDER_TERMS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "CAPACITY_DOCUMENT",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "ACCOUNT_CREDIT",
+            "passed": true,
+            "reason": "ACCOUNT_CREDIT_LIMIT"
+          },
+          {
+            "code": "FIRM_AGGREGATE",
+            "passed": true,
+            "reason": "FIRM_AGGREGATE_LIMIT"
+          },
+          {
+            "code": "MAXIMUM_QUANTITY",
+            "passed": true,
+            "reason": "MAXIMUM_QUANTITY"
+          },
+          {
+            "code": "MAXIMUM_NOTIONAL",
+            "passed": true,
+            "reason": "MAXIMUM_NOTIONAL"
+          },
+          {
+            "code": "DUPLICATE",
+            "passed": true,
+            "reason": "DUPLICATE_ORDER"
+          },
+          {
+            "code": "RESTRICTED_LIST",
+            "passed": true,
+            "reason": "RESTRICTED_ISSUE"
+          },
+          {
+            "code": "TRADING_HALT",
+            "passed": true,
+            "reason": "TRADING_HALT"
+          },
+          {
+            "code": "ACCOUNT_RESTRICTION",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "FIRM_HALT",
+            "passed": true,
+            "reason": "NO_ACTIVE_HALT"
+          },
+          {
+            "code": "SELL_MARKING",
+            "passed": true,
+            "reason": "SELL_MARK_MISSING"
+          },
+          {
+            "code": "LONG_OWNERSHIP",
+            "passed": true,
+            "reason": "LONG_POSITION_INSUFFICIENT"
+          },
+          {
+            "code": "LOCATE",
+            "passed": true,
+            "reason": "NOT_REQUIRED"
+          }
+        ],
+        "disposition": "PASS",
+        "limits_digest": "sha256:559f54c04e468ad607d6c7e35a2bf6d126d6ffa709d1277881b143c71a9a993d",
+        "limits_version": "SYNTHETIC-NIGHT-1",
+        "locates_digest": null,
+        "order_event_digest": "sha256:3434c0707b3d194dc1190be8067771b546e8d606b7b0c2eba509aacd147c234c",
+        "order_id": "ord_00000000000000000000008006",
+        "relationship_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+        "session_context": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "session_row": "NASDAQ-OVERNIGHT-21",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+        "terminal": false
+      },
+      "messages": [
+        {
+          "closed_processing_date": "2026-12-04",
+          "issued_at": "2026-12-07 02:05:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-07",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        }
+      ],
+      "settlement_date": "2026-12-08",
+      "synthetic": true,
+      "trade_date": "2026-12-07",
+      "venue_prints": [
+        {
+          "execution_id": "synthetic-1006-363457",
+          "intent_id": "int_00000000000000000000008006",
+          "order_id": "ord_00000000000000000000008006",
+          "outcome": "FILL",
+          "price": "100",
+          "quantity": "10",
+          "session": "OVERNIGHT",
+          "session_row": "NASDAQ-OVERNIGHT-21",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+          "trade_date": "2026-12-07",
+          "venue": "VENUE-SYNTHETIC"
+        }
+      ],
+      "workbench_after_resolution": [],
+      "workbench_before_resolution": []
+    },
+    "f": {
+      "allocation": {
+        "allocation_id": "alc_00000000000000000000008007",
+        "allocation_plan_digest": "sha256:5db40372f3269d9db96cc67adea8710bad453e8887914786f459971b8870638c",
+        "average_price": "100.000000",
+        "average_price_decimal_places": 6,
+        "average_price_rounding": "ROUND_HALF_EVEN",
+        "consideration_rounding": "ROUND_HALF_EVEN_TO_CENT",
+        "entries": [
+          {
+            "account": "SYN-NIGHT-QSR",
+            "average_price": "100.000000",
+            "consideration": "1000.00",
+            "quantity": "10"
+          }
+        ],
+        "executed_consideration": "1000.00",
+        "executed_quantity": "10",
+        "money_residuals": [],
+        "residual_assignments": [],
+        "rounding_method": "LARGEST_REMAINDER",
+        "rule": "PRO_RATA",
+        "trade_ids": [
+          "trade-synthetic-1007-897517"
+        ]
+      },
+      "books": [
+        {
+          "authority": "SYNTHETIC_VENUE_STATED_DATE",
+          "effective_date": "2026-12-11",
+          "effective_date_basis": "TRADE_DATE",
+          "entry_id": "SYNTHETIC-NIGHT-7",
+          "lines": [
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "10",
+              "record_side": "OWNERSHIP"
+            },
+            {
+              "account_id": "SYNTHETIC-PENDING",
+              "account_type": "PENDING_SETTLEMENT",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "-10",
+              "record_side": "LOCATION"
+            },
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": "USD",
+              "issue": null,
+              "money": "-1000.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            },
+            {
+              "account_id": "SYNTHETIC-PAYABLE",
+              "account_type": "CLEARING_PAYABLE",
+              "currency": "USD",
+              "issue": null,
+              "money": "1000.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            }
+          ],
+          "posting": {
+            "effective_time": "2026-12-11T04:00:00Z",
+            "posted_record_id": "SYNTHETIC-NIGHT-7",
+            "posting_authority": {
+              "actor_id": "act_00000000000000000000000071",
+              "actor_kind": "DETERMINISTIC_SERVICE",
+              "authenticated": true,
+              "entitlement_refs": [
+                "SIM-1B"
+              ],
+              "role": "sim-1b-estate-adapter"
+            },
+            "provenance": "FACT_SYNTHETIC",
+            "source_event_id": "evt_7TM6P89XRYVRCT5TRAHYQCH08X"
+          },
+          "reserve_source_facts": [],
+          "reverses_entry_id": null,
+          "settles_entry_id": null,
+          "source": "ALLOCATION",
+          "source_event_id": "evt_7TM6P89XRYVRCT5TRAHYQCH08X",
+          "synthetic": true
+        }
+      ],
+      "books_digest": "sha256:aab63983f2d4e491704e9337db8f9ea88cc2ac31f3f947f2fa59b9c006253808",
+      "breaks": [],
+      "breaks_before_resolution": [],
+      "clearing": [
+        {
+          "accepted": true,
+          "as_of": false,
+          "clearing_business_date": "2026-12-11",
+          "date_break": null,
+          "guaranteed": true,
+          "reason": "ACCEPTED",
+          "relationship_break_id": null,
+          "relationship_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "sender": "SYNTHETIC-SENDER",
+          "session": "OVERNIGHT",
+          "source_row": "NSCC-GOOD-NIGHT-MESSAGE",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "stated_trade_date": "2026-12-11",
+          "synthetic": true,
+          "trade_id": "synthetic-1007-897517"
+        }
+      ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-7",
+        "confirmation_id": "CONF-d52a9648976cea208202ecb4",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-11"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-10T23:00:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "10"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1007-897517",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1007-897517"
+      },
+      "date_breaks": [],
+      "execution": {
+        "event_id": "evt_7TM6P89XRYVRCT5TRAHYQCH08X",
+        "intent_digest": "sha256:9cc3e5cc5901890d3ccddf971e20624be59c505687c39ad803d12d7afdefd5ab",
+        "intent_id": "int_00000000000000000000008007",
+        "lifecycle_id": "lif_00000000000000000000008007",
+        "payload_digest": "sha256:c70b880ece159ef20f334cabea79e25013432774cfc3d1d62a1456262392695d",
+        "provenance": "FACT_SYNTHETIC",
+        "schema_version": "cannae.execution_event/1.0",
+        "session": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-11"
+          },
+          "session": "OVERNIGHT"
+        },
+        "times": {
+          "decision_time": null,
+          "event_time": "2026-12-11T04:00:00Z",
+          "observation_time": "2026-12-11T04:00:00Z",
+          "processing_time": "2026-12-11T04:00:00Z"
+        }
+      },
+      "market_access": {
+        "capacity_digest": "sha256:e2b491f3d1f278d0eadff9251cdbdf1bfccbdb5939af7e2a1cff47b3a50d76f4",
+        "capacity_journal_digest": "sha256:86efcf4be72ffcc66365a206e7ac3fb1eb01e694de49c91a0340b8e6e7728d5e",
+        "capacity_margin_result_digest": "sha256:3bb78535cc9555ff19fe3556aaa41c78a0a45c64d49ba2bc564507648a8e77a1",
+        "checks": [
+          {
+            "code": "VENUE_SESSION",
+            "passed": true,
+            "reason": "OVERNIGHT: NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "SESSION_ORDER_TYPE",
+            "passed": true,
+            "reason": "LIMIT in OVERNIGHT; pinned row NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "OVERNIGHT_PRICE_BAND",
+            "passed": true,
+            "reason": "SYNTHETIC independent dual references at 2026-12-10T19:45:00-05:00; [80.00, 120.00], price 100; LULD_OVERNIGHT_PHASE_1"
+          },
+          {
+            "code": "OVERNIGHT_REGULATORY_HALT",
+            "passed": true,
+            "reason": "Pinned overnight regulatory-halt rejection; no automatic pause at band"
+          },
+          {
+            "code": "OVERNIGHT_RELATIONSHIP",
+            "passed": true,
+            "reason": "SYNTHETIC QSR SYNTHETIC-QSR/SYNTHETIC-MEMBER; owner SYNTHETIC_CLEARING_REFERENCE_OPERATIONS; publication 3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e"
+          },
+          {
+            "code": "ACCOUNT_STATUS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "OPEN_ORDER_TERMS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "CAPACITY_DOCUMENT",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "ACCOUNT_CREDIT",
+            "passed": true,
+            "reason": "ACCOUNT_CREDIT_LIMIT"
+          },
+          {
+            "code": "FIRM_AGGREGATE",
+            "passed": true,
+            "reason": "FIRM_AGGREGATE_LIMIT"
+          },
+          {
+            "code": "MAXIMUM_QUANTITY",
+            "passed": true,
+            "reason": "MAXIMUM_QUANTITY"
+          },
+          {
+            "code": "MAXIMUM_NOTIONAL",
+            "passed": true,
+            "reason": "MAXIMUM_NOTIONAL"
+          },
+          {
+            "code": "DUPLICATE",
+            "passed": true,
+            "reason": "DUPLICATE_ORDER"
+          },
+          {
+            "code": "RESTRICTED_LIST",
+            "passed": true,
+            "reason": "RESTRICTED_ISSUE"
+          },
+          {
+            "code": "TRADING_HALT",
+            "passed": true,
+            "reason": "TRADING_HALT"
+          },
+          {
+            "code": "ACCOUNT_RESTRICTION",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "FIRM_HALT",
+            "passed": true,
+            "reason": "NO_ACTIVE_HALT"
+          },
+          {
+            "code": "SELL_MARKING",
+            "passed": true,
+            "reason": "SELL_MARK_MISSING"
+          },
+          {
+            "code": "LONG_OWNERSHIP",
+            "passed": true,
+            "reason": "LONG_POSITION_INSUFFICIENT"
+          },
+          {
+            "code": "LOCATE",
+            "passed": true,
+            "reason": "NOT_REQUIRED"
+          }
+        ],
+        "disposition": "PASS",
+        "limits_digest": "sha256:559f54c04e468ad607d6c7e35a2bf6d126d6ffa709d1277881b143c71a9a993d",
+        "limits_version": "SYNTHETIC-NIGHT-1",
+        "locates_digest": null,
+        "order_event_digest": "sha256:5f2fbb35d98a677a08aecc07efa6e6b4347d3378f5f03f839bb5b261b4a49f55",
+        "order_id": "ord_00000000000000000000008007",
+        "relationship_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+        "session_context": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-11"
+          },
+          "session": "OVERNIGHT"
+        },
+        "session_row": "NASDAQ-OVERNIGHT-21",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+        "terminal": false
+      },
+      "messages": [
+        {
+          "closed_processing_date": "2026-12-10",
+          "issued_at": "2026-12-11 04:00:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-11",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        }
+      ],
+      "settlement_date": "2026-12-14",
+      "synthetic": true,
+      "trade_date": "2026-12-11",
+      "venue_prints": [
+        {
+          "execution_id": "synthetic-1007-897517",
+          "intent_id": "int_00000000000000000000008007",
+          "order_id": "ord_00000000000000000000008007",
+          "outcome": "FILL",
+          "price": "100",
+          "quantity": "10",
+          "session": "OVERNIGHT",
+          "session_row": "NASDAQ-OVERNIGHT-21",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+          "trade_date": "2026-12-11",
+          "venue": "VENUE-SYNTHETIC"
+        }
+      ],
+      "workbench_after_resolution": [],
+      "workbench_before_resolution": []
+    },
+    "g": {
+      "books": [],
+      "breaks": [],
+      "clearing": [],
+      "market_access": {
+        "capacity_digest": "sha256:e759866e16f9b9cb674ed89a23f1ba84b5110c986597ad73a700c607f81ff3a6",
+        "capacity_journal_digest": "sha256:30fa0bbff9e67d9ff7482f8616283d6015f9f052b6c35d12c064d4f9ce1ab0f6",
+        "capacity_margin_result_digest": "sha256:3bb78535cc9555ff19fe3556aaa41c78a0a45c64d49ba2bc564507648a8e77a1",
+        "checks": [
+          {
+            "code": "VENUE_SESSION",
+            "passed": false,
+            "reason": "SESSION_CLOSED: trade date is not a business day"
+          },
+          {
+            "code": "ACCOUNT_STATUS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "OPEN_ORDER_TERMS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "CAPACITY_DOCUMENT",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "ACCOUNT_CREDIT",
+            "passed": true,
+            "reason": "ACCOUNT_CREDIT_LIMIT"
+          },
+          {
+            "code": "FIRM_AGGREGATE",
+            "passed": true,
+            "reason": "FIRM_AGGREGATE_LIMIT"
+          },
+          {
+            "code": "MAXIMUM_QUANTITY",
+            "passed": true,
+            "reason": "MAXIMUM_QUANTITY"
+          },
+          {
+            "code": "MAXIMUM_NOTIONAL",
+            "passed": true,
+            "reason": "MAXIMUM_NOTIONAL"
+          },
+          {
+            "code": "DUPLICATE",
+            "passed": true,
+            "reason": "DUPLICATE_ORDER"
+          },
+          {
+            "code": "RESTRICTED_LIST",
+            "passed": true,
+            "reason": "RESTRICTED_ISSUE"
+          },
+          {
+            "code": "TRADING_HALT",
+            "passed": true,
+            "reason": "TRADING_HALT"
+          },
+          {
+            "code": "ACCOUNT_RESTRICTION",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "FIRM_HALT",
+            "passed": true,
+            "reason": "NO_ACTIVE_HALT"
+          },
+          {
+            "code": "SELL_MARKING",
+            "passed": true,
+            "reason": "SELL_MARK_MISSING"
+          },
+          {
+            "code": "LONG_OWNERSHIP",
+            "passed": true,
+            "reason": "LONG_POSITION_INSUFFICIENT"
+          },
+          {
+            "code": "LOCATE",
+            "passed": true,
+            "reason": "NOT_REQUIRED"
+          }
+        ],
+        "disposition": "HOLD",
+        "limits_digest": "sha256:559f54c04e468ad607d6c7e35a2bf6d126d6ffa709d1277881b143c71a9a993d",
+        "limits_version": "SYNTHETIC-NIGHT-1",
+        "locates_digest": null,
+        "order_event_digest": "sha256:82e4734193d7a1f201b07ad3e35d9d685e6c68d0e9464146442fd89fb80c4b56",
+        "order_id": "ord_00000000000000000000008008",
+        "terminal": true
+      },
+      "synthetic": true,
+      "venue_prints": []
+    },
+    "h": {
+      "equity": {
+        "books_digest": "sha256:7bd973436de15d6e4caa501516e987fc393f37c1f1d8dcf6efb284354f395425",
+        "positions": {
+          "000000000": "25"
+        }
+      },
+      "margin": {
+        "basis": "Exposure accrued outside SYNTHETIC-NSCC's stated monitoring hours (15-minute cycle, 06:00-23:00 America/New_York). The venue clears through this session and does not observe it on its intraday cycle, so no figure is available at this hour. Collection is unaffected: the position rolls into the next start-of-day requirement. Synthetic position from journal sha256:7bd973436de15d6e4caa501516e987fc393f37c1f1d8dcf6efb284354f395425: {'000000000': '25'} (AUR-CUSTODY-MARGIN-001 sec. 6; window from the venue margin profile registry, not from this call site.)",
+        "delta_amount": null,
+        "direction": "unknown",
+        "disposition": "indeterminate",
+        "escalates": true,
+        "observability": "unobservable",
+        "priority_rank": 34
+      },
+      "start_of_day_margin": {
+        "amount": null,
+        "books_digest": "sha256:7bd973436de15d6e4caa501516e987fc393f37c1f1d8dcf6efb284354f395425",
+        "cutoff_reason": "This scenario does not model the final system Good Night Message. The current book position is not asserted to be the start-of-day margin base.",
+        "cutoff_rule_quote": "Any overnight trades received after UTC has closed the current Trade Processing Date would be included in NSCC\u2019s intraday monitoring and margin process",
+        "cutoff_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+        "cutoff_status": "FINAL_SYSTEM_MESSAGE_NOT_MODELED",
+        "cycle_at": "2026-12-07T06:00:00-05:00",
+        "owner": "SYNTHETIC_CLEARING_RISK",
+        "positions": {
+          "000000000": "25"
+        },
+        "positions_basis": "CURRENT_BOOK_POSITION_NOT_VALIDATED_SOD_MARGIN_BASE",
+        "reason": "A complete NSCC clearing-fund quantum methodology is not in the pinned sources.",
+        "status": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+      },
+      "synthetic": true,
+      "venue_monitoring": {
+        "collection_model": "TRADITIONAL_HOURS_ONLY",
+        "monitoring_model": "BOUNDED_WINDOW",
+        "monitoring_window": "15-minute cycle, 06:00-23:00 America/New_York",
+        "resolved_to_call_window_closed": false
+      }
+    },
+    "h_0330": {
+      "allocation": {
+        "allocation_id": "alc_00000000000000000000008010",
+        "allocation_plan_digest": "sha256:4cc252516cb5ab0312f748d0056071aeb4184092a64106d92fad9524295601ef",
+        "average_price": "100.000000",
+        "average_price_decimal_places": 6,
+        "average_price_rounding": "ROUND_HALF_EVEN",
+        "consideration_rounding": "ROUND_HALF_EVEN_TO_CENT",
+        "entries": [
+          {
+            "account": "SYN-NIGHT-QSR",
+            "average_price": "100.000000",
+            "consideration": "1500.00",
+            "quantity": "15"
+          }
+        ],
+        "executed_consideration": "1500.00",
+        "executed_quantity": "15",
+        "money_residuals": [],
+        "residual_assignments": [],
+        "rounding_method": "LARGEST_REMAINDER",
+        "rule": "PRO_RATA",
+        "trade_ids": [
+          "trade-synthetic-1010-703600"
+        ]
+      },
+      "books": [
+        {
+          "authority": "SYNTHETIC_VENUE_STATED_DATE",
+          "effective_date": "2026-12-07",
+          "effective_date_basis": "TRADE_DATE",
+          "entry_id": "SYNTHETIC-NIGHT-10",
+          "lines": [
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "15",
+              "record_side": "OWNERSHIP"
+            },
+            {
+              "account_id": "SYNTHETIC-PENDING",
+              "account_type": "PENDING_SETTLEMENT",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "-15",
+              "record_side": "LOCATION"
+            },
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": "USD",
+              "issue": null,
+              "money": "-1500.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            },
+            {
+              "account_id": "SYNTHETIC-PAYABLE",
+              "account_type": "CLEARING_PAYABLE",
+              "currency": "USD",
+              "issue": null,
+              "money": "1500.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            }
+          ],
+          "posting": {
+            "effective_time": "2026-12-07T08:30:00Z",
+            "posted_record_id": "SYNTHETIC-NIGHT-10",
+            "posting_authority": {
+              "actor_id": "act_00000000000000000000000071",
+              "actor_kind": "DETERMINISTIC_SERVICE",
+              "authenticated": true,
+              "entitlement_refs": [
+                "SIM-1B"
+              ],
+              "role": "sim-1b-estate-adapter"
+            },
+            "provenance": "FACT_SYNTHETIC",
+            "source_event_id": "evt_5QA6YK09DYSSWPHGGJP0HJSNVM"
+          },
+          "reserve_source_facts": [],
+          "reverses_entry_id": null,
+          "settles_entry_id": null,
+          "source": "ALLOCATION",
+          "source_event_id": "evt_5QA6YK09DYSSWPHGGJP0HJSNVM",
+          "synthetic": true
+        }
+      ],
+      "books_digest": "sha256:7bd973436de15d6e4caa501516e987fc393f37c1f1d8dcf6efb284354f395425",
+      "breaks": [],
+      "breaks_before_resolution": [],
+      "clearing": [
+        {
+          "accepted": true,
+          "as_of": false,
+          "clearing_business_date": "2026-12-07",
+          "date_break": null,
+          "guaranteed": true,
+          "reason": "ACCEPTED",
+          "relationship_break_id": null,
+          "relationship_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "sender": "SYNTHETIC-SENDER",
+          "session": "OVERNIGHT",
+          "source_row": "NSCC-GOOD-NIGHT-MESSAGE",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "stated_trade_date": "2026-12-07",
+          "synthetic": true,
+          "trade_id": "synthetic-1010-703600"
+        }
+      ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-10",
+        "confirmation_id": "CONF-25bd2cbd9687756ef785b9d7",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07T03:30:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "15"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1010-703600",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1010-703600"
+      },
+      "date_breaks": [],
+      "execution": {
+        "event_id": "evt_5QA6YK09DYSSWPHGGJP0HJSNVM",
+        "intent_digest": "sha256:dd20f3dc4d5a961f539b15fb2e3f79e46f54482e753b3b4afd77ac3800b2d487",
+        "intent_id": "int_00000000000000000000008010",
+        "lifecycle_id": "lif_00000000000000000000008010",
+        "payload_digest": "sha256:b8f02fd5894b21aa7da5519fe520a6a9fe5ca26a4a3b8388a2a459e24a06d5b3",
+        "provenance": "FACT_SYNTHETIC",
+        "schema_version": "cannae.execution_event/1.0",
+        "session": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-00; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "times": {
+          "decision_time": null,
+          "event_time": "2026-12-07T08:30:00Z",
+          "observation_time": "2026-12-07T08:30:00Z",
+          "processing_time": "2026-12-07T08:30:00Z"
+        }
+      },
+      "market_access": {
+        "capacity_digest": "sha256:175a824cab3bbc7695c16c5e9b3bef098ec629abc0f54d4e28fabd450e9d50d1",
+        "capacity_journal_digest": "sha256:3684e6f523f1284cc0bfe03973a3618fad5eb627834c35a4b7979c3b7059a0e3",
+        "capacity_margin_result_digest": "sha256:afc68042bfbcd605ae6748ef1cb79beb093c1946c3ad47e58b033c238ca7790d",
+        "checks": [
+          {
+            "code": "VENUE_SESSION",
+            "passed": true,
+            "reason": "OVERNIGHT: NASDAQ-OVERNIGHT-00"
+          },
+          {
+            "code": "SESSION_ORDER_TYPE",
+            "passed": true,
+            "reason": "LIMIT in OVERNIGHT; pinned row NASDAQ-OVERNIGHT-00"
+          },
+          {
+            "code": "OVERNIGHT_PRICE_BAND",
+            "passed": true,
+            "reason": "SYNTHETIC independent dual references at 2026-12-06T19:45:00-05:00; [80.00, 120.00], price 100; LULD_OVERNIGHT_PHASE_1"
+          },
+          {
+            "code": "OVERNIGHT_REGULATORY_HALT",
+            "passed": true,
+            "reason": "Pinned overnight regulatory-halt rejection; no automatic pause at band"
+          },
+          {
+            "code": "OVERNIGHT_RELATIONSHIP",
+            "passed": true,
+            "reason": "SYNTHETIC QSR SYNTHETIC-QSR/SYNTHETIC-MEMBER; owner SYNTHETIC_CLEARING_REFERENCE_OPERATIONS; publication 3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e"
+          },
+          {
+            "code": "ACCOUNT_STATUS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "OPEN_ORDER_TERMS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "CAPACITY_DOCUMENT",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "ACCOUNT_CREDIT",
+            "passed": true,
+            "reason": "ACCOUNT_CREDIT_LIMIT"
+          },
+          {
+            "code": "FIRM_AGGREGATE",
+            "passed": true,
+            "reason": "FIRM_AGGREGATE_LIMIT"
+          },
+          {
+            "code": "MAXIMUM_QUANTITY",
+            "passed": true,
+            "reason": "MAXIMUM_QUANTITY"
+          },
+          {
+            "code": "MAXIMUM_NOTIONAL",
+            "passed": true,
+            "reason": "MAXIMUM_NOTIONAL"
+          },
+          {
+            "code": "DUPLICATE",
+            "passed": true,
+            "reason": "DUPLICATE_ORDER"
+          },
+          {
+            "code": "RESTRICTED_LIST",
+            "passed": true,
+            "reason": "RESTRICTED_ISSUE"
+          },
+          {
+            "code": "TRADING_HALT",
+            "passed": true,
+            "reason": "TRADING_HALT"
+          },
+          {
+            "code": "ACCOUNT_RESTRICTION",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "FIRM_HALT",
+            "passed": true,
+            "reason": "NO_ACTIVE_HALT"
+          },
+          {
+            "code": "SELL_MARKING",
+            "passed": true,
+            "reason": "SELL_MARK_MISSING"
+          },
+          {
+            "code": "LONG_OWNERSHIP",
+            "passed": true,
+            "reason": "LONG_POSITION_INSUFFICIENT"
+          },
+          {
+            "code": "LOCATE",
+            "passed": true,
+            "reason": "NOT_REQUIRED"
+          }
+        ],
+        "disposition": "PASS",
+        "limits_digest": "sha256:559f54c04e468ad607d6c7e35a2bf6d126d6ffa709d1277881b143c71a9a993d",
+        "limits_version": "SYNTHETIC-NIGHT-1",
+        "locates_digest": null,
+        "order_event_digest": "sha256:71c8d8915326ddd6f5c84dabd111c4a20d14706210445a5b1787581e66176840",
+        "order_id": "ord_00000000000000000000008010",
+        "relationship_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+        "session_context": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-00; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "session_row": "NASDAQ-OVERNIGHT-00",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+        "terminal": false
+      },
+      "messages": [
+        {
+          "closed_processing_date": "2026-12-04",
+          "issued_at": "2026-12-07 08:30:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-07",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        }
+      ],
+      "settlement_date": "2026-12-08",
+      "synthetic": true,
+      "trade_date": "2026-12-07",
+      "venue_prints": [
+        {
+          "execution_id": "synthetic-1010-703600",
+          "intent_id": "int_00000000000000000000008010",
+          "order_id": "ord_00000000000000000000008010",
+          "outcome": "FILL",
+          "price": "100",
+          "quantity": "15",
+          "session": "OVERNIGHT",
+          "session_row": "NASDAQ-OVERNIGHT-00",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+          "trade_date": "2026-12-07",
+          "venue": "VENUE-SYNTHETIC"
+        }
+      ],
+      "workbench_after_resolution": [],
+      "workbench_before_resolution": []
+    },
+    "h_2300": {
+      "allocation": {
+        "allocation_id": "alc_00000000000000000000008009",
+        "allocation_plan_digest": "sha256:5db40372f3269d9db96cc67adea8710bad453e8887914786f459971b8870638c",
+        "average_price": "100.000000",
+        "average_price_decimal_places": 6,
+        "average_price_rounding": "ROUND_HALF_EVEN",
+        "consideration_rounding": "ROUND_HALF_EVEN_TO_CENT",
+        "entries": [
+          {
+            "account": "SYN-NIGHT-QSR",
+            "average_price": "100.000000",
+            "consideration": "1000.00",
+            "quantity": "10"
+          }
+        ],
+        "executed_consideration": "1000.00",
+        "executed_quantity": "10",
+        "money_residuals": [],
+        "residual_assignments": [],
+        "rounding_method": "LARGEST_REMAINDER",
+        "rule": "PRO_RATA",
+        "trade_ids": [
+          "trade-synthetic-1009-188945"
+        ]
+      },
+      "books": [
+        {
+          "authority": "SYNTHETIC_VENUE_STATED_DATE",
+          "effective_date": "2026-12-07",
+          "effective_date_basis": "TRADE_DATE",
+          "entry_id": "SYNTHETIC-NIGHT-9",
+          "lines": [
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "10",
+              "record_side": "OWNERSHIP"
+            },
+            {
+              "account_id": "SYNTHETIC-PENDING",
+              "account_type": "PENDING_SETTLEMENT",
+              "currency": null,
+              "issue": "000000000",
+              "money": "0",
+              "quantity": "-10",
+              "record_side": "LOCATION"
+            },
+            {
+              "account_id": "SYN-NIGHT-QSR",
+              "account_type": "CUSTOMER_CASH",
+              "currency": "USD",
+              "issue": null,
+              "money": "-1000.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            },
+            {
+              "account_id": "SYNTHETIC-PAYABLE",
+              "account_type": "CLEARING_PAYABLE",
+              "currency": "USD",
+              "issue": null,
+              "money": "1000.00",
+              "quantity": "0",
+              "record_side": "MONEY"
+            }
+          ],
+          "posting": {
+            "effective_time": "2026-12-07T04:00:00Z",
+            "posted_record_id": "SYNTHETIC-NIGHT-9",
+            "posting_authority": {
+              "actor_id": "act_00000000000000000000000071",
+              "actor_kind": "DETERMINISTIC_SERVICE",
+              "authenticated": true,
+              "entitlement_refs": [
+                "SIM-1B"
+              ],
+              "role": "sim-1b-estate-adapter"
+            },
+            "provenance": "FACT_SYNTHETIC",
+            "source_event_id": "evt_2EHP46FMQ5B6CN7SEKAESAQD1G"
+          },
+          "reserve_source_facts": [],
+          "reverses_entry_id": null,
+          "settles_entry_id": null,
+          "source": "ALLOCATION",
+          "source_event_id": "evt_2EHP46FMQ5B6CN7SEKAESAQD1G",
+          "synthetic": true
+        }
+      ],
+      "books_digest": "sha256:1fdadbd81256062e22fa4b93367f71f261ee8750cc35903c3d472247e71c1ea3",
+      "breaks": [],
+      "breaks_before_resolution": [],
+      "clearing": [
+        {
+          "accepted": true,
+          "as_of": false,
+          "clearing_business_date": "2026-12-07",
+          "date_break": null,
+          "guaranteed": true,
+          "reason": "ACCEPTED",
+          "relationship_break_id": null,
+          "relationship_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "sender": "SYNTHETIC-SENDER",
+          "session": "OVERNIGHT",
+          "source_row": "NSCC-GOOD-NIGHT-MESSAGE",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "stated_trade_date": "2026-12-07",
+          "synthetic": true,
+          "trade_id": "synthetic-1009-188945"
+        }
+      ],
+      "confirmation": {
+        "account_id": "SYN-NIGHT-QSR",
+        "book_entry_id": "SYNTHETIC-NIGHT-9",
+        "confirmation_id": "CONF-259d3dd679c32d0a97270906",
+        "correction_kind": "ORIGINAL",
+        "correction_reason": null,
+        "fields": [
+          {
+            "name": "transaction_date",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-07"
+          },
+          {
+            "name": "transaction_time",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "2026-12-06T23:00:00-05:00 [America/New_York]"
+          },
+          {
+            "name": "security_identity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "000000000"
+          },
+          {
+            "name": "side",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "BUY"
+          },
+          {
+            "name": "price",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "100"
+          },
+          {
+            "name": "quantity",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "10"
+          },
+          {
+            "name": "transaction_date_status",
+            "provenance": {
+              "citation": "17 CFR 240.10b-10(a)(1)",
+              "quote": "The date and time of the transaction (or the fact that the time of the transaction will be furnished upon written request to such customer) and the identity, price, and number of shares or units (or principal amount) of such security purchased or sold by such customer;",
+              "rule_id": "10b-10.a1.transaction_terms",
+              "source_file": "17-CFR-240.10b-10.xml",
+              "source_record_id": "synthetic-1009-188945",
+              "source_sha256": "a3386a496d502963b1be472f833c14466dc47572cc7139dabe6a02c62b4f24b5"
+            },
+            "value": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+          }
+        ],
+        "not_claimed": [
+          "Rule 10b-10(a)(2) capacity and remuneration",
+          "cost basis",
+          "tax lots",
+          "tax forms",
+          "fee billing beyond posted books lines",
+          "delivery to a real person"
+        ],
+        "replaces_confirmation_id": null,
+        "trade_id": "synthetic-1009-188945"
+      },
+      "date_breaks": [],
+      "execution": {
+        "event_id": "evt_2EHP46FMQ5B6CN7SEKAESAQD1G",
+        "intent_digest": "sha256:953297498ab05a1af178a102c61585b34fca03d608ada5dd778adfb7b60715b4",
+        "intent_id": "int_00000000000000000000008009",
+        "lifecycle_id": "lif_00000000000000000000008009",
+        "payload_digest": "sha256:cdc491af961f9e0415490765f094d1c9feee1dab8ced47abd48d3f10648b21a5",
+        "provenance": "FACT_SYNTHETIC",
+        "schema_version": "cannae.execution_event/1.0",
+        "session": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "times": {
+          "decision_time": null,
+          "event_time": "2026-12-07T04:00:00Z",
+          "observation_time": "2026-12-07T04:00:00Z",
+          "processing_time": "2026-12-07T04:00:00Z"
+        }
+      },
+      "market_access": {
+        "capacity_digest": "sha256:ec6b3073ca7cc0b8bc1c9428541696d750bcae66fb0e616304a6404e1beb8901",
+        "capacity_journal_digest": "sha256:f9da67f4a422bff371c13769e1aef723af8cc32ee8407c88ebaeb240ae047f6b",
+        "capacity_margin_result_digest": "sha256:3bb78535cc9555ff19fe3556aaa41c78a0a45c64d49ba2bc564507648a8e77a1",
+        "checks": [
+          {
+            "code": "VENUE_SESSION",
+            "passed": true,
+            "reason": "OVERNIGHT: NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "SESSION_ORDER_TYPE",
+            "passed": true,
+            "reason": "LIMIT in OVERNIGHT; pinned row NASDAQ-OVERNIGHT-21"
+          },
+          {
+            "code": "OVERNIGHT_PRICE_BAND",
+            "passed": true,
+            "reason": "SYNTHETIC independent dual references at 2026-12-06T19:45:00-05:00; [80.00, 120.00], price 100; LULD_OVERNIGHT_PHASE_1"
+          },
+          {
+            "code": "OVERNIGHT_REGULATORY_HALT",
+            "passed": true,
+            "reason": "Pinned overnight regulatory-halt rejection; no automatic pause at band"
+          },
+          {
+            "code": "OVERNIGHT_RELATIONSHIP",
+            "passed": true,
+            "reason": "SYNTHETIC QSR SYNTHETIC-QSR/SYNTHETIC-MEMBER; owner SYNTHETIC_CLEARING_REFERENCE_OPERATIONS; publication 3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e"
+          },
+          {
+            "code": "ACCOUNT_STATUS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "OPEN_ORDER_TERMS",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "CAPACITY_DOCUMENT",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "ACCOUNT_CREDIT",
+            "passed": true,
+            "reason": "ACCOUNT_CREDIT_LIMIT"
+          },
+          {
+            "code": "FIRM_AGGREGATE",
+            "passed": true,
+            "reason": "FIRM_AGGREGATE_LIMIT"
+          },
+          {
+            "code": "MAXIMUM_QUANTITY",
+            "passed": true,
+            "reason": "MAXIMUM_QUANTITY"
+          },
+          {
+            "code": "MAXIMUM_NOTIONAL",
+            "passed": true,
+            "reason": "MAXIMUM_NOTIONAL"
+          },
+          {
+            "code": "DUPLICATE",
+            "passed": true,
+            "reason": "DUPLICATE_ORDER"
+          },
+          {
+            "code": "RESTRICTED_LIST",
+            "passed": true,
+            "reason": "RESTRICTED_ISSUE"
+          },
+          {
+            "code": "TRADING_HALT",
+            "passed": true,
+            "reason": "TRADING_HALT"
+          },
+          {
+            "code": "ACCOUNT_RESTRICTION",
+            "passed": true,
+            "reason": "OK"
+          },
+          {
+            "code": "FIRM_HALT",
+            "passed": true,
+            "reason": "NO_ACTIVE_HALT"
+          },
+          {
+            "code": "SELL_MARKING",
+            "passed": true,
+            "reason": "SELL_MARK_MISSING"
+          },
+          {
+            "code": "LONG_OWNERSHIP",
+            "passed": true,
+            "reason": "LONG_POSITION_INSUFFICIENT"
+          },
+          {
+            "code": "LOCATE",
+            "passed": true,
+            "reason": "NOT_REQUIRED"
+          }
+        ],
+        "disposition": "PASS",
+        "limits_digest": "sha256:559f54c04e468ad607d6c7e35a2bf6d126d6ffa709d1277881b143c71a9a993d",
+        "limits_version": "SYNTHETIC-NIGHT-1",
+        "locates_digest": null,
+        "order_event_digest": "sha256:b94fff61ea20afd57d7079348d748132ff399416b9ab8428fed723f05672599c",
+        "order_id": "ord_00000000000000000000008009",
+        "relationship_register_sha256": "3f30c58e20c4b0811a67b0f7e1b3a019c0c89143211850524492fded081d4a2e",
+        "session_context": {
+          "business_date": {
+            "calendar": "US_EQUITIES",
+            "established_by": "synthetic venue VENUE-SYNTHETIC; row NASDAQ-OVERNIGHT-21; Atreides 92ee36c19a5e683e553a939ac34287b242b56d2f; sha256:1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+            "value": "2026-12-07"
+          },
+          "session": "OVERNIGHT"
+        },
+        "session_row": "NASDAQ-OVERNIGHT-21",
+        "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+        "terminal": false
+      },
+      "messages": [
+        {
+          "closed_processing_date": "2026-12-04",
+          "issued_at": "2026-12-07 04:00:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-07",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        }
+      ],
+      "settlement_date": "2026-12-08",
+      "synthetic": true,
+      "trade_date": "2026-12-07",
+      "venue_prints": [
+        {
+          "execution_id": "synthetic-1009-188945",
+          "intent_id": "int_00000000000000000000008009",
+          "order_id": "ord_00000000000000000000008009",
+          "outcome": "FILL",
+          "price": "100",
+          "quantity": "10",
+          "session": "OVERNIGHT",
+          "session_row": "NASDAQ-OVERNIGHT-21",
+          "session_table_sha256": "1f310ad563e9994a4d225ed9b441f44404deaa6f0601dec72773f6699ed87c51",
+          "trade_date": "2026-12-07",
+          "venue": "VENUE-SYNTHETIC"
+        }
+      ],
+      "workbench_after_resolution": [],
+      "workbench_before_resolution": []
+    }
+  },
+  "schema_version": "atreides.night/1",
+  "seed": 1000,
+  "synthetic": true,
+  "trade_dates": {
+    "2026-12-07": {
+      "messages": [
+        {
+          "closed_processing_date": "2026-12-04",
+          "issued_at": "2026-12-07 02:05:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-07",
+          "scenario": "a",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        },
+        {
+          "closed_processing_date": "2026-12-04",
+          "issued_at": "2026-12-07 02:05:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-07",
+          "scenario": "d_detective",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        },
+        {
+          "closed_processing_date": "2026-12-04",
+          "issued_at": "2026-12-07 02:05:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-07",
+          "scenario": "e",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        },
+        {
+          "closed_processing_date": "2026-12-04",
+          "issued_at": "2026-12-07 04:00:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-07",
+          "scenario": "h_2300",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        },
+        {
+          "closed_processing_date": "2026-12-04",
+          "issued_at": "2026-12-07 08:30:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-07",
+          "scenario": "h_0330",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        }
+      ],
+      "open_overnight_break_count": 0,
+      "open_overnight_exposure": "0.00",
+      "resolved_overnight_break_count": 1,
+      "start_of_day_margin": {
+        "amount": null,
+        "books_digest": "sha256:7bd973436de15d6e4caa501516e987fc393f37c1f1d8dcf6efb284354f395425",
+        "cutoff_reason": "This scenario does not model the final system Good Night Message. The current book position is not asserted to be the start-of-day margin base.",
+        "cutoff_rule_quote": "Any overnight trades received after UTC has closed the current Trade Processing Date would be included in NSCC\u2019s intraday monitoring and margin process",
+        "cutoff_source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+        "cutoff_status": "FINAL_SYSTEM_MESSAGE_NOT_MODELED",
+        "cycle_at": "2026-12-07T06:00:00-05:00",
+        "owner": "SYNTHETIC_CLEARING_RISK",
+        "positions": {
+          "000000000": "25"
+        },
+        "positions_basis": "CURRENT_BOOK_POSITION_NOT_VALIDATED_SOD_MARGIN_BASE",
+        "reason": "A complete NSCC clearing-fund quantum methodology is not in the pinned sources.",
+        "status": "TO_VERIFY_AGAINST_PRIMARY_TEXT"
+      },
+      "trades_by_session": {
+        "OVERNIGHT": 5
+      }
+    },
+    "2026-12-11": {
+      "messages": [
+        {
+          "closed_processing_date": "2026-12-10",
+          "issued_at": "2026-12-11 04:00:00+00:00",
+          "issued_by": "SYNTHETIC-SENDER",
+          "next_processing_date": "2026-12-11",
+          "scenario": "f",
+          "sender": "SYNTHETIC-SENDER",
+          "source_sha256": "7f2153672fb98afc40287d374d6e72bb4f69026e713a0836d99fceba3b976da0",
+          "synthetic": true
+        }
+      ],
+      "open_overnight_break_count": 0,
+      "open_overnight_exposure": "0.00",
+      "resolved_overnight_break_count": 0,
+      "trades_by_session": {
+        "OVERNIGHT": 1
+      }
+    }
+  }
+}
