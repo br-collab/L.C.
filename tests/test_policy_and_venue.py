@@ -427,6 +427,14 @@ def test_conflicting_venue_report_and_event_dates_hold_without_correction() -> N
     assert (
         applied.disposition is Disposition.HOLD and "VENUE_DATE_SESSION_CONFLICT" in applied.reason
     ), "VENUE_DATE_SESSION_CONFLICT must refuse disagreeing authority statements"
+    assert hasattr(applied, "date_break") and applied.date_break is not None, (
+        "VENUE_DATE_BREAK must have an owned record"
+    )
+    assert applied.date_break.owner and applied.date_break.resolution == "OPEN", (
+        "VENUE_DATE_BREAK_OWNER"
+    )
+    assert applied.date_break.report_trade_date == date(2026, 9, 24)
+    assert applied.date_break.event_trade_date == execution.session.business_date.value
 
 
 @pytest.mark.parametrize(

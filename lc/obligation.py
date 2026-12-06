@@ -435,6 +435,7 @@ class TradeDateRefusedError(ValueError):
     """An obligation holds when its sealed venue dates are absent or disagree."""
 
     disposition = Disposition.HOLD
+    owner = "SYNTHETIC_ALLOCATION_OPERATIONS"
 
     def __init__(self, code: str, reason: str) -> None:
         self.code = code

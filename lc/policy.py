@@ -160,10 +160,23 @@ class ExecutionReport(_Record):
     session_table_sha256: str | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
+class ExecutionDateBreak(_Record):
+    execution_id: str
+    report_trade_date: date | None
+    event_trade_date: date
+    report_session: MarketSession | None
+    event_session: MarketSession
+    owner: str = "SYNTHETIC_EXECUTION_OPERATIONS"
+    resolution: Literal["OPEN"] = "OPEN"
+
+
 class ExecutionApplication(_Record):
     journal: LifecycleRegister
     disposition: Disposition
     reason: str = Field(min_length=1)
+    date_break: ExecutionDateBreak | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
 
 
 def execution_recorded_reason(execution_id: str) -> str:
@@ -201,6 +214,13 @@ def apply_execution(  # noqa: PLR0911, PLR0912, PLR0913 - every outcome is expli
             journal=register,
             disposition=Disposition.HOLD,
             reason="VENUE_DATE_SESSION_CONFLICT: execution and report statements disagree",
+            date_break=ExecutionDateBreak(
+                execution_id=report.execution_id,
+                report_trade_date=report.trade_date,
+                event_trade_date=execution.session.business_date.value,
+                report_session=report.session,
+                event_session=execution.session.session,
+            ),
         )
     snapshot = replay(register.events)
     order = snapshot.orders[report.order_id]
