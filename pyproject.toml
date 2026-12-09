@@ -13,7 +13,7 @@ classifiers = [
 ]
 
 dependencies = [
-    "cryptography==50.0.2",
+    "cryptography==51.0.1",
     "pydantic>=2.6,<3.0",
     "cannae-kernel @ git+https://github.com/br-collab/cannae-kernel.git@814a6b2334c97c7fc79b4e6aa5c4184e756169fe",
 ]
